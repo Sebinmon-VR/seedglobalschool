@@ -1,10 +1,12 @@
 import './styles/main.css';
+import './styles/redesign.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { initChrome } from './ui/chrome.js';
 import { initJourney } from './journey.js';
 import { initCmsSite } from './cms/site.js';
+import { initFloatingPhotos } from './ui/floating-photos.js';
 
 /* Home: the seed-to-tree journey (loader → seed drop → growth on scroll) */
 gsap.registerPlugin(ScrollTrigger);
@@ -19,5 +21,6 @@ gsap.ticker.add((t) => lenis?.raf(t * 1000));
 
 initChrome({ lenis, reduced });
 initJourney({ lenis, reduced, intro: 'seed' });
+initFloatingPhotos();
 initCmsSite(); // replaced pictures, notice ticker and "Live now" badge from the admin panel
 window.addEventListener('load', () => ScrollTrigger.refresh());

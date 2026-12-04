@@ -129,6 +129,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
    ========================================================================== */
 .rail { position: fixed; right: 28px; top: 50%; z-index: 60; transform: translateY(-50%); color: var(--rail); opacity: 0; transition: opacity 0.8s, color 0.5s; }
 .rail.is-visible { opacity: 1; }
+.rail.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.4s, visibility 0s 0.4s; }
+/* text on the right: the stage label would sit on the paragraph, so keep just the dots */
+.rail.is-quiet button.is-active span { opacity: 0; }
 .rail__track { position: absolute; right: 4px; top: 4px; bottom: 4px; width: 1px; background: color-mix(in srgb, currentColor 25%, transparent); }
 .rail__fill { position: absolute; inset: 0; transform-origin: top; transform: scaleY(0); background: var(--gold); }
 .rail ol { position: relative; display: grid; gap: 20px; }
@@ -194,7 +197,7 @@ main { position: relative; z-index: 2; }
 .mini-team img { grid-row: span 2; width: 76px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; }
 .mini-team strong { align-self: end; font-family: var(--serif); font-weight: 500; font-size: 17px; line-height: 1.25; color: var(--head); }
 .mini-team span { align-self: start; font-size: 10.5px; }
-.mini-photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 8px 0 24px; }
+.mini-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 8px 0 24px; }
 .mini-photos a { display: grid; gap: 10px; text-decoration: none; }
 .mini-photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform 0.8s var(--ease); }
 .mini-photos a:hover img { transform: scale(1.05); }
@@ -339,8 +342,8 @@ main { position: relative; z-index: 2; }
 .prog h3 { font-family: var(--serif); font-weight: 500; font-size: 28px; color: var(--green-900); margin: 8px 0 10px; transition: color 0.3s; }
 .prog:hover h3 { color: var(--gold-ink); font-style: italic; }
 .prog p { color: var(--ink-2); }
-.feature img { height: 120px; width: auto; margin-bottom: 24px; }
-.feature__mono { display: grid; place-items: center; width: 120px; height: 120px; margin-bottom: 24px; border: 1px solid var(--gold); font-family: var(--serif); font-size: 26px; color: var(--gold-ink); }
+.feature img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 24px; }
+.feature__mono { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; margin-bottom: 24px; border: 1px solid var(--gold); background: var(--ivory); font-family: var(--serif); font-size: clamp(40px, 4vw, 60px); color: var(--gold-ink); }
 .feature h3 { font-family: var(--serif); font-weight: 500; font-size: 28px; color: var(--green-900); margin-bottom: 12px; }
 .feature p { color: var(--ink-2); }
 .ticks { display: grid; margin: 10px 0 24px; border-top: 1px solid var(--line-c); }
@@ -440,9 +443,9 @@ a.table__row:hover strong { font-style: italic; color: var(--gold-ink); }
 .cal__source { margin-top: 18px; font-size: 14px; font-style: italic; color: var(--ink-2); }
 
 /* signature tiles */
-.media-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px 28px; }
+.media-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 44px 36px; }
 .mtile { cursor: pointer; }
-.mtile__img { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--ivory); margin-bottom: 18px; }
+.mtile__img { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ivory); margin-bottom: 18px; }
 .mtile__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
 .mtile__img--zoom img { transform: scale(1.33); }
 .mtile:hover .mtile__img img { transform: scale(1.06); }
@@ -629,6 +632,8 @@ a.table__row:hover strong { font-style: italic; color: var(--gold-ink); }
   .chapter--hero .caption::before { top: -72px; bottom: -44px; background: linear-gradient(180deg, rgba(var(--scrim), 0) 0, rgba(var(--scrim), 0.9) 72px, rgba(var(--scrim), 0.96) 100%); }
   .mini-stats { grid-template-columns: 1fr 1fr; }
   .mini-photos { grid-template-columns: 1fr 1fr; }
+  .mini-photos a:nth-child(3):last-child { grid-column: span 2; }
+  .mini-photos a:nth-child(3):last-child img { aspect-ratio: 16 / 9; }
   .mini-levels { grid-template-columns: 1fr; }
   .mini-team { grid-template-columns: 1fr; gap: 12px; }
   .mini-leader { grid-template-columns: 96px 1fr; gap: 18px; }
@@ -682,7 +687,7 @@ a.table__row:hover strong { font-style: italic; color: var(--gold-ink); }
 .mini-quotes figure { padding-left: 22px; border-left: 1px solid var(--gold); }
 .mini-quotes figcaption { font-size: 11.5px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
 .mini-quotes blockquote { font-family: var(--serif); font-style: italic; font-size: clamp(18px, 1.45vw, 22px); line-height: 1.5; color: var(--head); }
-.mini-feature { display: grid; grid-template-columns: minmax(180px, 0.8fr) 1.2fr; gap: 28px; align-items: start; margin: 6px 0 10px; }
+.mini-feature { display: grid; grid-template-columns: minmax(220px, 1fr) 1fr; gap: 28px; align-items: start; margin: 6px 0 10px; }
 .mini-feature img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; outline: 1px solid var(--accent); outline-offset: 6px; }
 .mini-feature p { font-size: 17px; line-height: 1.65; color: var(--fg-2); margin-bottom: 14px; }
 .mini-feature .mini-tags { margin-bottom: 8px; }

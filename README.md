@@ -33,7 +33,7 @@ To deploy, upload the contents of `dist/` to any static host.
 
 | Page | File | What's on it |
 |---|---|---|
-| Home | `index.html` | The 3D seed-to-tree journey, with a short caption per stage linking to the pages below |
+| Home | `index.html` | The 3D seed-to-tree journey: each stage shows a collage of photos beside the tree and a short caption linking to the pages below, then "Life at SEED" rows of photos |
 | About | `about.html` | Story, vision and mission, values, Principal's message, Heads of School, the Trust |
 | Academics | `academics.html` | Pre-Primary, Primary and Upper Primary, curriculum, SEED Smile, SEED Aspire, MTTC, campus |
 | Admissions | `admissions.html` | Who can apply, the 4 steps, fee and calendar documents, enquiry form |
@@ -53,10 +53,11 @@ The header, full-screen menu and footer are shared. They live in `partials/heade
 | Page text | The page's own `.html` file |
 | Navigation, menu, footer | `partials/header.html`, `partials/footer.html` |
 | **Events calendar** | `src/data/events.js` (the current month is highlighted automatically) |
-| Gallery photos | `public/assets/img/gallery/` + the `#photo-grid` figures in `gallery.html` (`data-cat` drives the filters) |
+| Gallery photos | `public/assets/img/gallery/` + the `#photo-grid` mosaic in `gallery.html` (`data-cat` drives the filters; `tile--big`, `tile--wide` and `tile--tall` set each photo's size) |
+| Home page photos | One file per spot in `public/assets/img/home/` (`<stage>-1` large, `-2` medium, `-3` small), so each can be replaced on its own in the admin panel. The "Life at SEED" rows use the gallery's photos |
 | Videos | `#episodes` list in `gallery.html` (YouTube IDs + thumbnails) |
 | CBSE documents | `public/docs/` + `disclosure.html` |
-| Styles | `src/styles/main.css` (deep green, ivory and gold; Playfair Display + Inter) |
+| Styles | `src/styles/main.css`, with `src/styles/redesign.css` layered on top (photo collages, gallery mosaic, Bricolage Grotesque headings, yellow and leaf-green accents) |
 | **News, notices, live, events, photos, videos** | The admin panel (see below). No code changes needed |
 | **Replacing any picture** | The admin panel: **Website images** |
 
@@ -89,14 +90,18 @@ Day-to-day content is managed in the SEED Web Admin control panel ([github.com/S
 
 ## Children characters (planting → growing up)
 
-The scene supports rigged, animated **glTF/GLB** characters. When they're present, the children:
+**Currently switched off.** To show them, set `STUDENTS_ON = true` at the top of `src/three/Kids.js`.
+
+Four students can live in the scene. By default they are built in code (`src/three/KidCharacter.js`), styled after the SEED character sheet: a big round head, large brown eyes, rosy cheeks, messy dark-brown hair, a cream T-shirt, dark-brown shorts or skirt and white trainers. The cast is a boy (as drawn on the sheet), a girl, a girl in a headscarf and a second boy. Colours and hair styles are in `KID_VARIANTS` at the top of that file. The children:
 
 - look up as the seed falls and cheer when it lands
 - kneel to plant it, and water it with a watering can
 - grow taller chapter by chapter
-- step forward together under the full-grown tree at the end and wave
+- walk forward together under the full-grown tree at the end and wave
 
-To add them:
+### Replacing them with modelled characters
+
+Rigged, animated **glTF/GLB** characters replace the built-in students when present. To add them:
 
 1. Put the `.glb` files in `public/assets/models/kids/`.
 2. Copy `kids.example.json` to `kids.json` and list the files.

@@ -8,6 +8,7 @@ import { initForms, initTabs } from './ui/forms.js';
 import { initMedia } from './ui/media.js';
 import { initJourney } from './journey.js';
 import { initCmsSite } from './cms/site.js';
+import { initFloatingPhotos } from './ui/floating-photos.js';
 
 /* Inner pages: About, Academics, Admissions, Events, News, Gallery, Contact, Disclosure, articles */
 gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -32,6 +33,7 @@ const scrollToEl = (el) => {
 
 initChrome({ lenis, reduced });
 const journey = hasJourney ? initJourney({ lenis, reduced, intro: 'fade' }) : null;
+initFloatingPhotos();
 const { openVideo, openFrame, openFile } = initLightbox({ lenis });
 initForms();
 initTabs(reduced);

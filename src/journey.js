@@ -88,6 +88,7 @@ export function initJourney({ lenis, reduced, intro = 'fade' }) {
     if (director.index !== lastIndex) {
       lastIndex = director.index;
       document.body.classList.toggle('on-dark', inJourney && sections[lastIndex].dataset.theme === 'dark');
+      rail.classList.toggle('is-quiet', sections[lastIndex].dataset.side === 'right');
       railButtons.forEach((b, i) => {
         b.classList.toggle('is-active', i === lastIndex);
         b.classList.toggle('is-done', i < lastIndex);

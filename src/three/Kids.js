@@ -5,14 +5,19 @@ import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { groundHeight } from './Island.js';
 import { clamp, lerp, smoothstep } from './utils.js';
+import { ProceduralKid } from './KidCharacter.js';
 
 /*
  * The children who plant the seed, water it and grow up with the tree. At the
  * end they step forward together under the full-grown tree and wave.
- * They use professionally modelled, rigged and animated glTF characters
- * listed in /assets/models/kids/kids.json (see README).
- * If no models are present the scene simply runs without children.
+ * By default they are the stylised students built in code (KidCharacter.js).
+ * Rigged, animated glTF characters listed in /assets/models/kids/kids.json
+ * replace them when present (see README).
  */
+const PROCEDURAL_CAST = ['boy', 'girl', 'hijab', 'boy2']; // planter, waterer, clapper, waver
+
+/** Students on/off switch: set to true to show the children in the scene again. */
+export const STUDENTS_ON = false;
 
 const BASE = 'assets/models/kids/';
 const DEG = Math.PI / 180;
@@ -201,15 +206,16 @@ export class Kids {
     this.ready = this.load();
   }
 
-  /** Load kids.json and the character models it lists. Missing files → no kids. */
+  /** Load kids.json and the character models it lists; without it, use the built-in students. */
   async load() {
+    if (!STUDENTS_ON) return false; // switched off: no children, no model requests
     let cfg;
     try {
       const res = await fetch(`${BASE}kids.json`, { cache: 'no-cache' });
-      if (!res.ok) return false;
+      if (!res.ok) return this.buildProcedural();
       cfg = await res.json();
     } catch {
-      return false;
+      return this.buildProcedural();
     }
     const loader = new GLTFLoader();
     const files = (cfg.models || []).map((m) => (typeof m === 'string' ? { file: m } : m));
@@ -229,6 +235,20 @@ export class Kids {
       this.group.add(kid.root);
     });
     return this.kids.length > 0;
+  }
+
+  /** The stylised students built in code (see KidCharacter.js). */
+  buildProcedural() {
+    SLOTS.forEach((slot, i) => {
+      const kid = new ProceduralKid(PROCEDURAL_CAST[i], slot, this.shadows);
+      if (slot.role === 'waterer') {
+        kid.can = this.prop(PROPS.can(), PROP_MAT);
+        kid.spout = new THREE.Vector3(0, 0.05, 0.13);
+      }
+      this.kids.push(kid);
+      this.group.add(kid.root);
+    });
+    return true;
   }
 
   prop(geo, mat) {
@@ -271,7 +291,7 @@ export class Kids {
 
     for (const kid of this.kids) {
       const { role, angle, frontAngle } = kid.slot;
-      const w = { cheer: 0, wave: 0, clap: 0, kneel: 0 };
+      const w = { cheer: 0, wave: 0, clap: 0, kneel: 0, hold: 0, lookUp: this.dropping ? 1 : 0 };
       let rad = spread;
       if (role === 'planter') {
         w.kneel = smoothstep(1.6, 2.4, sinceImpact) * (1 - smoothstep(0.03, 0.12, grow));
@@ -279,6 +299,7 @@ export class Kids {
       }
       const hold = role === 'waterer' ? (1 - smoothstep(0.25, 0.4, age)) * (1 - gather) : 0;
       const pour = role === 'waterer' ? clamp(s.water) * hold : 0;
+      w.hold = hold;
       if (role === 'waterer') rad = lerp(rad, 1.15, pour);
       if (role === 'clap' || role === 'wave') w.clap = sprouting;
       if (role === 'wave') w.wave = Math.pow(Math.max(0, Math.sin(t * 0.45 + 1)), 8) * (1 - g) * (1 - w.clap);

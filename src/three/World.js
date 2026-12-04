@@ -169,14 +169,15 @@ export class World {
     const p = this.pointer;
     p.sx += (p.x - p.sx) * 0.05;
     p.sy += (p.y - p.sy) * 0.05;
-    let dist = s.dist;
+    // zoom / lift / phoneLift: per-chapter camera tweaks (Director, data-camera)
+    let dist = s.dist * s.zoom;
     let shift = s.shift;
-    let shiftY = 0;
+    let shiftY = s.lift;
     if (this.narrow) {
       const portrait = this.size.w / this.size.h < 0.8;
-      dist *= portrait ? 1.5 : 1.2;
+      dist *= portrait ? 1.5 * s.phoneZoom : 1.2;
       shift = 0;
-      shiftY = portrait ? 0.16 : 0.06; // lift the tree into the upper half on phones
+      shiftY = portrait ? s.phoneLift : 0.06; // lift the tree into the upper half on phones
     }
     const az = (s.az + p.sx * 4) * DEG;
     const el = clamp(s.el - p.sy * 2.5, -20, 80) * DEG;

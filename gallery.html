@@ -13,7 +13,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/src/styles/main.css" />
+  <link rel="stylesheet" href="/src/styles/redesign.css" />
 </head>
 <body class="page journey-page page--gallery">
   <canvas id="webgl" aria-hidden="true"></canvas>
@@ -35,17 +37,19 @@
         <p class="scroll-hint" data-hero><span class="scroll-hint__line"></span>Scroll to explore</p>
       </div>
     </section>
-    <section class="chapter chapter--last" id="stage" data-stage="canopy" data-theme="dark" data-side="right" data-name="On stage" data-arrive="0.2" data-leave="1">
-      <div class="frame"><div class="caption">
-        <p class="kicker"><span class="kicker__num">01</span>Achievements</p>
-        <h2 class="display" data-split>Prize winners <em>on stage</em></h2>
-        <ul class="mini-levels" data-reveal>
-          <li><strong>Oppana</strong><span>First prize · KPSA Kalotsav 2022</span></li>
-          <li><strong>Group Song (LP)</strong><span>First prize, A grade · Sub-District 2022–23</span></li>
-          <li><strong>Patriotic Song</strong><span>Second prize · KPSA Kalotsav 2022</span></li>
-          <li><strong>SEED Talks</strong><span>Young speakers on stage</span></li>
-        </ul>
-        <a class="link-arrow" href="#achievements" data-reveal>See the prize posters</a>
+    <section class="chapter chapter--photos chapter--last" id="stage" data-stage="canopy" data-camera="shift:0.05, zoom:1.25, phoneLift:-0.03, phoneZoom:1.2" data-theme="dark" data-side="right" data-name="On stage" data-arrive="0.2" data-leave="1">
+      <div class="frame"><div class="caption caption--photos">
+        <div class="photos">
+          <div class="ph ph--1" data-depth="0.4"><figure data-reveal><img src="assets/img/gallery/oppana.webp" alt="KPSA Kalotsav 2022 first prize poster, Oppana" loading="lazy" /></figure></div>
+          <div class="ph ph--2" data-depth="0.8"><figure data-reveal><img src="assets/img/gallery/group-song.webp" alt="Sub-District Kalolsavam first prize poster, Group Song" loading="lazy" style="object-position: 50% 55%" /></figure></div>
+          <div class="ph ph--3" data-depth="1.1"><figure data-reveal><img src="assets/img/gallery/patriotic-song.webp" alt="KPSA Kalotsav 2022 second prize poster, Patriotic Song" loading="lazy" style="object-position: 50% 50%" /></figure></div>
+        </div>
+        <div class="words">
+          <p class="kicker"><span class="kicker__num">01</span>Achievements</p>
+          <h2 class="display" data-split>Prize winners <em>on stage</em></h2>
+          <p class="words__lede" data-reveal>Honours from the KPSA Kalotsav and the Ponnani Sub-District School Kalolsavam.</p>
+          <a class="link-arrow" href="#achievements" data-reveal>See all the prize posters</a>
+        </div>
       </div></div>
     </section>
 
@@ -70,17 +74,17 @@
             <button data-filter="learning">Learning</button>
           </div>
         </header>
-        <div class="grid" id="photo-grid">
-          <figure class="tile" data-cat="wellness" data-reveal><button data-full="assets/img/gallery/yoga-day.webp"><img src="assets/img/gallery/yoga-day.webp" alt="Students practising yoga on International Yoga Day" loading="lazy" /></button><figcaption>International Yoga Day</figcaption></figure>
-          <figure class="tile" data-cat="celebrations" data-reveal><button data-full="assets/img/gallery/mont-opening-day-1.webp"><img src="assets/img/gallery/mont-opening-day-1.webp" alt="Montessori opening day" loading="lazy" /></button><figcaption>Montessori Opening Day</figcaption></figure>
+        <div class="mosaic" id="photo-grid">
+          <figure class="tile tile--big" data-cat="wellness" data-reveal><button data-full="assets/img/gallery/yoga-day.webp"><img src="assets/img/gallery/yoga-day.webp" alt="Students practising yoga on International Yoga Day" loading="lazy" /></button><figcaption>International Yoga Day</figcaption></figure>
+          <figure class="tile tile--wide" data-cat="celebrations" data-reveal><button data-full="assets/img/gallery/mont-opening-day-1.webp"><img src="assets/img/gallery/mont-opening-day-1.webp" alt="Montessori opening day" loading="lazy" /></button><figcaption>Montessori Opening Day</figcaption></figure>
           <figure class="tile" data-cat="wellness" data-reveal><button data-full="assets/img/gallery/world-enviroment-day-5.webp"><img src="assets/img/gallery/world-enviroment-day-5.webp" alt="World Environment Day" loading="lazy" /></button><figcaption>World Environment Day</figcaption></figure>
-          <figure class="tile" data-cat="celebrations" data-reveal><button data-full="assets/img/gallery/mont-opening-day-2.webp"><img src="assets/img/gallery/mont-opening-day-2.webp" alt="First day smiles" loading="lazy" /></button><figcaption>First-day Smiles</figcaption></figure>
+          <figure class="tile tile--tall" data-cat="learning" data-reveal><button data-full="assets/img/gallery/parent-orientation-1.webp"><img src="assets/img/gallery/parent-orientation-1.webp" alt="Parent orientation" loading="lazy" style="object-position: 50% 25%" /></button><figcaption>Parent Orientation</figcaption></figure>
+          <figure class="tile tile--wide" data-cat="celebrations" data-reveal><button data-full="assets/img/gallery/childrens-day-3.webp"><img src="assets/img/gallery/childrens-day-3.webp" alt="Children's Day" loading="lazy" style="--zoom: 1.07" /></button><figcaption>Children's Day</figcaption></figure>
           <figure class="tile" data-cat="learning" data-reveal><button data-full="assets/img/gallery/reading-day.webp"><img src="assets/img/gallery/reading-day.webp" alt="Reading Day" loading="lazy" /></button><figcaption>Reading Day</figcaption></figure>
-          <figure class="tile" data-cat="celebrations" data-reveal><button data-full="assets/img/gallery/childrens-day-3.webp"><img src="assets/img/gallery/childrens-day-3.webp" alt="Children's Day" loading="lazy" /></button><figcaption>Children's Day</figcaption></figure>
-          <figure class="tile" data-cat="wellness" data-reveal><button data-full="assets/img/gallery/say-no-to-drugs-1.webp"><img src="assets/img/gallery/say-no-to-drugs-1.webp" alt="Say No to Drugs campaign" loading="lazy" /></button><figcaption>Say No to Drugs</figcaption></figure>
+          <figure class="tile tile--big" data-cat="wellness" data-reveal><button data-full="assets/img/gallery/say-no-to-drugs-1.webp"><img src="assets/img/gallery/say-no-to-drugs-1.webp" alt="Say No to Drugs campaign" loading="lazy" style="--zoom: 1.06" /></button><figcaption>Say No to Drugs</figcaption></figure>
+          <figure class="tile tile--tall" data-cat="celebrations" data-reveal><button data-full="assets/img/gallery/mont-opening-day-2.webp"><img src="assets/img/gallery/mont-opening-day-2.webp" alt="First day smiles" loading="lazy" /></button><figcaption>First-day Smiles</figcaption></figure>
           <figure class="tile" data-cat="celebrations" data-reveal><button data-full="assets/img/gallery/honouring-ceremony.webp"><img src="assets/img/gallery/honouring-ceremony.webp" alt="Honouring ceremony" loading="lazy" /></button><figcaption>Honouring Ceremony</figcaption></figure>
           <figure class="tile" data-cat="wellness" data-reveal><button data-full="assets/img/gallery/world-environment-day-4.webp"><img src="assets/img/gallery/world-environment-day-4.webp" alt="Planting on World Environment Day" loading="lazy" /></button><figcaption>Planting Together</figcaption></figure>
-          <figure class="tile" data-cat="learning" data-reveal><button data-full="assets/img/gallery/parent-orientation-1.webp"><img src="assets/img/gallery/parent-orientation-1.webp" alt="Parent orientation" loading="lazy" /></button><figcaption>Parent Orientation</figcaption></figure>
         </div>
       </div>
     </section>
@@ -91,7 +95,7 @@
           <div><p class="kicker">Achievements</p><h2 class="section-title" data-split>Prize winners <em>on stage</em></h2></div>
           <p class="section-head__text" data-reveal>Honours from the KPSA Kalotsav and the Ponnani Sub-District School Kalolsavam.</p>
         </header>
-        <div class="achievements__row">
+        <div class="achievements__row posters">
           <figure class="poster" data-reveal><button data-full="assets/img/gallery/oppana.webp"><img src="assets/img/gallery/oppana.webp" alt="KPSA Kalotsav 2022 first prize poster, Oppana" loading="lazy" /></button><figcaption><span class="medal">First prize</span><strong>Oppana</strong>KPSA Kalotsav 2022</figcaption></figure>
           <figure class="poster" data-reveal><button data-full="assets/img/gallery/group-song.webp"><img src="assets/img/gallery/group-song.webp" alt="Ponnani Sub-District Kalolsavam first prize A grade poster, Group Song" loading="lazy" /></button><figcaption><span class="medal">First prize · A grade</span><strong>Group Song (LP)</strong>Sub-District Kalolsavam 2022–23</figcaption></figure>
           <figure class="poster" data-reveal><button data-full="assets/img/gallery/patriotic-song.webp"><img src="assets/img/gallery/patriotic-song.webp" alt="KPSA Kalotsav 2022 second prize poster, Patriotic Song" loading="lazy" /></button><figcaption><span class="medal medal--silver">Second prize</span><strong>Patriotic Song</strong>KPSA Kalotsav 2022</figcaption></figure>

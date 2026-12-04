@@ -1,0 +1,183 @@
+/* ==========================================================================
+   SEED redesign (Dec 2026): photo collages around the tree, "Life at SEED"
+   photo rows, gallery mosaic, and a fresher type and colour layer.
+   Loaded after main.css on every page (main.js imports it on the home page;
+   the other pages link it).
+   ========================================================================== */
+
+/* ---------- fresher type and colour ---------- */
+:root {
+  --serif: 'Bricolage Grotesque', 'Inter', system-ui, sans-serif; /* the display face (name kept from main.css) */
+  --leaf: #17784f;
+  --sun: #f6b92b;
+  --gold: #f0b429;     /* accents: sunny yellow instead of muted gold */
+  --gold-2: #f7c948;
+  --gold-ink: #17784f; /* accent text on light backgrounds: leaf green */
+  --ivory: #fbfaf5;
+  --ivory-2: #f1f0e8;
+  --ink-2: #4b5753;
+  --r-lg: 22px;
+  --shadow-photo: 0 34px 70px -34px rgba(7, 31, 27, 0.55), 0 12px 26px -18px rgba(7, 31, 27, 0.35);
+}
+.display, .page-title, .section-title, .sub-title { font-weight: 650; letter-spacing: -0.025em; line-height: 1.04; }
+.display em, .page-title em, .section-title em, .display--hero em { font-style: normal; color: var(--accent, var(--leaf)); }
+.display--hero { font-weight: 700; font-size: clamp(52px, 6.2vw, 104px); line-height: 0.96; letter-spacing: -0.035em; }
+.display--hero .line { padding-bottom: 0.16em; margin-bottom: -0.1em; } /* room for the descenders under the reveal mask */
+.display--hero em { color: var(--leaf); }
+.lede { font-size: 19px; }
+/* no more decorative italics */
+.kicker__num, .menu__list a span, .menu__list a:hover strong, .menu__list a.is-active strong, .prog:hover h3, .mtile:hover h4,
+a.table__row:hover strong, .cal__months button[aria-selected='true'], .loader__line, .steps span, .values-grid span, .mini-values span,
+.episodes span, .follow p, .vm blockquote, .leader__text blockquote, .mini-quotes blockquote, .lightbox__caption, .menu__visual-text p { font-style: normal; }
+
+/* labels: a small pill instead of spaced-out gold capitals */
+.kicker { display: inline-flex; align-items: center; gap: 10px; padding: 5px 15px 5px 5px; border-radius: 999px; background: color-mix(in srgb, var(--accent, var(--leaf)) 13%, transparent); font-size: 13.5px; font-weight: 600; letter-spacing: 0.01em; text-transform: none; color: var(--head, var(--green-900)); }
+.kicker:not(:has(.kicker__num)) { padding-left: 15px; }
+.kicker__num { display: inline-grid; place-items: center; min-width: 30px; height: 26px; padding: 0 8px; border-radius: 999px; background: var(--accent, var(--leaf)); color: #fff; font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0; }
+.kicker__num::after { display: none; }
+[data-theme='dark'] .kicker__num, .section--dark .kicker__num, .section--cinema .kicker__num { color: var(--green-950); }
+.eyebrow { font-size: 14.5px; font-weight: 600; letter-spacing: 0.01em; text-transform: none; color: var(--leaf); }
+.eyebrow i { width: 5px; height: 5px; background: var(--sun); }
+.label, .crumbs, .prog__tag, .mtile__when, .medal, .tabs__list button, .table__row--head, .cal__note, .tag, .footer__social a, .contact-social a, .follow__links a, .doclist span, .post__meta { letter-spacing: 0.02em; text-transform: none; font-size: 14px; }
+.stats dd, .mini-stats dd, .leader__sign span, .team p { letter-spacing: 0.02em; text-transform: none; font-size: 14px; }
+
+/* buttons and links */
+.btn, .navbar .btn { border-radius: 999px; font-size: 15px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.btn { height: 52px; padding: 0 28px; }
+.navbar .btn { height: 46px; padding: 0 24px; }
+.btn--gold { background: var(--sun); color: var(--green-950); }
+.btn--outline { border-color: color-mix(in srgb, var(--green-900) 35%, transparent); }
+.menu-btn { font-size: 14px; letter-spacing: 0.06em; }
+.link-arrow { padding: 0 0 5px; font-size: 16px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+
+/* section dots: names show on hover only, so they never sit on a photo */
+.rail button.is-active span { opacity: 0; }
+.rail button:hover span { opacity: 1; }
+
+/* ==========================================================================
+   Photo chapters: the tree stands in the middle of the screen, a group of
+   photos (large, medium, small) floats around it at different depths,
+   and the words sit in the lower corner
+   ========================================================================== */
+.caption--photos, .chapter[data-side='right'] .caption--photos { position: absolute; inset: 0; width: auto; margin: 0; }
+/* one collage, on the side away from the words, centred in the space below the header:
+   a large photo with a medium one over its top corner and a small one over its bottom corner */
+.photos { position: absolute; z-index: 1; right: 5vw; top: calc(50% + var(--header-h) / 2 - 10px); width: min(36vw, 64vh); aspect-ratio: 0.82; transform: translateY(-50%); }
+.chapter[data-side='right'] .photos { right: auto; left: 5vw; }
+.ph { position: absolute; z-index: 1; }
+.ph figure { width: 100%; height: 100%; margin: 0; overflow: hidden; border-radius: var(--r-lg); background: var(--ivory-2); box-shadow: var(--shadow-photo); }
+.ph img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
+.ph:hover img { transform: scale(1.04); }
+.ph--1 { right: 0; top: 14%; width: 66%; aspect-ratio: 4 / 5; }
+.ph--2 { left: 0; top: 0; z-index: 2; width: 50%; aspect-ratio: 4 / 3; }
+.ph--3 { left: 4%; bottom: 0; z-index: 2; width: 44%; aspect-ratio: 1; }
+.ph--2:last-child { top: auto; bottom: 7%; } /* two photos: the medium one sits over the lower corner */
+.ph--2 figure, .ph--3 figure { box-shadow: 0 0 0 6px var(--ivory), var(--shadow-photo); }
+[data-theme='dark'] .ph--2 figure, [data-theme='dark'] .ph--3 figure { box-shadow: 0 0 0 6px var(--green-900), var(--shadow-photo); }
+/* words on the right: the collage sits on the left, mirrored */
+.chapter[data-side='right'] .ph--1 { right: auto; left: 0; }
+.chapter[data-side='right'] .ph--2 { left: auto; right: 0; }
+.chapter[data-side='right'] .ph--3 { left: auto; right: 4%; }
+
+.words { position: absolute; z-index: 3; left: var(--gutter); bottom: 8vh; width: min(520px, 36vw); }
+.chapter[data-side='right'] .words { left: auto; right: calc(var(--gutter) + 36px); }
+.words .kicker { margin-bottom: 18px; }
+.words .display { font-size: clamp(34px, 3.3vw, 58px); margin-bottom: 16px; }
+.words__lede { margin-bottom: 22px; font-size: 18px; line-height: 1.6; color: var(--fg-2); }
+@media (max-height: 760px) and (min-width: 901px) {
+  .words { bottom: 6vh; }
+  .words .display { font-size: clamp(30px, 2.8vw, 46px); }
+  .words__lede { font-size: 16.5px; margin-bottom: 16px; }
+}
+
+/* ==========================================================================
+   "Life at SEED": two rows of photos gliding past in opposite directions
+   ========================================================================== */
+.moments { position: relative; z-index: 2; overflow: hidden; padding: clamp(90px, 10vw, 150px) 0; background: var(--ivory); }
+.moments__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 22px 40px; max-width: calc(1240px + 2 * var(--gutter)); margin: 0 auto clamp(40px, 5vw, 64px); padding: 0 var(--gutter); }
+.moments__head .kicker { margin-bottom: 18px; }
+.moments__head .section-title { max-width: 16ch; }
+.moments__head p:not(.kicker) { max-width: 40ch; margin-bottom: 18px; font-size: 17.5px; color: var(--ink-2); }
+.marquee { display: grid; gap: 16px; }
+.marquee__row { overflow: hidden; }
+.marquee__set { display: contents; }
+.marquee__track { display: flex; gap: 16px; width: max-content; animation: marquee var(--dur, 70s) linear infinite; }
+.marquee__row--rev .marquee__track { animation-direction: reverse; }
+.marquee__track img { flex: none; width: auto; height: clamp(190px, 22vw, 340px); border-radius: var(--r-lg); object-fit: cover; background: var(--ivory-2); }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track { animation: none; }
+  .marquee__row { overflow-x: auto; }
+}
+
+/* ==========================================================================
+   Gallery: a mosaic of large photos in place of the even grid
+   ========================================================================== */
+.filters { gap: 8px; justify-content: flex-end; }
+.filters button { padding: 9px 18px; border: 1px solid var(--line-c); border-radius: 999px; font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; white-space: nowrap; transition: color 0.3s, background 0.3s, border-color 0.3s; }
+.filters button::after { display: none; }
+.filters button:hover { border-color: var(--leaf); color: var(--green-900); }
+.filters button.is-on { background: var(--green-900); border-color: var(--green-900); color: var(--ivory); }
+
+.mosaic { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(150px, 16.5vw, 260px); grid-auto-flow: dense; gap: clamp(10px, 1.2vw, 16px); }
+.mosaic .tile--wide { grid-column: span 2; }
+.mosaic .tile--tall { grid-row: span 2; }
+.mosaic .tile--big { grid-column: span 2; grid-row: span 2; }
+.mosaic .tile, .grid .tile { position: relative; overflow: hidden; border-radius: var(--r-lg); background: var(--ivory-2); }
+.mosaic .tile button { height: 100%; aspect-ratio: auto; }
+.mosaic .tile img { transform: scale(var(--zoom, 1)); }
+.mosaic .tile:hover img { transform: scale(calc(var(--zoom, 1) * 1.05)); }
+.mosaic .tile figcaption, .grid .tile figcaption { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 48px 20px 16px; background: linear-gradient(180deg, rgba(7, 31, 27, 0), rgba(7, 31, 27, 0.75)); color: #fff; font-size: clamp(16px, 1.25vw, 20px); font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; pointer-events: none; }
+.mosaic .tile--big figcaption { padding: 80px 28px 24px; font-size: clamp(22px, 2vw, 30px); }
+/* the panel's photos keep their own shape: a masonry of columns */
+#photo-list.grid { display: block; columns: 3 280px; column-gap: 16px; }
+#photo-list .tile { break-inside: avoid; margin: 0 0 16px; }
+#photo-list .tile button { aspect-ratio: auto; }
+#photo-list .tile img { height: auto; }
+
+/* prize posters, shown whole and large */
+.posters { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(22px, 3.2vw, 48px); align-items: start; }
+.posters .poster button { aspect-ratio: 5 / 7; padding: 0; border-radius: var(--r-lg); }
+.posters .poster img { object-fit: cover; }
+.posters .poster figcaption { margin-top: 20px; }
+.posters .poster figcaption strong { font-weight: 650; letter-spacing: -0.02em; }
+.posters .medal { justify-self: start; padding: 4px 12px; border-radius: 999px; background: color-mix(in srgb, var(--leaf) 12%, transparent); color: var(--leaf); font-weight: 600; }
+.posters .medal--silver { background: rgba(111, 127, 133, 0.14); color: #55646a; }
+.cinema__screen { border-radius: var(--r-lg); outline-offset: 10px; }
+
+/* ==========================================================================
+   Phones: the photos make a small grid at the top, the tree grows in the
+   middle and the words sit at the bottom
+   ========================================================================== */
+@media (max-width: 1000px) {
+  .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(140px, 30vw, 240px); }
+}
+@media (max-width: 900px) {
+  .caption--photos::before { display: none; }
+  .photos, .chapter[data-side='right'] .photos { position: absolute; left: 16px; right: 16px; top: calc(var(--header-h) + 12px); width: auto; height: 25svh; aspect-ratio: auto; transform: none; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+  .chapter[data-side] .photos .ph { position: relative; inset: auto; width: auto; min-height: 0; aspect-ratio: auto; transform: none !important; }
+  .ph--1 { grid-row: span 2; }
+  .ph--2:last-child { grid-row: span 2; }
+  .photos .ph figure, [data-theme='dark'] .photos .ph figure { border-radius: 16px; box-shadow: none; }
+  .words, .chapter[data-side='right'] .words { left: 0; right: 0; bottom: 0; width: auto; isolation: isolate; padding: 64px 22px calc(22px + env(safe-area-inset-bottom)); }
+  .words::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(var(--scrim), 0), rgba(var(--scrim), 0.93) 64px, rgba(var(--scrim), 0.97)); }
+  .words .kicker { margin-bottom: 12px; }
+  .words .display, .home .chapter .words .display { font-size: clamp(28px, 7.8vw, 38px); margin-bottom: 10px; }
+  .words__lede { margin-bottom: 12px; font-size: 15.5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+  .display--hero, .home .chapter--hero .display--hero { font-size: clamp(42px, 11vw, 56px); }
+  .marquee, .marquee__track { gap: 10px; }
+  .marquee__track img { height: 180px; border-radius: 16px; }
+  .filters { flex-wrap: nowrap; justify-content: flex-start; justify-self: stretch; margin: 0 -20px; padding: 2px 20px 6px; overflow-x: auto; scrollbar-width: none; }
+  .filters::-webkit-scrollbar { display: none; }
+  .mosaic { gap: 10px; }
+  .mosaic .tile, .grid .tile { border-radius: 16px; }
+  .mosaic .tile figcaption { padding: 36px 14px 12px; font-size: 14px; }
+  .mosaic .tile--big figcaption { padding: 50px 16px 14px; font-size: 19px; }
+  #photo-list.grid { columns: 2; column-gap: 10px; }
+  #photo-list .tile { margin-bottom: 10px; }
+  .posters { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 74%; gap: 16px; margin: 0 -20px; padding: 0 20px 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .posters::-webkit-scrollbar { display: none; }
+  .posters .poster { scroll-snap-align: center; }
+}

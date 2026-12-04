@@ -18,6 +18,8 @@ const DAY = {
   hemiSky: '#e4f4ff', hemiGround: '#7a6646',
   sun: 2.6, hemi: 1.25, sunGlow: 0.75, stars: 0, fireflies: 0, pollen: 0.6, wind: 0.7, petals: 0, soil: 1,
   water: 0, gather: 0, fill: 0.65,
+  // camera tweaks a chapter can set with data-camera="shift:0, zoom:1.1" (see World)
+  zoom: 1, lift: 0, phoneLift: 0.16, phoneZoom: 1,
 };
 
 export const STAGES = {
@@ -54,7 +56,7 @@ export const STAGES = {
     sun: 1.8, hemi: 0.8, sunGlow: 0.5, pollen: 0.9, fireflies: 0.3, fill: 0.95,
   },
   bloom: {
-    ...DAY, tx: 0, ty: 5.4, tz: 0, dist: 13, az: -46, el: 5, shift: 0.25,
+    ...DAY, tx: 0, ty: 5.4, tz: 0, dist: 13, az: -46, el: 5, shift: 0.32,
     grow: 1, roots: 1, leaves: 1, bloom: 1, fruit: 0, age: 0.76, petals: 1,
     skyTop: '#f1ccd3', skyBottom: '#fbf1ea', sunColor: '#ffe6e0', hemiSky: '#fff0f4', pollen: 0.8,
   },
@@ -126,10 +128,20 @@ function materialise(stage) {
   return s;
 }
 
+/** data-camera="shift:0, zoom:1.1, lift:0.02, phoneLift:0" → { shift: 0, zoom: 1.1, … } */
+function cameraOverrides(el) {
+  const out = {};
+  for (const part of (el.dataset.camera || '').split(',')) {
+    const [key, value] = part.split(':').map((x) => x.trim());
+    if (key && value !== '' && Number.isFinite(Number(value))) out[key] = Number(value);
+  }
+  return out;
+}
+
 export class Director {
   constructor(sections) {
     this.sections = sections;
-    this.states = sections.map((el) => materialise(STAGES[el.dataset.stage] || STAGES.hero));
+    this.states = sections.map((el) => materialise({ ...(STAGES[el.dataset.stage] || STAGES.hero), ...cameraOverrides(el) }));
     this.numKeys = Object.keys(this.states[0]).filter((k) => !COLOR_KEYS.includes(k));
     this.current = materialise(STAGES[sections[0].dataset.stage]);
     this.target = materialise(STAGES[sections[0].dataset.stage]);
