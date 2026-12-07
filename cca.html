@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Co-Curricular Activities (CCA) | SEED Global School</title>
+  <meta name="description" content="Co-Curricular Activities at SEED Global School: robotics, taekwondo, chess, abacus, music, dance, clay modelling, craft and drawing." />
+  <meta name="theme-color" content="#0c2f2a" />
+  <meta property="og:title" content="Co-Curricular Activities (CCA) | SEED Global School" />
+  <meta property="og:description" content="Co-Curricular Activities at SEED Global School: robotics, taekwondo, chess, abacus, music, dance, clay modelling, craft and drawing." />
+  <meta property="og:image" content="assets/img/gallery/oppana.webp" />
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles/main.css" />
+  <link rel="stylesheet" href="/src/styles/redesign.css" />
+</head>
+<body class="page journey-page page--cca">
+  <canvas id="webgl" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+<!-- @include header.html -->
+
+  <main id="main">
+    <section class="chapter chapter--hero chapter--page" id="top" data-stage="ccaHero" data-theme="light" data-side="left" data-name="CCA">
+      <div class="frame">
+        <div class="caption caption--hero">
+          <nav class="crumbs" aria-label="Breadcrumb" data-hero><a href="index.html">Home</a><span>/</span><span>Student life</span><span>/</span><span aria-current="page">Co-Curricular Activities</span></nav>
+          <h1 class="display display--hero display--page" data-hero-title>
+            <span class="line">Beyond</span>
+            <span class="line"><em>the classroom</em></span>
+          </h1>
+          <p class="lede" data-hero>Robotics, taekwondo, chess, abacus, music, dance, clay modelling, craft and drawing: nine ways for every child to discover a talent.</p>
+          <div class="actions" data-hero><a class="btn btn--gold" href="#activities">Our activities</a><a class="btn btn--outline" href="admissions.html#enquire">Enquire</a></div>
+        </div>
+        <p class="scroll-hint" data-hero><span class="scroll-hint__line"></span>Scroll to explore</p>
+      </div>
+    </section>
+    <section class="chapter chapter--last" id="beyond" data-stage="bloom" data-theme="dark" data-side="right" data-name="Beyond textbooks" data-arrive="0.2" data-leave="1">
+      <div class="frame"><div class="caption">
+        <p class="kicker"><span class="kicker__num">01</span>Co-Curricular Activities (CCA)</p>
+        <h2 class="display" data-split>Education beyond <em>textbooks</em></h2>
+        <p class="lede" data-reveal>At SEED Global School, we believe that education goes beyond textbooks and classrooms. Our Co-Curricular Activities (CCA) programme provides students with opportunities to explore their interests, discover hidden talents, develop new skills and build confidence.</p>
+        <a class="link-arrow" href="#activities" data-reveal>See all nine activities</a>
+      </div></div>
+    </section>
+
+    <section class="section" id="activities">
+      <div class="container">
+        <header class="section-head">
+          <div><p class="kicker">Our CCA programme</p><h2 class="section-title" data-split>Nine ways <em>to shine</em></h2></div>
+          <p class="section-head__text" data-reveal>Through a diverse range of engaging activities, we encourage creativity, critical thinking, physical fitness, teamwork and self-expression.</p>
+        </header>
+        <!-- TODO: confirm each activity's description, days and teachers with the school (all editable in the admin panel's Website text) -->
+        <ol class="ways">
+          <li class="way" data-reveal>
+            <span class="way__num">01</span>
+            <h3 class="way__name">Robotics</h3>
+            <div class="way__body"><p>Children build and program simple robots, learning to plan, test and solve problems together.</p>
+            <ul class="way__chips"><li>Problem solving</li><li>Coding</li><li>Teamwork</li></ul></div>
+          </li>
+          <li class="way" data-reveal>
+            <span class="way__num">02</span>
+            <h3 class="way__name">Taekwondo</h3>
+            <div class="way__body"><p>The Korean martial art builds strength, balance, focus and self-discipline, one belt at a time.</p>
+            <ul class="way__chips"><li>Fitness</li><li>Self-discipline</li></ul></div>
+          </li>
+          <li class="way" data-reveal>
+            <span class="way__num">03</span>
+            <h3 class="way__name">Chess</h3>
+            <div class="way__body"><p>Thinking ahead, patience and fair play over the chessboard.</p>
+            <ul class="way__chips"><li>Critical thinking</li><li>Concentration</li></ul></div>
+          </li>
+          <li class="way" data-reveal>
+            <span class="way__num">04</span>
+            <h3 class="way__name">Abacus</h3>
+            <div class="way__body"><p>Quick, confident mental maths with the abacus, which also sharpens memory and concentration.</p>
+            <ul class="way__chips"><li>Mental maths</li><li>Memory</li></ul></div>
+          </li>
+          <li class="way" data-reveal>
+            <span class="way__num">05</span>
+            <h3 class="way__name">Music</h3>
+            <div class="way__body"><p>Singing and playing together, finding rhythm, melody and a voice of one’s own.</p>
+            <ul class="way__chips"><li>Self-expression</li><li>Rhythm</li></ul></div>
+          </li>
+          <li class="way" data-reveal>
+            <span class="way__num">06</span>
+            <h3 class="way__name">Dance</h3>
+            <div class="way__body"><p>Rhythm, movement and confidence, in practice and on stage.</p>
+            <ul class="way__chips"><li>Fitness</li><li>Confidence</li></ul></div>
+          </li>
+          <li class="way" data-reveal>
+            <span class="way__num">07</span>
+            <h3 class="way__name">Clay Modelling</h3>
+            <div class="way__body"><p>Shaping clay into figures and pots builds imagination and fine motor skills.</p>
+            <ul class="way__chips"><li>Creativity</li><li>Fine motor skills</li></ul></div>
+          </li>
+          <li class="way" data-reveal>
+            <span class="way__num">08</span>
+            <h3 class="way__name">Craft</h3>
+            <div class="way__body"><p>Paper, fabric and found materials become cards, models and decorations.</p>
+            <ul class="way__chips"><li>Creativity</li><li>Patience</li></ul></div>
+          </li>
+          <li class="way" data-reveal>
+            <span class="way__num">09</span>
+            <h3 class="way__name">Drawing</h3>
+            <div class="way__body"><p>Sketching and colouring from imagination and from what children see around them.</p>
+            <ul class="way__chips"><li>Observation</li><li>Imagination</li></ul></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- photos from a CCA album in the admin panel's Photo gallery (src/cms/album.js); hidden until there is one -->
+    <section class="section section--tint" id="cca-photos" data-album="cca, co-curricular, robotics, taekwondo, chess, abacus, clay, craft, drawing" hidden data-cms>
+      <div class="container">
+        <header class="section-head">
+          <div><p class="kicker">Photos</p><h2 class="section-title">CCA <em>in action</em></h2></div>
+          <p class="section-head__text">The latest photos from our activities.</p>
+        </header>
+        <div class="grid album-list"></div>
+        <div class="center"><button class="btn btn--outline album-more" type="button" hidden data-cms>More photos</button></div>
+      </div>
+    </section>
+
+    <section class="section" id="explore">
+      <div class="container">
+        <header class="section-head">
+          <div><p class="kicker">Keep exploring</p><h2 class="section-title" data-split>More of <em>life at SEED</em></h2></div>
+        </header>
+        <div class="explore">
+          <a class="explore__item" href="sports.html" data-reveal><img src="assets/img/gallery/yoga-day.webp" alt="" loading="lazy" style="object-position: 60% 50%" /><span><strong>Sports</strong><em>Sports and games, yoga and karate</em></span></a>
+          <a class="explore__item" href="arts.html" data-reveal><img src="assets/img/gallery/oppana.webp" alt="" loading="lazy" /><span><strong>Arts</strong><em>Art, dance, song and stage</em></span></a>
+          <a class="explore__item" href="events.html" data-reveal><img src="assets/img/gallery/mont-opening-day-2.webp" alt="" loading="lazy" /><span><strong>Events</strong><em>A year of celebrations</em></span></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+<!-- @include footer.html -->
+  <script type="module" src="/src/page.js"></script>
+</body>
+</html>

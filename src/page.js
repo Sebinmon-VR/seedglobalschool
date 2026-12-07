@@ -12,7 +12,7 @@ import { startSiteContent } from './cms/content.js';
 import { initAlbumLinks } from './cms/albumPhotos.js';
 import { initFloatingPhotos } from './ui/floating-photos.js';
 
-/* Inner pages: About, Academics, Admissions, Events, News, Gallery, Videos, Contact, Disclosure, articles */
+/* Inner pages: About, Academics, Admissions, Events, News, Gallery, Videos, Careers, Contact, Disclosure, articles */
 gsap.registerPlugin(ScrollTrigger, SplitText);
 // words, links and the calendar changed in the admin panel: before anything is animated
 startSiteContent();
@@ -54,6 +54,9 @@ if (document.body.classList.contains('page--post')) {
 }
 if (document.getElementById('latest-photos')) {
   import('./cms/gallery.js').then(({ initGallery }) => initGallery({ reduced, scrollToEl }));
+}
+if (document.getElementById('job-list') || document.getElementById('apply-form')) {
+  import('./cms/careers.js').then(({ initCareers }) => initCareers({ reduced, scrollToEl }));
 }
 if (document.getElementById('video-list')) {
   import('./cms/videos.js').then(({ initVideos }) => initVideos({ reduced, openFrame, openFile }));

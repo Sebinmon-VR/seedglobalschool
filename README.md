@@ -39,16 +39,18 @@ To deploy, upload the contents of `dist/` to any static host.
 | Subjects | `subjects.html` | Subjects at each stage (tabs), six subject areas, labs and library, learning days from the calendar, the Maths Exhibition video |
 | Sports | `sports.html` | Sports and games, yoga, karate and the Sports Meet, the sports dates from the calendar, sports photos from the admin panel |
 | Arts | `arts.html` | Six art forms, the prize posters, the arts dates from the calendar, arts photos from the admin panel |
+| Activities (CCA) | `cca.html` | Co-Curricular Activities: robotics, taekwondo, chess, abacus, music, dance, clay modelling, craft and drawing, and photos from a CCA album in the admin panel (an album whose name starts with *CCA*, *Co-curricular*, *Robotics*, *Taekwondo*, *Chess*, *Abacus*, *Clay*, *Craft* or *Drawing*) |
 | Admissions | `admissions.html` | Who can apply, the 4 steps, fee and calendar documents, enquiry form |
 | Events | `events.html` | Month-by-month calendar (with "See photos" on days that have an album) and signature celebrations |
 | News & Notices | `news.html` | Live stream, notice board, news posts, upcoming events, photos and videos, all from the admin panel |
 | Article | `post.html?slug=…` | One news post from the admin panel, with share links and "More news" |
 | Photos | `gallery.html` | Albums from the admin panel (one per day or event, the chosen one plays as a carousel; `gallery.html?album=<name>` opens one), latest photos with album filters, the built-in photo mosaic, prize-winner posters |
 | Videos | `videos.html` | Featured video player (the panel's featured videos, then the built-in YouTube episodes) and every video from the admin panel: YouTube, Instagram, Facebook, Vimeo and uploads, with category filters |
+| Careers | `careers.html` | Open positions from the admin panel (each with details and Apply; `careers.html#job-<slug>` opens one), what working at SEED offers, and an application form with a CV upload that goes to the panel's Applications inbox |
 | Contact | `contact.html` | Address, phones and email, map, message form, careers |
 | Disclosure | `disclosure.html` | CBSE Mandatory Public Disclosure |
 
-In the header bar, **Academics** opens Programmes and Subjects, **Student life** opens Sports, Arts and Events, and **Gallery** opens Photos and Videos (on hover, keyboard focus or tap). Below 1280px wide the bar shows only the Menu button. The header, full-screen menu and footer are shared. They live in `partials/header.html` and `partials/footer.html` and are pulled into every page at build time with `<!-- @include header.html -->`.
+In the header bar, **Academics** opens Programmes and Subjects, **Student life** opens Sports, Arts, Activities (CCA) and Events, and **Gallery** opens Photos and Videos (on hover, keyboard focus or tap). Below 1280px wide the bar shows only the Menu button. The header, full-screen menu and footer are shared. They live in `partials/header.html` and `partials/footer.html` and are pulled into every page at build time with `<!-- @include header.html -->`.
 
 ## Updating content
 
@@ -83,6 +85,8 @@ Day-to-day content is managed in the SEED Web Admin control panel ([github.com/S
 | **Website documents** | Every document the site links to (`public/docs/`). A replaced file is linked everywhere the original was |
 | **Website images** | Every picture built into the site. A replaced picture shows on every page that uses it; *Reset* brings back the original |
 | **Enquiries** | The Admissions and Contact forms post here (source "Website · Admissions" / "Website · Contact") |
+| **Careers: Job openings** | The Careers page lists published openings until their closing date. While there are any, a *Hiring* tag shows next to Careers in the top bar and menu |
+| **Careers: Applications** | The Careers page form posts here with the applicant's CV (PDF or Word, up to 5 MB). CVs are kept privately in the panel and only signed-in admins can download them. If the panel can't be reached, the form offers an email to hr@seedglobalschool.com |
 
 **Setup (once):**
 

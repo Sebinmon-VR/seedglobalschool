@@ -112,6 +112,18 @@ Object.assign(STAGES, {
     skyTop: '#1b1638', skyBottom: '#5b3a5e', sunColor: '#ffb9a0', hemiSky: '#9f8fd0', hemiGround: '#1d1620',
     sun: 1.3, hemi: 0.7, sunGlow: 0.6, stars: 0.7, fireflies: 0.7, pollen: 0.2, fill: 1.1,
   },
+  // CCA: the tree in blossom on a bright, playful morning, petals and pollen in the air
+  ccaHero: {
+    ...DAY, tx: 0, ty: 5.0, tz: 0, dist: 14.5, az: 96, el: 11, shift: 0.24,
+    grow: 1, roots: 1, leaves: 1, bloom: 0.8, fruit: 0.3, age: 0.8, petals: 0.7,
+    skyTop: '#c9dcef', skyBottom: '#fbf2e2', sunColor: '#fff1d2', hemiSky: '#f1f6ff', sun: 2.7, pollen: 0.9, wind: 1.0,
+  },
+  // Careers: the tree in fruit on a warm, clear morning: a place to grow
+  careersHero: {
+    ...DAY, tx: 0, ty: 4.4, tz: 0, dist: 15.5, az: -36, el: 9, shift: 0.24,
+    grow: 1, roots: 1, leaves: 1, bloom: 0.3, fruit: 1, age: 0.9,
+    skyTop: '#bfdbe6', skyBottom: '#f8f1df', sunColor: '#fff0cc', hemiSky: '#eaf6ff', sun: 2.6, pollen: 0.6, wind: 0.8,
+  },
   // Contact: the whole tree at dusk, ready to welcome visitors
   contactHero: {
     ...DAY, tx: 0, ty: 3.8, tz: 0, dist: 17.5, az: -14, el: 8, shift: 0.24,

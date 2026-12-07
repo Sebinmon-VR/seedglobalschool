@@ -1,8 +1,9 @@
 /**
  * Connection to the SEED Web Admin control panel (github.com/Sebinmon-VR/seedwebadmin).
  *
- * The panel's public API supplies the news, notices, events, live streams, photos and
- * videos shown on the website, and its inbox receives the admission enquiry forms.
+ * The panel's public API supplies the news, notices, events, live streams, photos,
+ * videos and job openings shown on the website, and its inboxes receive the admission
+ * enquiry forms and job applications (with a CV).
  *
  * The panel's address can be changed at build time with VITE_CMS_URL, for example
  *   VITE_CMS_URL=http://localhost:4000 npm run dev
@@ -29,6 +30,7 @@ async function request(path, { params, method = 'GET', body, timeout = 12000 } =
   for (const [k, v] of Object.entries(params || {})) {
     if (v !== undefined && v !== null && v !== '') url.searchParams.set(k, v);
   }
+  const isForm = typeof FormData !== 'undefined' && body instanceof FormData; // multipart (a CV upload)
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeout);
   let res;
@@ -37,8 +39,8 @@ async function request(path, { params, method = 'GET', body, timeout = 12000 } =
       method,
       signal: ctrl.signal,
       credentials: 'omit',
-      headers: body ? { 'Content-Type': 'application/json', Accept: 'application/json' } : { Accept: 'application/json' },
-      body: body ? JSON.stringify(body) : undefined,
+      headers: body && !isForm ? { 'Content-Type': 'application/json', Accept: 'application/json' } : { Accept: 'application/json' },
+      body: body ? (isForm ? body : JSON.stringify(body)) : undefined,
     });
   } catch {
     throw new CmsError('Could not reach the school office server.');
@@ -68,4 +70,8 @@ export const cms = {
   albums: () => request('/gallery/albums'),
   videos: (params) => request('/videos', { params }),
   sendEnquiry: (data) => request('/enquiries', { method: 'POST', body: data, timeout: 20000 }),
+  jobs: () => request('/jobs'),
+  job: (slug) => request(`/jobs/${encodeURIComponent(slug)}`),
+  /** FormData: job_id, name, phone, email, qualification, experience, message, website (honeypot), cv (file) */
+  sendApplication: (formData) => request('/applications', { method: 'POST', body: formData, timeout: 90000 }),
 };

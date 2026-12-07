@@ -8,6 +8,7 @@ import { esc, safeUrl } from './format.js';
  *    (the built-in file shows until then)
  *  - the scrolling notice ticker in the top bar (notices marked "Show in ticker")
  *  - a "Live now" badge while an event is live (Go live button, or between its start and end)
+ *  - a "Hiring" tag on the Careers links while the panel has open positions
  */
 export function initCmsSite() {
   if (!cmsEnabled) return;
@@ -17,6 +18,7 @@ export function initCmsSite() {
       swapSiteImages(home.site_images || {});
       renderTicker(home.ticker || []);
       renderLiveBadge(home.live_events || []);
+      markHiring(Number(home.open_jobs) || 0);
     })
     .catch((err) => console.info('[SEED] Control panel content is unavailable:', err.message));
 }
@@ -97,4 +99,13 @@ function renderLiveBadge(events) {
   const update = () => a.classList.toggle('is-away', window.scrollY > window.innerHeight * 0.6);
   window.addEventListener('scroll', update, { passive: true });
   update();
+}
+
+/** "Hiring" next to the Careers links in the top bar and menu while there are openings. */
+function markHiring(count) {
+  if (!count) return;
+  document.querySelectorAll('.topbar a[href="careers.html"], .menu__info a[href="careers.html"]').forEach((a) => {
+    a.classList.add('is-hiring');
+    a.setAttribute('aria-label', `Careers: ${count} open position${count === 1 ? '' : 's'}`);
+  });
 }

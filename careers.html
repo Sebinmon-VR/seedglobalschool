@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Careers | SEED Global School</title>
+  <meta name="description" content="Teach and work at SEED Global School, Maranchery, Ponnani: open positions and how to apply." />
+  <meta name="theme-color" content="#0c2f2a" />
+  <meta property="og:title" content="Careers | SEED Global School" />
+  <meta property="og:description" content="Teach and work at SEED Global School: open positions and how to apply." />
+  <meta property="og:image" content="assets/img/gallery/parent-orientation-1.webp" />
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles/main.css" />
+  <link rel="stylesheet" href="/src/styles/redesign.css" />
+</head>
+<body class="page journey-page page--careers">
+  <canvas id="webgl" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+<!-- @include header.html -->
+
+  <main id="main">
+    <section class="chapter chapter--hero chapter--page" id="top" data-stage="careersHero" data-theme="light" data-side="left" data-name="Careers">
+      <div class="frame">
+        <div class="caption caption--hero">
+          <nav class="crumbs" aria-label="Breadcrumb" data-hero><a href="index.html">Home</a><span>/</span><span aria-current="page">Careers</span></nav>
+          <h1 class="display display--hero display--page" data-hero-title>
+            <span class="line">Grow</span>
+            <span class="line"><em>with us</em></span>
+          </h1>
+          <p class="lede" data-hero>We are looking for teachers and staff who love learning as much as our children do. See our open positions and apply in a few minutes.</p>
+          <div class="actions" data-hero><a class="btn btn--gold" href="#openings">See open positions</a><a class="btn btn--outline" href="#apply">Send your CV</a></div>
+        </div>
+        <p class="scroll-hint" data-hero><span class="scroll-hint__line"></span>Scroll to explore</p>
+      </div>
+    </section>
+    <section class="chapter chapter--last" id="why" data-stage="fruit" data-theme="dark" data-side="right" data-name="Why SEED" data-arrive="0.2" data-leave="1">
+      <div class="frame"><div class="caption">
+        <p class="kicker"><span class="kicker__num">01</span>Why work here</p>
+        <h2 class="display" data-split>A place for teachers <em>to grow, too</em></h2>
+        <p class="lede" data-reveal>Our 48 educators teach in a caring, collaborative school, and keep learning themselves.</p>
+        <ol class="mini-values" data-reveal>
+          <li><span>01</span>Faculty development</li><li><span>02</span>Montessori training</li><li><span>03</span>Labs and library</li><li><span>04</span>A team that cares</li>
+        </ol>
+        <a class="link-arrow" href="#openings" data-reveal>See open positions</a>
+      </div></div>
+    </section>
+
+    <!-- job openings from the admin panel's Careers (src/cms/careers.js) -->
+    <section class="section" id="openings">
+      <div class="container">
+        <header class="section-head">
+          <div><p class="kicker">Open positions</p><h2 class="section-title" data-split>Join our <em>team</em></h2></div>
+          <p class="section-head__text" data-reveal>Every opening at SEED Global School, straight from the school office. Choose one to read more and apply.</p>
+        </header>
+        <div class="jobs" id="job-list" aria-live="polite"></div>
+        <div class="jobs-empty" id="jobs-empty" hidden data-cms>
+          <h3>No openings right now</h3>
+          <p>We are always happy to hear from good teachers and staff. Send us your CV below and we will keep it for the next opening.</p>
+          <a class="link-arrow" href="#apply">Send your CV</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="growth">
+      <div class="container">
+        <header class="section-head">
+          <div><p class="kicker">Working at SEED</p><h2 class="section-title" data-split>What we <em>offer</em></h2></div>
+        </header>
+        <ol class="values-grid">
+          <li data-reveal><span>01</span><h3>Faculty development</h3><p>Regular faculty development programmes, workshops and SEED Talks help every teacher keep growing.</p></li>
+          <li data-reveal><span>02</span><h3>Montessori and CBSE</h3><p>Teach a Montessori foundation and the CBSE curriculum, with the Montessori Teacher Training Course on our campus.</p></li>
+          <li data-reveal><span>03</span><h3>Room to teach well</h3><p>Smart classrooms, labs and a library on a 14,787 m² campus, with class sizes that let you know every child.</p></li>
+          <li data-reveal><span>04</span><h3>A caring team</h3><p>Supportive Heads of School and colleagues who plan, celebrate and solve problems together.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--dark" id="apply">
+      <div class="container form-split">
+        <div>
+          <p class="kicker">Apply</p>
+          <h2 class="section-title" data-split>Send us <em>your CV</em></h2>
+          <p class="lead" data-reveal>Fill in a few details and attach your CV (PDF or Word, up to 5 MB). Our team reads every application and will call you if your profile matches.</p>
+          <ul class="contact-list" data-reveal>
+            <li><span>Email</span><a href="mailto:hr@seedglobalschool.com?subject=Career%20application">hr@seedglobalschool.com</a></li>
+            <li><span>Call</span><a href="tel:+918593990033">+91 85939 90033</a></li>
+          </ul>
+        </div>
+        <div class="form-card" data-reveal>
+            <form class="enquiry apply-form" id="apply-form" novalidate data-application>
+              <div class="enquiry__row">
+                <label><span>Your name</span><input name="name" required autocomplete="name" /></label>
+                <label><span>Phone</span><input name="phone" required type="tel" autocomplete="tel" inputmode="tel" placeholder="+91" /></label>
+              </div>
+              <div class="enquiry__row">
+                <label><span>Email <em>(optional)</em></span><input name="email" type="email" autocomplete="email" /></label>
+                <label><span>Position</span>
+                  <select name="job_id" id="apply-job">
+                    <option value="">General application</option>
+                  </select>
+                </label>
+              </div>
+              <div class="enquiry__row">
+                <label><span>Qualification</span><input name="qualification" placeholder="e.g. M.Sc., B.Ed." /></label>
+                <label><span>Experience</span><input name="experience" placeholder="e.g. 4 years teaching Grade 3" /></label>
+              </div>
+              <label><span>A few words about you <em>(optional)</em></span><textarea name="message" rows="3"></textarea></label>
+              <label class="apply-file"><span>Your CV</span><input name="cv" type="file" required accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" /><small class="apply-file__note">PDF or Word, up to 5 MB</small></label>
+              <label class="enquiry__trap" aria-hidden="true" data-no-edit>Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label>
+              <button class="btn btn--gold" type="submit">Send application</button>
+              <p class="enquiry__status" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+<!-- @include footer.html -->
+  <script type="module" src="/src/page.js"></script>
+</body>
+</html>

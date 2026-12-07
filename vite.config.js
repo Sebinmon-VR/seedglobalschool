@@ -5,7 +5,7 @@ import { annotate } from './tools/site-content.js';
 import { CALENDAR_YEAR, EVENTS, MONTHS, TAGS } from './src/data/events.js';
 
 const root = import.meta.dirname;
-const pages = ['index', 'about', 'academics', 'subjects', 'sports', 'arts', 'admissions', 'events', 'news', 'post', 'gallery', 'videos', 'contact', 'disclosure'];
+const pages = ['index', 'about', 'academics', 'subjects', 'sports', 'arts', 'admissions', 'events', 'news', 'post', 'gallery', 'videos', 'careers', 'cca', 'contact', 'disclosure'];
 
 const pageOf = (file) => file.split(/[\\/]/).pop().replace(/\.html$/, '');
 const readPartial = (file) => fs.readFileSync(resolve(root, 'partials', file), 'utf-8');
@@ -41,7 +41,7 @@ function htmlIncludes() {
 const PAGE_NAMES = {
   index: 'Home', about: 'About', academics: 'Academics', subjects: 'Subjects', sports: 'Sports', arts: 'Arts',
   admissions: 'Admissions', events: 'Events', news: 'News',
-  post: 'Articles', gallery: 'Gallery', videos: 'Videos', contact: 'Contact', disclosure: 'Disclosure', header: 'Menu', footer: 'Footer',
+  post: 'Articles', gallery: 'Gallery', videos: 'Videos', careers: 'Careers', cca: 'CCA', contact: 'Contact', disclosure: 'Disclosure', header: 'Menu', footer: 'Footer',
 };
 const ENTITIES = { amp: '&', quot: '"', '#39': "'", rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', ndash: '–', mdash: '—', nbsp: ' ' };
 const decode = (s) => s.replace(/&(\w+|#\d+);/g, (m, e) => ENTITIES[e] ?? m);
@@ -107,7 +107,7 @@ function siteImagesManifest() {
 const PAGE_LABELS = {
   all: 'Every page: header, menu & footer', index: 'Home', about: 'About', academics: 'Academics', subjects: 'Subjects',
   sports: 'Sports', arts: 'Arts', admissions: 'Admissions', events: 'Events', news: 'News & notices', post: 'News article page',
-  gallery: 'Photo gallery', videos: 'Videos', contact: 'Contact', disclosure: 'Public disclosure',
+  gallery: 'Photo gallery', videos: 'Videos', careers: 'Careers', cca: 'Activities (CCA)', contact: 'Contact', disclosure: 'Public disclosure',
 };
 
 function collectSiteContent() {
