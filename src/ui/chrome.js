@@ -14,6 +14,27 @@ export function initChrome({ lenis, reduced }) {
   });
   document.querySelectorAll('.js-year').forEach((el) => (el.textContent = new Date().getFullYear()));
 
+  // header dropdowns (Academics, Student life): CSS opens them on hover and keyboard
+  // focus; a button opener also toggles on click/tap, and Escape closes
+  document.querySelectorAll('.nav__item').forEach((item) => {
+    const opener = item.querySelector('.nav__trigger');
+    const set = (open) => {
+      item.classList.toggle('is-open', open);
+      if (opener.tagName === 'BUTTON') opener.setAttribute('aria-expanded', String(open));
+    };
+    if (opener.tagName === 'BUTTON') opener.addEventListener('click', () => set(!item.classList.contains('is-open')));
+    item.addEventListener('mouseleave', () => set(false));
+    item.addEventListener('focusout', (e) => !item.contains(e.relatedTarget) && set(false));
+    item.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      set(false);
+      item.classList.add('is-shut'); // hide it even though focus stays inside
+      opener.focus();
+    });
+    item.addEventListener('pointerenter', () => item.classList.remove('is-shut'));
+    item.addEventListener('focusin', (e) => e.target !== opener && item.classList.remove('is-shut'));
+  });
+
   const setMenu = (open) => {
     body.classList.toggle('menu-open', open);
     btn.setAttribute('aria-expanded', String(open));

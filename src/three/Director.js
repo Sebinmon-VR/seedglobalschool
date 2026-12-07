@@ -105,6 +105,13 @@ Object.assign(STAGES, {
     skyTop: '#06151d', skyBottom: '#123b38', sunColor: '#9fc3ff', hemiSky: '#7aa7c7', hemiGround: '#1a1a14',
     sun: 0.9, hemi: 0.55, sunGlow: 0.2, stars: 1, fireflies: 1, pollen: 0.1, fill: 0.9,
   },
+  // Videos: the blossoming tree at twilight, like the lights going down before a show
+  videosHero: {
+    ...DAY, tx: 0, ty: 5.2, tz: 0, dist: 15, az: 28, el: 10, shift: 0.24,
+    grow: 1, roots: 1, leaves: 1, bloom: 0.9, fruit: 0, age: 0.75, petals: 0.5,
+    skyTop: '#1b1638', skyBottom: '#5b3a5e', sunColor: '#ffb9a0', hemiSky: '#9f8fd0', hemiGround: '#1d1620',
+    sun: 1.3, hemi: 0.7, sunGlow: 0.6, stars: 0.7, fireflies: 0.7, pollen: 0.2, fill: 1.1,
+  },
   // Contact: the whole tree at dusk, ready to welcome visitors
   contactHero: {
     ...DAY, tx: 0, ty: 3.8, tz: 0, dist: 17.5, az: -14, el: 8, shift: 0.24,
@@ -117,6 +124,24 @@ Object.assign(STAGES, {
     ...DAY, tx: 0, ty: 4.6, tz: 0, dist: 15, az: 52, el: 15, shift: 0.24,
     grow: 1, roots: 1, leaves: 1, bloom: 0, fruit: 0, age: 0.6,
     skyTop: '#c4dfec', skyBottom: '#f7f3e6', sunColor: '#fff4d6', hemiSky: '#eaf6ff', pollen: 1, wind: 1.1,
+  },
+  // Subjects: the tree in full leaf on a clear morning, a leaf for every lesson
+  subjectsHero: {
+    ...DAY, tx: 0, ty: 4.4, tz: 0, dist: 14.5, az: -78, el: 10, shift: 0.24,
+    grow: 1, roots: 1, leaves: 1, bloom: 0, fruit: 0, age: 0.5,
+    skyTop: '#bfdcd2', skyBottom: '#f5f1e4', wind: 0.9, pollen: 0.8,
+  },
+  // Sports: the whole tree from low down, like from the field, on a bright and breezy day
+  sportsHero: {
+    ...DAY, tx: 0, ty: 4.2, tz: 0, dist: 16, az: 112, el: 4, shift: 0.24,
+    grow: 1, roots: 1, leaves: 1, bloom: 0, fruit: 0, age: 0.8,
+    skyTop: '#a9d4ec', skyBottom: '#f7f2dc', sunColor: '#fff3cf', hemiSky: '#e6f5ff', sun: 2.9, wind: 1.4, pollen: 0.7,
+  },
+  // Arts: the tree in blossom under a soft lilac sky, petals drifting like confetti
+  artsHero: {
+    ...DAY, tx: 0, ty: 5.4, tz: 0, dist: 14, az: 148, el: 9, shift: 0.24,
+    grow: 1, roots: 1, leaves: 1, bloom: 1, fruit: 0, age: 0.75, petals: 1,
+    skyTop: '#dccbe8', skyBottom: '#fbefe8', sunColor: '#ffe9e0', hemiSky: '#f6efff', pollen: 0.8,
   },
 });
 

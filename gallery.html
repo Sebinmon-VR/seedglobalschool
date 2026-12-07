@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Gallery & Videos | SEED Global School</title>
-  <meta name="description" content="Photos, prize winners and videos from life at SEED Global School." />
+  <title>Photo Gallery | SEED Global School</title>
+  <meta name="description" content="Photos from every celebration and event at SEED Global School, and our prize winners." />
   <meta name="theme-color" content="#0c2f2a" />
-  <meta property="og:title" content="Gallery & Videos | SEED Global School" />
-  <meta property="og:description" content="Photos, prize winners and videos from life at SEED Global School." />
+  <meta property="og:title" content="Photo Gallery | SEED Global School" />
+  <meta property="og:description" content="Photos from every celebration and event at SEED Global School, and our prize winners." />
   <meta property="og:image" content="assets/img/gallery/yoga-day.webp" />
   <link rel="icon" type="image/png" href="assets/img/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -32,7 +32,7 @@
             <span class="line"><em>bloomed</em></span>
           </h1>
           <p class="lede" data-hero>Celebrations, culture, sport and stage. A glimpse of everyday life and the special days at SEED.</p>
-          <div class="actions" data-hero><a class="btn btn--gold" href="#photos">Photo gallery</a><a class="btn btn--line" href="#videos">Watch videos</a></div>
+          <div class="actions" data-hero><a class="btn btn--gold" href="#photos">See the photos</a><a class="btn btn--line" href="videos.html">Watch videos</a></div>
         </div>
         <p class="scroll-hint" data-hero><span class="scroll-hint__line"></span>Scroll to explore</p>
       </div>
@@ -53,6 +53,18 @@
       </div></div>
     </section>
 
+
+    <!-- one album per day or event in the admin panel's Photo gallery (src/cms/gallery.js); hidden until there is one -->
+    <section class="section" id="albums" hidden data-cms>
+      <div class="container">
+        <header class="section-head">
+          <div><p class="kicker">Albums</p><h2 class="section-title">Every day, <em>every event</em></h2></div>
+          <p class="section-head__text">Photos from each celebration and event, straight from the school. Choose one to see all its photos.</p>
+        </header>
+        <div class="album-show" id="album-show" data-cms></div>
+        <div class="albums" id="album-list"></div>
+      </div>
+    </section>
 
     <section class="section" id="photos">
       <div class="container">
@@ -93,43 +105,22 @@
       <div class="container">
         <header class="section-head">
           <div><p class="kicker">Achievements</p><h2 class="section-title" data-split>Prize winners <em>on stage</em></h2></div>
-          <p class="section-head__text" data-reveal>Honours from the KPSA Kalotsav and the Ponnani Sub-District School Kalolsavam.</p>
+          <div class="section-head__text" data-reveal><p>Honours from the KPSA Kalotsav and the Ponnani Sub-District School Kalolsavam.</p><a class="link-arrow" href="arts.html">Arts at SEED</a></div>
         </header>
         <div class="achievements__row posters">
-          <figure class="poster" data-reveal><button data-full="assets/img/gallery/oppana.webp"><img src="assets/img/gallery/oppana.webp" alt="KPSA Kalotsav 2022 first prize poster, Oppana" loading="lazy" /></button><figcaption><span class="medal">First prize</span><strong>Oppana</strong>KPSA Kalotsav 2022</figcaption></figure>
-          <figure class="poster" data-reveal><button data-full="assets/img/gallery/group-song.webp"><img src="assets/img/gallery/group-song.webp" alt="Ponnani Sub-District Kalolsavam first prize A grade poster, Group Song" loading="lazy" /></button><figcaption><span class="medal">First prize · A grade</span><strong>Group Song (LP)</strong>Sub-District Kalolsavam 2022–23</figcaption></figure>
-          <figure class="poster" data-reveal><button data-full="assets/img/gallery/patriotic-song.webp"><img src="assets/img/gallery/patriotic-song.webp" alt="KPSA Kalotsav 2022 second prize poster, Patriotic Song" loading="lazy" /></button><figcaption><span class="medal medal--silver">Second prize</span><strong>Patriotic Song</strong>KPSA Kalotsav 2022</figcaption></figure>
+          <figure class="poster" data-reveal><button data-full="assets/img/gallery/oppana.webp"><img src="assets/img/gallery/oppana.webp" alt="KPSA Kalotsav 2022 first prize poster, Oppana" loading="lazy" /></button><figcaption><span class="medal">First prize</span><strong>Oppana</strong><span>KPSA Kalotsav 2022</span></figcaption></figure>
+          <figure class="poster" data-reveal><button data-full="assets/img/gallery/group-song.webp"><img src="assets/img/gallery/group-song.webp" alt="Ponnani Sub-District Kalolsavam first prize A grade poster, Group Song" loading="lazy" /></button><figcaption><span class="medal">First prize · A grade</span><strong>Group Song (LP)</strong><span>Sub-District Kalolsavam 2022–23</span></figcaption></figure>
+          <figure class="poster" data-reveal><button data-full="assets/img/gallery/patriotic-song.webp"><img src="assets/img/gallery/patriotic-song.webp" alt="KPSA Kalotsav 2022 second prize poster, Patriotic Song" loading="lazy" /></button><figcaption><span class="medal medal--silver">Second prize</span><strong>Patriotic Song</strong><span>KPSA Kalotsav 2022</span></figcaption></figure>
         </div>
       </div>
     </section>
 
     <section class="section section--cinema" id="videos">
-      <div class="container cinema">
-        <div class="cinema__side">
-          <p class="kicker">Videos</p>
-          <h2 class="section-title" data-split>SEED <em>in motion</em></h2>
-          <ol class="episodes" id="episodes">
-              <li><button class="is-on" data-id="3yDhLbob-_c" data-thumb="https://i.ytimg.com/vi/3yDhLbob-_c/maxresdefault.jpg" data-zoom><span>01</span><strong>Onam Celebration</strong><em>2020</em></button></li>
-              <li><button data-id="XapMkENukXU" data-thumb="https://i.ytimg.com/vi/XapMkENukXU/maxresdefault.jpg"><span>02</span><strong>Azadi Ka Amrit Mahotsav</strong><em>Independence Day</em></button></li>
-              <li><button data-id="ZUacxV983g8" data-thumb="https://i.ytimg.com/vi/ZUacxV983g8/hqdefault.jpg"><span>03</span><strong>Maths Exhibition</strong><em>2019</em></button></li>
-              <li><button data-id="el4vC522at8" data-thumb="https://i.ytimg.com/vi/el4vC522at8/hqdefault.jpg"><span>04</span><strong>Kerala Piravi</strong><em>2019</em></button></li>
-              <li><button data-id="VkRiHFg5K5g" data-thumb="https://i.ytimg.com/vi/VkRiHFg5K5g/hqdefault.jpg"><span>05</span><strong>Say No to Drugs: a mime</strong><em>By young Seedlers</em></button></li>
-          </ol>
-          <a class="link-arrow link-arrow--light" href="https://www.youtube.com/channel/UCR3sSXCFX-BKe8i7DF6kHug" target="_blank" rel="noopener">More on our YouTube channel</a>
-        </div>
-        <div class="cinema__screen" id="screen" data-reveal>
-          <button class="screen__poster" id="screen-poster" aria-label="Play video">
-            <img id="screen-thumb" class="is-zoom" src="https://i.ytimg.com/vi/3yDhLbob-_c/maxresdefault.jpg" alt="" />
-            <span class="screen__play" aria-hidden="true"></span>
-            <span class="screen__title"><small>Now showing</small><span id="screen-title">Onam Celebration · 2020</span></span>
-          </button>
-        </div>
-      </div>
-      <div class="container follow">
-        <p>Follow our story</p>
+      <div class="container follow follow--solo">
+        <p>Videos from our celebrations and stage</p>
         <div class="follow__links">
+          <a href="videos.html">Watch the videos</a>
           <a href="https://www.instagram.com/seedglobalschool/" target="_blank" rel="noopener">Instagram</a>
-          <a href="https://www.facebook.com/seedglobalschool" target="_blank" rel="noopener">Facebook</a>
           <a href="https://www.youtube.com/channel/UCR3sSXCFX-BKe8i7DF6kHug" target="_blank" rel="noopener">YouTube</a>
         </div>
       </div>

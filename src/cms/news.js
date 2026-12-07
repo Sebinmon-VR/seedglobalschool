@@ -1,6 +1,8 @@
 import { cms, cmsEnabled } from './api.js';
 import { esc, fmtDate, dayMonth, fmtWhen, fmtTime, isoDate, paragraphs, playerUrl, safeUrl } from './format.js';
-import { EVENTS, MONTHS, MONTH_NAMES } from '../data/events.js';
+import { MONTH_NAMES } from '../data/events.js';
+import { getCalendar, onCalendar, albumLink } from './calendar.js';
+import { videoTile, bindVideoTiles } from './video.js';
 import { postCard } from './cards.js';
 import { pager as listPager, relayout } from './list.js';
 import { loadPhotoFeed } from './photos.js';
@@ -25,8 +27,9 @@ export function initNews({ reduced, openFrame, openFile, scrollToEl }) {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
     const all = [];
-    for (const m of MONTHS) {
-      for (const e of EVENTS[m] || []) {
+    const cal = getCalendar();
+    for (const m of cal.months) {
+      for (const e of cal.events[m] || []) {
         let d = new Date(today.getFullYear(), MONTH_INDEX[m], Number(e.day));
         if (d < today) d = new Date(today.getFullYear() + 1, MONTH_INDEX[m], Number(e.day));
         all.push({ title: e.title, when: `${Number(e.day)} ${MONTH_NAMES[m]}`, date: d });
@@ -34,7 +37,8 @@ export function initNews({ reduced, openFrame, openFile, scrollToEl }) {
     }
     return all.sort((a, b) => a.date - b.date).slice(0, n);
   }
-  renderComingUp(fromCalendar(4));
+  let fromPanelEvents = false; // the panel's own upcoming events win over the calendar
+  onCalendar(() => fromPanelEvents || renderComingUp(fromCalendar(4)));
 
   /* ---------- live now ---------- */
   async function loadLive() {
@@ -122,6 +126,7 @@ export function initNews({ reduced, openFrame, openFile, scrollToEl }) {
     if (!first?.total) return false;
     const next = first.items.filter((e) => e.state !== 'cancelled').slice(0, 4);
     if (next.length) {
+      fromPanelEvents = true;
       renderComingUp(next.map((e) => ({ title: e.title, when: fmtWhen(e.start_at) })));
       $('coming-all').hidden = false;
       $('coming-cal').hidden = true;
@@ -140,6 +145,7 @@ export function initNews({ reduced, openFrame, openFile, scrollToEl }) {
         <h4>${esc(e.title)}</h4>
         <p class="event__when">${esc([when, e.venue].filter(Boolean).join(' · '))}</p>
         ${e.description ? `<div class="event__text">${paragraphs(e.description)}</div>` : ''}
+        ${e.album && e.photo_count ? `<a class="cal__photos" href="${esc(albumLink(e.album))}" data-album-photos="${esc(e.album)}">See ${Number(e.photo_count)} photo${e.photo_count === 1 ? '' : 's'}</a>` : ''}
       </div>
       <span class="tag${cancelled ? ' tag--muted' : ''}">${cancelled ? 'Cancelled' : 'Upcoming'}</span>
     </li>`;
@@ -147,10 +153,9 @@ export function initNews({ reduced, openFrame, openFile, scrollToEl }) {
 
   /* ---------- photos, with album filters (shared with the Gallery page) ---------- */
   const loadPhotos = () =>
-    loadPhotoFeed({ list: $('photo-list'), more: $('photo-more'), filters: $('album-filters'), reduced, perPage: PER_PAGE.photos });
+    loadPhotoFeed({ list: $('photo-list'), more: $('photo-more'), filters: $('album-filters'), reduced, perPage: PER_PAGE.photos }).then((feed) => feed.has);
 
-  /* ---------- videos ---------- */
-  const videos = new Map();
+  /* ---------- videos (YouTube, Instagram, Facebook, Vimeo, uploads: src/cms/video.js) ---------- */
   async function loadVideos() {
     const p = pager({
       list: $('video-list'),
@@ -160,35 +165,8 @@ export function initNews({ reduced, openFrame, openFile, scrollToEl }) {
     });
     const first = await p.next();
     if (!first?.total) return false;
-    const list = $('video-list');
-    const play = (tile) => tile && playVideo(videos.get(tile.dataset.video));
-    list.addEventListener('click', (e) => play(e.target.closest('.mtile')));
-    list.addEventListener('keydown', (e) => {
-      if (e.key !== 'Enter' && e.key !== ' ') return;
-      const tile = e.target.closest('.mtile');
-      if (!tile) return;
-      e.preventDefault();
-      play(tile);
-    });
+    bindVideoTiles($('video-list'), { openFrame, openFile });
     return true;
-  }
-  function videoTile(v) {
-    videos.set(String(v.id), v);
-    const thumb = safeUrl(v.thumbnail_url);
-    const meta = [v.category, fmtDate(v.created_at)].filter(Boolean).map(esc).join(' · ');
-    return `<article class="mtile" data-video="${Number(v.id)}" tabindex="0" role="button" aria-label="Play video: ${esc(v.title)}">
-      <div class="mtile__img${thumb ? '' : ' mtile__img--empty'}">${thumb ? `<img src="${esc(thumb)}" alt="" loading="lazy" decoding="async" />` : '<img class="mtile__logo" src="assets/img/logo-footer.png" alt="" width="104" height="62" />'}<span class="mtile__play" aria-hidden="true"></span></div>
-      ${meta ? `<p class="mtile__when">${meta}</p>` : ''}<h4>${esc(v.title)}</h4>${v.description ? `<p>${esc(v.description)}</p>` : ''}
-    </article>`;
-  }
-  function playVideo(v) {
-    if (!v) return;
-    const file = v.source === 'upload' && safeUrl(v.video_url);
-    if (file) return openFile(file, v.title, safeUrl(v.thumbnail_url));
-    const embed = v.embed_url && playerUrl(v.embed_url, { autoplay: true });
-    if (embed) return openFrame(embed, v.title);
-    const link = safeUrl(v.video_url);
-    if (link) window.open(link, '_blank', 'noopener');
   }
 
   /* ---------- put it together ---------- */

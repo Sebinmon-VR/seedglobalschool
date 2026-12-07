@@ -2,8 +2,10 @@ import { cms, cmsEnabled } from './api.js';
 import { esc, safeUrl } from './format.js';
 
 /**
- * Site-wide things controlled from the admin panel:
- *  - pictures replaced under "Website images" (the built-in image shows until then)
+ * Site-wide things controlled from the admin panel (words, links and the calendar are in
+ * src/cms/content.js):
+ *  - pictures replaced under "Website images" and documents under "Website documents"
+ *    (the built-in file shows until then)
  *  - the scrolling notice ticker in the top bar (notices marked "Show in ticker")
  *  - a "Live now" badge while an event is live (Go live button, or between its start and end)
  */
@@ -24,12 +26,19 @@ export function initCmsSite() {
  * Keys match the list in site-images.json, e.g. "team/principal" or "gallery/yoga-day".
  */
 const IMG_PATH = /(?:^|\/)assets\/img\/(.+)\.(?:webp|jpe?g|png|gif|avif)$/i;
+const DOC_PATH = /(?:^|\/)docs\/(.+)\.(?:pdf|jpe?g|png|webp|docx?|xlsx?|pptx?)$/i;
 function swapSiteImages(replacements) {
   if (!Object.keys(replacements).length) return;
   const lookup = (value) => {
     const m = String(value || '').match(IMG_PATH);
     return (m && safeUrl(replacements[m[1]])) || null;
   };
+  // documents replaced under "Website documents" (keys like "docs/Academic-Calendar-2025-26")
+  document.querySelectorAll('a[href*="docs/"]').forEach((a) => {
+    const m = a.getAttribute('href').match(DOC_PATH);
+    const url = m && safeUrl(replacements[`docs/${m[1]}`]);
+    if (url) a.setAttribute('href', url);
+  });
   // links and lightbox sources: just point them at the new file
   for (const attr of ['data-full', 'data-img', 'data-thumb']) {
     document.querySelectorAll(`[${attr}*="assets/img/"]`).forEach((el) => {

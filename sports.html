@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Sports | SEED Global School</title>
+  <meta name="description" content="Sports and games, yoga and karate at SEED Global School, with a turf field, International Yoga Day and the Annual Sports Meet." />
+  <meta name="theme-color" content="#0c2f2a" />
+  <meta property="og:title" content="Sports | SEED Global School" />
+  <meta property="og:description" content="Sports and games, yoga and karate at SEED Global School." />
+  <meta property="og:image" content="assets/img/gallery/yoga-day.webp" />
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles/main.css" />
+  <link rel="stylesheet" href="/src/styles/redesign.css" />
+</head>
+<body class="page journey-page page--sports">
+  <canvas id="webgl" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+<!-- @include header.html -->
+
+  <main id="main">
+    <section class="chapter chapter--hero chapter--page" id="top" data-stage="sportsHero" data-theme="light" data-side="left" data-name="Sports">
+      <div class="frame">
+        <div class="caption caption--hero">
+          <nav class="crumbs" aria-label="Breadcrumb" data-hero><a href="index.html">Home</a><span>/</span><span>Student life</span><span>/</span><span aria-current="page">Sports</span></nav>
+          <h1 class="display display--hero display--page" data-hero-title>
+            <span class="line">Strong bodies,</span>
+            <span class="line"><em>happy hearts</em></span>
+          </h1>
+          <p class="lede" data-hero>Sports and games, yoga and karate give every SEED child a healthy habit, a team to belong to and a reason to cheer.</p>
+          <div class="actions" data-hero><a class="btn btn--gold" href="#play">What we play</a><a class="btn btn--outline" href="#sports-year">The sports year</a></div>
+        </div>
+        <p class="scroll-hint" data-hero><span class="scroll-hint__line"></span>Scroll to explore</p>
+      </div>
+    </section>
+    <section class="chapter chapter--photos chapter--last" id="field" data-stage="fruit" data-camera="shift:0.05, zoom:1.28, phoneLift:-0.03, phoneZoom:1.2" data-theme="light" data-side="right" data-name="On the field" data-arrive="0.2" data-leave="1">
+      <div class="frame"><div class="caption caption--photos">
+        <div class="photos">
+          <div class="ph ph--1" data-depth="0.4"><figure data-reveal><img src="assets/img/sports/sports-1.webp" alt="A student practising yoga on International Yoga Day" loading="lazy" /></figure></div>
+          <div class="ph ph--2" data-depth="0.8"><figure data-reveal><img src="assets/img/sports/sports-2.webp" alt="Students holding hands in a big circle on the school's turf field" loading="lazy" /></figure></div>
+        </div>
+        <div class="words">
+          <p class="kicker"><span class="kicker__num">01</span>On the field</p>
+          <h2 class="display" data-split>Room to <em>run and play</em></h2>
+          <p class="words__lede" data-reveal>A green turf field on our 14,787 m² campus, where children stretch, run and play together.</p>
+          <a class="link-arrow" href="#play" data-reveal>What we play</a>
+        </div>
+      </div></div>
+    </section>
+
+
+    <section class="section" id="play">
+      <div class="container">
+        <header class="section-head">
+          <div><p class="kicker">What we play</p><h2 class="section-title" data-split>Ways to <em>get moving</em></h2></div>
+          <p class="section-head__text" data-reveal>Healthy bodies and team spirit grow together. These are the sports and activities children take part in at SEED.</p>
+        </header>
+        <!-- TODO: confirm with the school which sports and games are offered, and add any others (with a photo for each when there is one) -->
+        <ol class="ways">
+          <li class="way" data-reveal>
+            <span class="way__num">01</span>
+            <h3 class="way__name">Sports &amp; games</h3>
+            <div class="way__body"><p>Running, games and team play on our green turf field, where children learn to play fair, take turns and cheer each other on.</p>
+            <ul class="way__chips"><li>Turf field</li><li>Team games</li><li>National Sports Day</li></ul></div>
+          </li>
+          <li class="way" data-reveal>
+            <span class="way__num">02</span>
+            <h3 class="way__name">Yoga</h3>
+            <div class="way__body"><p>Stretching, balance and calm. International Yoga Day brings yoga practice, yoga dance and Music Day together every June.</p>
+            <ul class="way__chips"><li>International Yoga Day</li><li>Yoga dance</li></ul></div>
+          </li>
+          <li class="way" data-reveal>
+            <span class="way__num">03</span>
+            <h3 class="way__name">Karate</h3>
+            <div class="way__body"><p>Focus, discipline and self-confidence, built one move at a time.</p>
+            <ul class="way__chips"><li>Self-defence</li><li>Discipline</li></ul></div>
+          </li>
+          <li class="way" data-reveal>
+            <span class="way__num">04</span>
+            <h3 class="way__name">Annual Sports Meet</h3>
+            <div class="way__body"><p>Our biggest day on the field, every November, with the whole school out to race, compete and cheer.</p>
+            <ul class="way__chips"><li>November</li><li>The whole school</li></ul></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="sports-year">
+      <div class="container">
+        <header class="section-head">
+          <div><p class="kicker">The sports year</p><h2 class="section-title" data-split>Dates to <em>cheer for</em></h2></div>
+          <div class="section-head__text" data-reveal><p>From the academic calendar. The next one is marked.</p><a class="link-arrow" href="docs/Academic-Calendar-2025-26.pdf" target="_blank" rel="noopener">Download the calendar</a></div>
+        </header>
+        <!-- filled from src/data/events.js (src/ui/media.js): events tagged "sports", plus any whose title matches -->
+        <ul class="cal__list year-list" data-events-tag="sports" data-events-match="Sports" data-reveal></ul>
+      </div>
+    </section>
+
+    <!-- photos from a "Sports…" album in the admin panel's Photo gallery (src/cms/album.js); hidden until there is one -->
+    <section class="section" id="sports-photos" data-album="sport" hidden data-cms>
+      <div class="container">
+        <header class="section-head">
+          <div><p class="kicker">Photos</p><h2 class="section-title">On the <em>field</em></h2></div>
+          <p class="section-head__text">The latest sports photos from the school.</p>
+        </header>
+        <div class="grid album-list"></div>
+        <div class="center"><button class="btn btn--outline album-more" type="button" hidden data-cms>More photos</button></div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="explore">
+      <div class="container">
+        <header class="section-head">
+          <div><p class="kicker">Keep exploring</p><h2 class="section-title" data-split>More of <em>life at SEED</em></h2></div>
+        </header>
+        <div class="explore">
+          <a class="explore__item" href="arts.html" data-reveal><img src="assets/img/arts/arts-card.webp" alt="" loading="lazy" /><span><strong>Arts</strong><em>Art, dance, song and stage</em></span></a>
+          <a class="explore__item" href="subjects.html" data-reveal><img src="assets/img/gallery/reading-day.webp" alt="" loading="lazy" /><span><strong>Subjects</strong><em>What your child will learn</em></span></a>
+          <a class="explore__item" href="events.html" data-reveal><img src="assets/img/gallery/mont-opening-day-1.webp" alt="" loading="lazy" style="object-position: 50% 30%" /><span><strong>Events</strong><em>A year of celebrations</em></span></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+<!-- @include footer.html -->
+  <script type="module" src="/src/page.js"></script>
+</body>
+</html>

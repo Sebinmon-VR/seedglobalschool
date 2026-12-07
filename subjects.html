@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Subjects | SEED Global School</title>
+  <meta name="description" content="What children learn at SEED Global School: languages, mathematics, science, the world around us, computers and values, from Pre-Primary Montessori to Upper Primary CBSE." />
+  <meta name="theme-color" content="#0c2f2a" />
+  <meta property="og:title" content="Subjects | SEED Global School" />
+  <meta property="og:description" content="What children learn at SEED Global School, from Pre-Primary Montessori to Upper Primary CBSE." />
+  <meta property="og:image" content="assets/img/gallery/reading-day.webp" />
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles/main.css" />
+  <link rel="stylesheet" href="/src/styles/redesign.css" />
+</head>
+<body class="page journey-page page--subjects">
+  <canvas id="webgl" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+<!-- @include header.html -->
+
+  <main id="main">
+    <section class="chapter chapter--hero chapter--page" id="top" data-stage="subjectsHero" data-theme="light" data-side="left" data-name="Subjects">
+      <div class="frame">
+        <div class="caption caption--hero">
+          <nav class="crumbs" aria-label="Breadcrumb" data-hero><a href="index.html">Home</a><span>/</span><a href="academics.html">Academics</a><span>/</span><span aria-current="page">Subjects</span></nav>
+          <h1 class="display display--hero display--page" data-hero-title>
+            <span class="line">What your child</span>
+            <span class="line"><em>will learn</em></span>
+          </h1>
+          <p class="lede" data-hero>Languages, mathematics, science and the world around us: taught the Montessori way in the early years, then through the CBSE curriculum as children grow.</p>
+          <div class="actions" data-hero><a class="btn btn--gold" href="#by-stage">Subjects by stage</a><a class="btn btn--outline" href="#spaces">Labs &amp; library</a></div>
+        </div>
+        <p class="scroll-hint" data-hero><span class="scroll-hint__line"></span>Scroll to explore</p>
+      </div>
+    </section>
+    <section class="chapter chapter--photos chapter--last" id="in-class" data-stage="leaves" data-camera="shift:0.06, zoom:1.22, phoneLift:-0.03, phoneZoom:1.2" data-theme="light" data-side="right" data-name="In class" data-arrive="0.2" data-leave="1">
+      <div class="frame"><div class="caption caption--photos">
+        <div class="photos">
+          <div class="ph ph--1" data-depth="0.4"><figure data-reveal><img src="assets/img/subjects/subjects-1.webp" alt="Students reading newspapers together on Reading Day" loading="lazy" /></figure></div>
+          <div class="ph ph--2" data-depth="0.8"><figure data-reveal><img src="assets/img/subjects/subjects-2.webp" alt="A student holding the sapling he will plant on World Environment Day" loading="lazy" /></figure></div>
+          <div class="ph ph--3" data-depth="1.1"><figure data-reveal><img src="assets/img/subjects/subjects-3.webp" alt="Upper Primary students with the model rockets they made" loading="lazy" /></figure></div>
+        </div>
+        <div class="words">
+          <p class="kicker"><span class="kicker__num">01</span>In class</p>
+          <h2 class="display" data-split>Learning by <em>doing</em></h2>
+          <p class="words__lede" data-reveal>Children read the papers, plant saplings and make model rockets: hands-on work in every subject.</p>
+          <a class="link-arrow" href="#by-stage" data-reveal>Subjects by stage</a>
+        </div>
+      </div></div>
+    </section>
+
+
+    <section class="section" id="by-stage">
+      <div class="container">
+        <header class="section-head">
+          <div><p class="kicker">By stage</p><h2 class="section-title" data-split>What they learn <em>at each stage</em></h2></div>
+          <div class="section-head__text" data-reveal><p>Each stage builds on the one before. Choose a stage to see its subjects.</p><a class="link-arrow" href="academics.html">About our programmes</a></div>
+        </header>
+        <div class="tabs tabs--wide stage-tabs" data-reveal>
+          <div class="tabs__list" role="tablist" aria-label="Stages">
+            <button role="tab" aria-selected="true" aria-controls="tab-pre" id="t-pre">Pre-Primary</button>
+            <button role="tab" aria-selected="false" aria-controls="tab-pri" id="t-pri" tabindex="-1">Primary</button>
+            <button role="tab" aria-selected="false" aria-controls="tab-up" id="t-up" tabindex="-1">Upper Primary</button>
+          </div>
+          <div class="tabs__panel" role="tabpanel" id="tab-pre" aria-labelledby="t-pre">
+            <p class="tabs__intro"><strong>Age 4 to 6 · Montessori.</strong> Five areas of a prepared Montessori environment, where little hands learn by doing.</p>
+            <ul class="tags"><li>Exercises of Practical Life</li><li>Sensorial</li><li>Language</li><li>Mathematics</li><li>Cultural studies</li></ul>
+          </div>
+          <div class="tabs__panel" role="tabpanel" id="tab-pri" aria-labelledby="t-pri" hidden>
+            <p class="tabs__intro"><strong>Grade 1 to 3 · Montessori.</strong> Mixed-age, inquiry-based learning, with two Montessori directresses in every class.</p>
+            <ul class="tags"><li>English</li><li>Hindi</li><li>Malayalam</li><li>Arabic</li><li>Arithmetic</li><li>Geometry</li><li>Zoology</li><li>Botany</li><li>Physics</li><li>Chemistry</li><li>History</li><li>Geography</li></ul>
+          </div>
+          <div class="tabs__panel" role="tabpanel" id="tab-up" aria-labelledby="t-up" hidden>
+            <!-- TODO: confirm the Upper Primary (Grade 4 to 7) subject list with the school -->
+            <p class="tabs__intro"><strong>Grade 4 to 7 · CBSE.</strong> The CBSE curriculum builds on the Montessori foundation, with labs, a library and counselling support.</p>
+            <ul class="tags"><li>English</li><li>Hindi</li><li>Malayalam</li><li>Arabic</li><li>Mathematics</li><li>Science</li><li>Social Science</li><li>Computer</li><li>Moral &amp; value education</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="subjects">
+      <div class="container">
+        <header class="section-head">
+          <div><p class="kicker">Subject by subject</p><h2 class="section-title" data-split>Six branches <em>of learning</em></h2></div>
+          <p class="section-head__text" data-reveal>Each subject grows from hands-on Montessori work in the early years into the CBSE curriculum of Upper Primary.</p>
+        </header>
+        <ol class="ways">
+          <li class="way" data-reveal>
+            <span class="way__num">01</span>
+            <h3 class="way__name">Languages</h3>
+            <div class="way__body"><p>English, Malayalam, Hindi and Arabic. Children read, write, speak and perform in four languages, with language labs, a library and days set aside for reading and mother-tongue writing.</p>
+            <ul class="way__chips"><li>Language labs</li><li>Library</li><li>Reading Day</li><li>Arabic Day</li><li>Mother Tongue Day</li></ul></div>
+          </li>
+          <li class="way" data-reveal>
+            <span class="way__num">02</span>
+            <h3 class="way__name">Mathematics</h3>
+            <div class="way__body"><p>Montessori materials turn numbers and shapes into something children can hold: counting in Pre-Primary, arithmetic and geometry in Primary, then CBSE mathematics in Upper Primary.</p>
+            <ul class="way__chips"><li>Arithmetic</li><li>Geometry</li><li>Mathematics Day</li><li>Maths exhibition</li></ul></div>
+          </li>
+          <li class="way" data-reveal>
+            <span class="way__num">03</span>
+            <h3 class="way__name">Science</h3>
+            <div class="way__body"><p>Botany, zoology, physics and chemistry begin as hands-on Montessori work and move into the composite science lab. Gardening, a planetarium visit and a meeting with an ISRO scientist bring them to life.</p>
+            <ul class="way__chips"><li>Science lab</li><li>National Science Day</li><li>Moon Day</li><li>Planetarium visit</li></ul></div>
+          </li>
+          <li class="way" data-reveal>
+            <span class="way__num">04</span>
+            <h3 class="way__name">The world around us</h3>
+            <div class="way__body"><p>History, geography and cultural studies, with a school parliament, a mock parliament on Constitution Day, field trips and a visit to the post office.</p>
+            <ul class="way__chips"><li>History</li><li>Geography</li><li>School Parliament</li><li>Field trips</li></ul></div>
+          </li>
+          <li class="way" data-reveal>
+            <span class="way__num">05</span>
+            <h3 class="way__name">Computers</h3>
+            <div class="way__body"><p>An internet-enabled computer lab, and a Digital Fest alongside the science exhibition each February.</p>
+            <ul class="way__chips"><li>Computer lab</li><li>Digital Fest</li></ul></div>
+          </li>
+          <li class="way" data-reveal>
+            <span class="way__num">06</span>
+            <h3 class="way__name">Values &amp; life skills</h3>
+            <div class="way__body"><p>Moral and value education, SEED Talks and the Exercises of Practical Life help children grow kind, confident and capable.</p>
+            <ul class="way__chips"><li>Moral education</li><li>SEED Talks</li><li>Practical Life</li></ul></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--dark" id="spaces">
+      <div class="container split split--narrow">
+        <div><p class="kicker">Labs &amp; library</p><h2 class="section-title" data-split>Where learning <em>happens</em></h2></div>
+        <dl class="facts" data-reveal>
+          <div><dt>Science lab</dt><dd>Composite, 96 m²</dd></div>
+          <div><dt>Computer lab</dt><dd>97 m², internet enabled</dd></div>
+          <div><dt>Library</dt><dd>With a dedicated librarian</dd></div>
+          <div><dt>Language labs</dt><dd>For language learning</dd></div>
+          <div><dt>24</dt><dd>Classrooms</dd></div>
+          <div><dt>14,787 m²</dt><dd>Campus area</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="learning-days">
+      <div class="container">
+        <header class="section-head">
+          <div><p class="kicker">Learning days</p><h2 class="section-title" data-split>Days that bring <em>lessons to life</em></h2></div>
+          <div class="section-head__text" data-reveal><p>From the academic calendar.</p><a class="link-arrow" href="events.html#calendar">The full calendar</a></div>
+        </header>
+        <div class="year-split">
+          <!-- filled from src/data/events.js (src/ui/media.js): events whose title matches data-events-match -->
+          <ul class="cal__list year-list" data-events-match="Environment|Reading|Moon|Field|Planetarium|Postal|Constitution|Mathematics|Science" data-reveal></ul>
+          <article class="mtile" data-video="ZUacxV983g8" data-title="Maths Exhibition @ SEED 2019" data-reveal>
+            <div class="mtile__img"><img src="https://i.ytimg.com/vi/ZUacxV983g8/hqdefault.jpg" alt="Maths exhibition" loading="lazy" /><span class="mtile__play" aria-hidden="true"></span></div>
+            <p class="mtile__when">Video · 2019</p><h4>Maths Exhibition</h4><p>A look inside the maths exhibition at SEED.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="explore">
+      <div class="container">
+        <header class="section-head">
+          <div><p class="kicker">Keep exploring</p><h2 class="section-title" data-split>More of <em>life at SEED</em></h2></div>
+        </header>
+        <div class="explore">
+          <a class="explore__item" href="sports.html" data-reveal><img src="assets/img/gallery/yoga-day.webp" alt="" loading="lazy" style="object-position: 60% 50%" /><span><strong>Sports</strong><em>Sports and games, yoga and karate</em></span></a>
+          <a class="explore__item" href="arts.html" data-reveal><img src="assets/img/arts/arts-card.webp" alt="" loading="lazy" /><span><strong>Arts</strong><em>Art, dance, song and stage</em></span></a>
+          <a class="explore__item" href="academics.html" data-reveal><img src="assets/img/gallery/mont-opening-day-2.webp" alt="" loading="lazy" /><span><strong>Programmes</strong><em>Pre-Primary to Upper Primary</em></span></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+<!-- @include footer.html -->
+  <script type="module" src="/src/page.js"></script>
+</body>
+</html>

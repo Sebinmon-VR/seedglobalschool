@@ -25,10 +25,10 @@
     <article class="post" id="post" aria-busy="true">
       <header class="page-hero page-hero--plain">
         <div class="container">
-          <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="news.html#news">News</a><span>/</span><span aria-current="page" id="post-crumb">Article</span></nav>
-          <p class="post__meta" id="post-meta"></p>
-          <h1 class="page-title post__title" id="post-title">Loading the article…</h1>
-          <p class="page-hero__lede post__excerpt" id="post-excerpt" hidden data-cms></p>
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="news.html#news">News</a><span>/</span><span aria-current="page" id="post-crumb" data-no-edit>Article</span></nav>
+          <p class="post__meta" id="post-meta" data-no-edit></p>
+          <h1 class="page-title post__title" id="post-title" data-no-edit>Loading the article…</h1>
+          <p class="page-hero__lede post__excerpt" id="post-excerpt" data-no-edit hidden data-cms></p>
         </div>
       </header>
       <figure class="post__cover" id="post-cover" hidden data-cms><img id="post-cover-img" alt="" /></figure>
@@ -37,8 +37,8 @@
           <div class="article" id="post-body"></div>
           <aside class="post__aside" id="post-aside" hidden data-cms>
             <p class="label">Share this story</p>
-            <a class="link-arrow" id="post-whatsapp" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a>
-            <button class="link-arrow" type="button" id="post-copy">Copy link</button>
+            <a class="link-arrow" id="post-whatsapp" data-no-edit href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a>
+            <button class="link-arrow" type="button" id="post-copy" data-no-edit>Copy link</button>
             <a class="link-arrow" href="news.html#news">All news</a>
           </aside>
         </div>

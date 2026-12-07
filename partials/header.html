@@ -20,17 +20,36 @@
       </a>
       <nav class="nav" aria-label="Primary">
         <a href="about.html">About</a>
-        <a href="academics.html">Academics</a>
+        <div class="nav__item">
+          <a class="nav__trigger" href="academics.html">Academics<svg class="nav__chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" /></svg></a>
+          <div class="nav__menu">
+            <a href="academics.html"><strong>Programmes</strong><span>Pre-Primary to Upper Primary</span></a>
+            <a href="subjects.html"><strong>Subjects</strong><span>What your child will learn</span></a>
+          </div>
+        </div>
+        <div class="nav__item">
+          <button class="nav__trigger" type="button" aria-expanded="false">Student life<svg class="nav__chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" /></svg></button>
+          <div class="nav__menu">
+            <a href="sports.html"><strong>Sports</strong><span>Sports and games, yoga, karate</span></a>
+            <a href="arts.html"><strong>Arts</strong><span>Art, dance, song and stage</span></a>
+            <a href="events.html"><strong>Events</strong><span>A year of celebrations</span></a>
+          </div>
+        </div>
         <a href="admissions.html">Admissions</a>
-        <a href="events.html">Events</a>
         <a href="news.html">News</a>
-        <a href="gallery.html">Gallery</a>
+        <div class="nav__item">
+          <a class="nav__trigger" href="gallery.html">Gallery<svg class="nav__chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" /></svg></a>
+          <div class="nav__menu">
+            <a href="gallery.html"><strong>Photos</strong><span>Albums from every day and event</span></a>
+            <a href="videos.html"><strong>Videos</strong><span>YouTube, Instagram and more</span></a>
+          </div>
+        </div>
         <a href="contact.html">Contact</a>
       </nav>
       <div class="navbar__actions">
         <a class="btn btn--gold" href="admissions.html#enquire">Apply now</a>
         <button class="menu-btn" id="menu-toggle" aria-expanded="false" aria-controls="menu">
-          <span class="menu-btn__label">Menu</span>
+          <span class="menu-btn__label" data-no-edit>Menu</span>
           <span class="menu-btn__icon" aria-hidden="true"><i></i><i></i><i></i></span>
         </button>
       </div>
@@ -43,11 +62,15 @@
         <a href="index.html" data-img="assets/img/gallery/mont-opening-day-1.webp"><span>01</span><strong>Home</strong><em>The seed-to-tree journey</em></a>
         <a href="about.html" data-img="assets/img/gallery/mont-opening-day-2.webp"><span>02</span><strong>About SEED</strong><em>Our story, values &amp; leadership</em></a>
         <a href="academics.html" data-img="assets/img/gallery/reading-day.webp"><span>03</span><strong>Academics</strong><em>Programmes &amp; curriculum</em></a>
-        <a href="admissions.html" data-img="assets/img/gallery/world-environment-day-4.webp"><span>04</span><strong>Admissions</strong><em>How to apply</em></a>
-        <a href="events.html" data-img="assets/img/gallery/childrens-day-3.webp"><span>05</span><strong>Events</strong><em>A year of celebrations</em></a>
-        <a href="news.html" data-img="assets/img/gallery/honouring-ceremony.webp"><span>06</span><strong>News &amp; Notices</strong><em>Notices, news and live streams</em></a>
-        <a href="gallery.html" data-img="assets/img/gallery/yoga-day.webp"><span>07</span><strong>Gallery &amp; Videos</strong><em>Moments that bloomed</em></a>
-        <a href="contact.html" data-img="assets/img/gallery/world-enviroment-day-5.webp"><span>08</span><strong>Contact</strong><em>Visit, call or write to us</em></a>
+        <a href="subjects.html" data-img="assets/img/gallery/world-environment-day-4.webp"><span>04</span><strong>Subjects</strong><em>What your child will learn</em></a>
+        <a href="sports.html" data-img="assets/img/gallery/yoga-day.webp"><span>05</span><strong>Sports</strong><em>Sports and games, yoga, karate</em></a>
+        <a href="arts.html" data-img="assets/img/gallery/oppana.webp"><span>06</span><strong>Arts</strong><em>Art, dance, song and stage</em></a>
+        <a href="admissions.html" data-img="assets/img/gallery/parent-orientation-1.webp"><span>07</span><strong>Admissions</strong><em>How to apply</em></a>
+        <a href="events.html" data-img="assets/img/gallery/childrens-day-3.webp"><span>08</span><strong>Events</strong><em>A year of celebrations</em></a>
+        <a href="news.html" data-img="assets/img/gallery/honouring-ceremony.webp"><span>09</span><strong>News &amp; Notices</strong><em>Notices, news and live streams</em></a>
+        <a href="gallery.html" data-img="assets/img/gallery/say-no-to-drugs-1.webp"><span>10</span><strong>Photos</strong><em>Albums from every day and event</em></a>
+        <a href="videos.html" data-img="assets/img/gallery/oppana.webp"><span>11</span><strong>Videos</strong><em>Celebrations on film</em></a>
+        <a href="contact.html" data-img="assets/img/gallery/world-enviroment-day-5.webp"><span>12</span><strong>Contact</strong><em>Visit, call or write to us</em></a>
       </nav>
       <div class="menu__info">
         <div><p class="label">Call us</p><a href="tel:+918593990033">+91 85939 90033</a><a href="tel:+918593990022">+91 85939 90022</a></div>

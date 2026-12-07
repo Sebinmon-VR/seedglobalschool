@@ -36,27 +36,32 @@ To deploy, upload the contents of `dist/` to any static host.
 | Home | `index.html` | The 3D seed-to-tree journey: each stage shows a collage of photos beside the tree and a short caption linking to the pages below, then "Life at SEED" rows of photos |
 | About | `about.html` | Story, vision and mission, values, Principal's message, Heads of School, the Trust |
 | Academics | `academics.html` | Pre-Primary, Primary and Upper Primary, curriculum, SEED Smile, SEED Aspire, MTTC, campus |
+| Subjects | `subjects.html` | Subjects at each stage (tabs), six subject areas, labs and library, learning days from the calendar, the Maths Exhibition video |
+| Sports | `sports.html` | Sports and games, yoga, karate and the Sports Meet, the sports dates from the calendar, sports photos from the admin panel |
+| Arts | `arts.html` | Six art forms, the prize posters, the arts dates from the calendar, arts photos from the admin panel |
 | Admissions | `admissions.html` | Who can apply, the 4 steps, fee and calendar documents, enquiry form |
-| Events | `events.html` | Month-by-month calendar and signature celebrations |
+| Events | `events.html` | Month-by-month calendar (with "See photos" on days that have an album) and signature celebrations |
 | News & Notices | `news.html` | Live stream, notice board, news posts, upcoming events, photos and videos, all from the admin panel |
 | Article | `post.html?slug=…` | One news post from the admin panel, with share links and "More news" |
-| Gallery | `gallery.html` | Filterable photo gallery, prize-winner posters, video player |
+| Photos | `gallery.html` | Albums from the admin panel (one per day or event, the chosen one plays as a carousel; `gallery.html?album=<name>` opens one), latest photos with album filters, the built-in photo mosaic, prize-winner posters |
+| Videos | `videos.html` | Featured video player (the panel's featured videos, then the built-in YouTube episodes) and every video from the admin panel: YouTube, Instagram, Facebook, Vimeo and uploads, with category filters |
 | Contact | `contact.html` | Address, phones and email, map, message form, careers |
 | Disclosure | `disclosure.html` | CBSE Mandatory Public Disclosure |
 
-The header, full-screen menu and footer are shared. They live in `partials/header.html` and `partials/footer.html` and are pulled into every page at build time with `<!-- @include header.html -->`.
+In the header bar, **Academics** opens Programmes and Subjects, **Student life** opens Sports, Arts and Events, and **Gallery** opens Photos and Videos (on hover, keyboard focus or tap). Below 1280px wide the bar shows only the Menu button. The header, full-screen menu and footer are shared. They live in `partials/header.html` and `partials/footer.html` and are pulled into every page at build time with `<!-- @include header.html -->`.
 
 ## Updating content
 
 | What | Where |
 |---|---|
-| Page text | The page's own `.html` file |
+| **Page text, links, YouTube videos, page titles** | The admin panel: **Website text** (the built-in words live in each page's `.html` file) |
 | Navigation, menu, footer | `partials/header.html`, `partials/footer.html` |
-| **Events calendar** | `src/data/events.js` (the current month is highlighted automatically) |
+| **Events calendar** | The admin panel: **Academic calendar**. Until it has one, the site shows the built-in `src/data/events.js` (also offered in the panel as the starting point). The current month is highlighted automatically. The Sports and Arts pages list the events tagged `sports` and `arts`, and Subjects lists events by title (`data-events-match`); the next one is marked |
 | Gallery photos | `public/assets/img/gallery/` + the `#photo-grid` mosaic in `gallery.html` (`data-cat` drives the filters; `tile--big`, `tile--wide` and `tile--tall` set each photo's size) |
+| Subjects, Sports and Arts photos | One file per spot in `public/assets/img/subjects/`, `sports/` and `arts/` (`-1` large, `-2` medium, `-3` small, plus `arts-card` for the Arts link card), so each can be replaced in the admin panel |
 | Home page photos | One file per spot in `public/assets/img/home/` (`<stage>-1` large, `-2` medium, `-3` small), so each can be replaced on its own in the admin panel. The "Life at SEED" rows use the gallery's photos |
-| Videos | `#episodes` list in `gallery.html` (YouTube IDs + thumbnails) |
-| CBSE documents | `public/docs/` + `disclosure.html` |
+| Videos | The admin panel: **Videos**. The built-in episodes are the `#episodes` list in `videos.html` (their titles and YouTube links can be changed in **Website text**) |
+| CBSE documents, fee structure, calendar PDF | The admin panel: **Website documents** replaces any of them (built-in files: `public/docs/`, linked from `disclosure.html` and others) |
 | Styles | `src/styles/main.css`, with `src/styles/redesign.css` layered on top (photo collages, gallery mosaic, Bricolage Grotesque headings, yellow and leaf-green accents) |
 | **News, notices, live, events, photos, videos** | The admin panel (see below). No code changes needed |
 | **Replacing any picture** | The admin panel: **Website images** |
@@ -70,21 +75,27 @@ Day-to-day content is managed in the SEED Web Admin control panel ([github.com/S
 | **Posts** | News page cards, and `post.html?slug=…` for each article |
 | **Notices** | News page notice board (pinned and urgent first, attachments). Notices marked *Show in ticker* scroll in the top bar on every page (wide screens) |
 | **Events & live** | News page "Coming up" chapter and events list. While an event is live (**Go live**, or between its start and end), a *Live now* badge shows near the top of every page and the stream plays on the News page |
-| **Photo gallery** | Gallery page "Latest photos" (above the built-in photos) and the News page, both with album filters |
-| **Videos** | News page videos (YouTube, Vimeo, Facebook or uploaded files) |
+| **Photo gallery** | Photos page: an album card for each album, the chosen album as a carousel, and "Latest photos" (above the built-in photos); also the News page. An album whose name starts with *Sport* shows on the Sports page, and one starting with *Art*, *Kalo*, *Music*, *Dance* or *Oppana* on the Arts page |
+| **Photos for a day or event** | Upload many photos at once from **Events & live** (Photos) or the **Academic calendar** (Add photos): they go into an album named after the event or day. On the site, "See N photos" on that event or calendar day opens them as a full-screen carousel, and the album appears on the Photos page |
+| **Videos** | Videos page and News page (YouTube, Instagram reels and posts, Facebook, Vimeo or uploaded files; Instagram plays upright). Videos marked *Feature* (with a thumbnail, not Instagram) lead the Videos page player. Instagram and Facebook videos need a thumbnail uploaded in the panel |
+| **Website text** | Every heading, paragraph, button, list item, link, phone number, page title and search description, the chapter names in the side guide and the built-in YouTube videos. Header, menu and footer are edited once for every page. *Reset* brings back the original |
+| **Academic calendar** | The Events page calendar, the dates on the Sports, Arts and Subjects pages and the News page "Coming up" (until the panel has upcoming events of its own) |
+| **Website documents** | Every document the site links to (`public/docs/`). A replaced file is linked everywhere the original was |
 | **Website images** | Every picture built into the site. A replaced picture shows on every page that uses it; *Reset* brings back the original |
 | **Enquiries** | The Admissions and Contact forms post here (source "Website · Admissions" / "Website · Contact") |
 
 **Setup (once):**
 
 1. In Azure (the panel's Web App → Settings → Environment variables), set `ALLOWED_ORIGINS` to every address the website is served from, for example `https://sebinmon-vr.github.io,https://www.seedglobalschool.com,https://seedglobalschool.com`. Until then the browser blocks the site from reading the panel.
-2. In the panel, go to **Website settings → Website address** and enter where the website lives, for example `https://sebinmon-vr.github.io/seedglobalschool`. **Website images** reads the list of pictures from `<website address>/site-images.json`.
+2. In the panel, go to **Website settings → Website address** and enter where the website lives, for example `https://sebinmon-vr.github.io/seedglobalschool`. **Website images** and **Website documents** read their lists from `<website address>/site-images.json`, and **Website text** and **Academic calendar** from `<website address>/site-content.json`. Deploy the site once after this update so both files exist.
 
 **How it fits together:**
 
-- `npm run build` writes `dist/site-images.json`, listing every picture under `public/assets/img/` that a page uses, with where it appears. It is generated from the HTML (see `vite.config.js`), so new pictures show up in the panel automatically after the next deploy.
-- On each page load the site makes one request to the panel (`/api/public/home`) for the ticker, live events and replaced pictures (`src/cms/site.js`). The News and article pages load their own lists (`src/cms/news.js`, `src/cms/post.js`).
-- If the panel can't be reached, the site still works: built-in pictures stay, the News page shows a "coming soon" note and "Coming up" uses `src/data/events.js`, and the forms offer WhatsApp instead.
+- `npm run build` writes `dist/site-images.json`, listing every picture under `public/assets/img/` and every document under `public/docs/` that a page uses, with where it appears. It is generated from the HTML (see `vite.config.js`), so new pictures and documents show up in the panel automatically after the next deploy.
+- `npm run build` also writes `dist/site-content.json`: every piece of text, link and video on every page, and the built-in calendar. `tools/site-content.js` finds them and gives each a key such as `about/story/h2-e1794f` (page, section id, tag and a hash of the original words), written into the built page as `data-t="…"`. The header, menu and footer use the page `all`. The rules for what counts as one piece of text are at the top of that file.
+- On each page load the site makes one request to the panel (`/api/public/home`) for the ticker, live events, replaced pictures and documents (`src/cms/site.js`), changed words and the calendar (`src/cms/content.js`, `src/cms/calendar.js`). The last words and calendar are kept in the browser, so returning visitors see them at once; animated headings are re-split when their words change.
+- **When editing the HTML:** rewriting a piece of text gives it a new key, so a change made to it in the panel stops showing (the panel lists it under "No longer on the website" so it can be copied across). Moving text around keeps its key. Add `data-no-edit` to anything a script fills in, so it isn't offered for editing. The News and article pages load their own lists (`src/cms/news.js`, `src/cms/post.js`).
+- If the panel can't be reached, the site still works: built-in words, pictures, documents and calendar stay (or the last ones the visitor saw), the News page shows a "coming soon" note, "See photos" links go to the album on the Photos page, and the forms offer WhatsApp instead.
 - The panel's address is set in `src/cms/api.js`. To use another one, build with `VITE_CMS_URL=https://… npm run build`. Set it to an empty string to switch the connection off (the forms then open WhatsApp, as before).
 - To work against a local copy of the panel: run it with `ALLOWED_ORIGINS=http://localhost:5173` and start the site with `VITE_CMS_URL=http://localhost:4000 npm run dev`.
 
@@ -129,5 +140,7 @@ Add `?debug` to the URL to get `__world`, `__director` and `__lenis` in the brow
 - **Principal's message:** only the opening line is used (see `TODO` in `about.html`).
 - **Key personnel photos:** check that each photo matches the right name (see `NOTE` in `about.html`).
 - **Admission steps:** the four steps are a suggested journey.
-- **Calendar:** events are taken from the 2025–26 academic calendar. Update `src/data/events.js` when the 2026–27 calendar is out.
+- **Subjects:** the Upper Primary (Grade 4–7) subject list is a typical CBSE list (see `TODO` in `subjects.html`).
+- **Sports and Arts:** which sports, games and art forms are offered, and their teachers (see `TODO` in `sports.html` and `arts.html`). Each activity can get its own photo once there are some.
+- **Calendar:** the built-in events are from the 2025–26 academic calendar. Enter the 2026–27 calendar in the panel's **Academic calendar** when it is out.
 - **Enquiry forms:** they go to the admin panel's Enquiries inbox. If the panel can't be reached, the visitor is offered the same message on WhatsApp. The Admissions form now asks for the child's name (the inbox needs a student name); on the Contact form it stays optional and is saved as "General enquiry" when left empty.

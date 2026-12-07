@@ -1,7 +1,8 @@
 /**
- * SEED Global School: events calendar.
+ * SEED Global School: the built-in events calendar.
  * Source: Academic Calendar 2025–26 (public/docs/Academic-Calendar-2025-26.pdf).
- * To update for a new year, edit the dates/titles below (day, title, note, tag).
+ * The school edits the calendar in the admin panel (Academic calendar); this one is shown
+ * until the panel has one, and is offered there as the starting point (site-content.json).
  * tag: 'celebration' | 'learning' | 'sports' | 'arts' | 'community' | 'milestone'
  */
 export const CALENDAR_YEAR = '2025–26';
@@ -78,5 +79,9 @@ export const EVENTS = {
 export const MONTHS = ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr'];
 export const MONTH_NAMES = {
   Jun: 'June', Jul: 'July', Aug: 'August', Sep: 'September', Oct: 'October', Nov: 'November',
-  Dec: 'December', Jan: 'January', Feb: 'February', Mar: 'March', Apr: 'April',
+  Dec: 'December', Jan: 'January', Feb: 'February', Mar: 'March', Apr: 'April', May: 'May',
+};
+
+export const TAGS = {
+  celebration: 'Celebration', learning: 'Learning', sports: 'Sports', arts: 'Arts', community: 'Community', milestone: 'Milestone',
 };

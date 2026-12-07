@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Videos | SEED Global School</title>
+  <meta name="description" content="Celebrations, performances and school life at SEED Global School on video: YouTube, Instagram and more." />
+  <meta name="theme-color" content="#0c2f2a" />
+  <meta property="og:title" content="Videos | SEED Global School" />
+  <meta property="og:description" content="Celebrations, performances and school life at SEED Global School on video." />
+  <meta property="og:image" content="assets/img/gallery/oppana.webp" />
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles/main.css" />
+  <link rel="stylesheet" href="/src/styles/redesign.css" />
+</head>
+<body class="page journey-page page--videos">
+  <canvas id="webgl" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+<!-- @include header.html -->
+
+  <main id="main">
+    <section class="chapter chapter--hero chapter--page" id="top" data-stage="videosHero" data-theme="dark" data-side="left" data-name="Videos">
+      <div class="frame">
+        <div class="caption caption--hero">
+          <nav class="crumbs" aria-label="Breadcrumb" data-hero><a href="index.html">Home</a><span>/</span><a href="gallery.html">Gallery</a><span>/</span><span aria-current="page">Videos</span></nav>
+          <h1 class="display display--hero display--page" data-hero-title>
+            <span class="line">SEED</span>
+            <span class="line"><em>in motion</em></span>
+          </h1>
+          <p class="lede" data-hero>Celebrations, performances and everyday moments, from our YouTube channel, Instagram and the school office.</p>
+          <div class="actions" data-hero><a class="btn btn--gold" href="#featured">Watch now</a><a class="btn btn--line" href="gallery.html">See the photos</a></div>
+        </div>
+        <p class="scroll-hint" data-hero><span class="scroll-hint__line"></span>Scroll to explore</p>
+      </div>
+    </section>
+    <section class="chapter chapter--last" id="on-film" data-stage="bloom" data-theme="dark" data-side="right" data-name="On film" data-arrive="0.2" data-leave="1">
+      <div class="frame"><div class="caption">
+        <p class="kicker"><span class="kicker__num">01</span>On film</p>
+        <h2 class="display" data-split>Every celebration, <em>on film</em></h2>
+        <p class="lede" data-reveal>Onam and Independence Day, exhibitions, mimes and stage shows, filmed by our teachers and students.</p>
+        <a class="link-arrow" href="#featured" data-reveal>Start watching</a>
+      </div></div>
+    </section>
+
+    <section class="section section--cinema" id="featured">
+      <div class="container cinema">
+        <div class="cinema__side">
+          <p class="kicker">Featured</p>
+          <h2 class="section-title" data-split>Our favourite <em>moments</em></h2>
+          <ol class="episodes" id="episodes">
+              <li><button class="is-on" data-id="3yDhLbob-_c" data-thumb="https://i.ytimg.com/vi/3yDhLbob-_c/maxresdefault.jpg" data-zoom><span>01</span><strong>Onam Celebration</strong><em>2020</em></button></li>
+              <li><button data-id="XapMkENukXU" data-thumb="https://i.ytimg.com/vi/XapMkENukXU/maxresdefault.jpg"><span>02</span><strong>Azadi Ka Amrit Mahotsav</strong><em>Independence Day</em></button></li>
+              <li><button data-id="ZUacxV983g8" data-thumb="https://i.ytimg.com/vi/ZUacxV983g8/hqdefault.jpg"><span>03</span><strong>Maths Exhibition</strong><em>2019</em></button></li>
+              <li><button data-id="el4vC522at8" data-thumb="https://i.ytimg.com/vi/el4vC522at8/hqdefault.jpg"><span>04</span><strong>Kerala Piravi</strong><em>2019</em></button></li>
+              <li><button data-id="VkRiHFg5K5g" data-thumb="https://i.ytimg.com/vi/VkRiHFg5K5g/hqdefault.jpg"><span>05</span><strong>Say No to Drugs: a mime</strong><em>By young Seedlers</em></button></li>
+          </ol>
+          <a class="link-arrow link-arrow--light" href="https://www.youtube.com/channel/UCR3sSXCFX-BKe8i7DF6kHug" target="_blank" rel="noopener">More on our YouTube channel</a>
+        </div>
+        <div class="cinema__screen" id="screen" data-reveal>
+          <button class="screen__poster" id="screen-poster" aria-label="Play video">
+            <img id="screen-thumb" class="is-zoom" src="https://i.ytimg.com/vi/3yDhLbob-_c/maxresdefault.jpg" alt="" />
+            <span class="screen__play" aria-hidden="true"></span>
+            <span class="screen__title"><small>Now showing</small><span id="screen-title" data-no-edit>Onam Celebration · 2020</span></span>
+          </button>
+        </div>
+      </div>
+      <div class="container follow">
+        <p>Follow our story</p>
+        <div class="follow__links">
+          <a href="https://www.instagram.com/seedglobalschool/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.facebook.com/seedglobalschool" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.youtube.com/channel/UCR3sSXCFX-BKe8i7DF6kHug" target="_blank" rel="noopener">YouTube</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- every video from the admin panel's Videos (src/cms/videos.js); hidden until there is one -->
+    <section class="section" id="all-videos" hidden data-cms>
+      <div class="container">
+        <header class="section-head">
+          <div><p class="kicker">All videos</p><h2 class="section-title">Watch, <em>share and smile</em></h2></div>
+          <div class="filters" id="video-filters" role="group" aria-label="Video categories" hidden data-cms></div>
+        </header>
+        <div class="media-row media-row--three" id="video-list"></div>
+        <div class="center"><button class="btn btn--outline" type="button" id="video-more" hidden data-cms>More videos</button></div>
+      </div>
+    </section>
+
+  </main>
+
+<!-- @include footer.html -->
+  <script type="module" src="/src/page.js"></script>
+</body>
+</html>

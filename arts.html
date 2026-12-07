@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Arts | SEED Global School</title>
+  <meta name="description" content="Art and craft, dance, music, Oppana and writing at SEED Global School, with prize-winning teams at the KPSA Kalotsav and the Sub-District Kalolsavam." />
+  <meta name="theme-color" content="#0c2f2a" />
+  <meta property="og:title" content="Arts | SEED Global School" />
+  <meta property="og:description" content="Art and craft, dance, music, Oppana and writing at SEED Global School." />
+  <meta property="og:image" content="assets/img/gallery/oppana.webp" />
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles/main.css" />
+  <link rel="stylesheet" href="/src/styles/redesign.css" />
+</head>
+<body class="page journey-page page--arts">
+  <canvas id="webgl" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+<!-- @include header.html -->
+
+  <main id="main">
+    <section class="chapter chapter--hero chapter--page" id="top" data-stage="artsHero" data-theme="light" data-side="left" data-name="Arts">
+      <div class="frame">
+        <div class="caption caption--hero">
+          <nav class="crumbs" aria-label="Breadcrumb" data-hero><a href="index.html">Home</a><span>/</span><span>Student life</span><span>/</span><span aria-current="page">Arts</span></nav>
+          <h1 class="display display--hero display--page" data-hero-title>
+            <span class="line">Every child</span>
+            <span class="line"><em>on stage</em></span>
+          </h1>
+          <p class="lede" data-hero>Art and craft, dance, song, Oppana and writing: at SEED every child finds a way to create, and a stage to share it.</p>
+          <div class="actions" data-hero><a class="btn btn--gold" href="#forms">Art forms</a><a class="btn btn--outline" href="#prizes">Prize winners</a></div>
+        </div>
+        <p class="scroll-hint" data-hero><span class="scroll-hint__line"></span>Scroll to explore</p>
+      </div>
+    </section>
+    <section class="chapter chapter--photos chapter--last" id="stage" data-stage="canopy" data-camera="shift:0.05, zoom:1.25, phoneLift:-0.03, phoneZoom:1.2" data-theme="dark" data-side="right" data-name="On stage" data-arrive="0.2" data-leave="1">
+      <div class="frame"><div class="caption caption--photos">
+        <div class="photos">
+          <div class="ph ph--1" data-depth="0.4"><figure data-reveal><img src="assets/img/arts/arts-1.webp" alt="The Oppana team, first prize at the KPSA Kalotsav 2022" loading="lazy" /></figure></div>
+          <div class="ph ph--2" data-depth="0.8"><figure data-reveal><img src="assets/img/arts/arts-2.webp" alt="The Group Song team, first prize A grade at the Ponnani Sub-District Kalolsavam" loading="lazy" /></figure></div>
+          <div class="ph ph--3" data-depth="1.1"><figure data-reveal><img src="assets/img/arts/arts-3.webp" alt="The Patriotic Song team, second prize at the KPSA Kalotsav 2022" loading="lazy" /></figure></div>
+        </div>
+        <div class="words">
+          <p class="kicker"><span class="kicker__num">01</span>On stage</p>
+          <h2 class="display" data-split>First prizes, <em>proud faces</em></h2>
+          <p class="words__lede" data-reveal>Our Oppana and Group Song teams took first prize at the KPSA Kalotsav and the Ponnani Sub-District Kalolsavam.</p>
+          <a class="link-arrow" href="#prizes" data-reveal>See the prize winners</a>
+        </div>
+      </div></div>
+    </section>
+
+
+    <section class="section" id="forms">
+      <div class="container">
+        <header class="section-head">
+          <div><p class="kicker">Art forms</p><h2 class="section-title" data-split>Six ways <em>to create</em></h2></div>
+          <p class="section-head__text" data-reveal>Every child has a talent. These are the arts children try, practise and perform at SEED.</p>
+        </header>
+        <!-- TODO: confirm with the school (music and dance teachers, instruments, clubs) and add a photo for each when there is one -->
+        <ol class="ways">
+          <li class="way" data-reveal>
+            <span class="way__num">01</span>
+            <h3 class="way__name">Art &amp; craft</h3>
+            <div class="way__body"><p>Drawing, painting and making things by hand, with a dedicated art teacher. Our youngest celebrate a rainbow Colours Day every August.</p>
+            <ul class="way__chips"><li>Art teacher</li><li>Colours Day</li></ul></div>
+          </li>
+          <li class="way" data-reveal>
+            <span class="way__num">02</span>
+            <h3 class="way__name">Dance</h3>
+            <div class="way__body"><p>Rhythm, expression and confidence. Children dance at the school’s celebrations, including yoga dance on International Yoga Day.</p>
+            <ul class="way__chips"><li>Yoga dance</li><li>Celebrations</li></ul></div>
+          </li>
+          <li class="way" data-reveal>
+            <span class="way__num">03</span>
+            <h3 class="way__name">Music &amp; song</h3>
+            <div class="way__body"><p>Group songs and patriotic songs that win prizes, and a Music Day each June.</p>
+            <ul class="way__chips"><li>Group Song</li><li>Patriotic Song</li><li>Music Day</li></ul></div>
+          </li>
+          <li class="way" data-reveal>
+            <span class="way__num">04</span>
+            <h3 class="way__name">Oppana</h3>
+            <div class="way__body"><p>The traditional Mappila art form of song and rhythmic clapping. Our Oppana team took first prize at the KPSA Kalotsav 2022.</p>
+            <ul class="way__chips"><li>First prize</li><li>KPSA Kalotsav</li></ul></div>
+          </li>
+          <li class="way" data-reveal>
+            <span class="way__num">05</span>
+            <h3 class="way__name">Writing</h3>
+            <div class="way__body"><p>Young writers see their stories and poems in print, in the class magazines each September and the SEEDay school magazine in December.</p>
+            <ul class="way__chips"><li>Class magazine</li><li>SEEDay magazine</li><li>Reading Day</li></ul></div>
+          </li>
+          <li class="way" data-reveal>
+            <span class="way__num">06</span>
+            <h3 class="way__name">Fests &amp; languages</h3>
+            <div class="way__body"><p>The KPSA Arts Fest and Kids Fest, Arabic Day programmes and mother-tongue story writing give every child a stage.</p>
+            <ul class="way__chips"><li>KPSA Arts Fest</li><li>Kids Fest</li><li>Arabic Day</li><li>Mother Tongue Day</li></ul></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="prizes">
+      <div class="container">
+        <header class="section-head">
+          <div><p class="kicker">Prize winners</p><h2 class="section-title" data-split>Proud moments <em>on stage</em></h2></div>
+          <div class="section-head__text" data-reveal><p>Honours from the KPSA Kalotsav and the Ponnani Sub-District School Kalolsavam.</p><a class="link-arrow" href="gallery.html">More in the gallery</a></div>
+        </header>
+        <div class="achievements__row posters">
+          <figure class="poster" data-reveal><button data-full="assets/img/gallery/oppana.webp"><img src="assets/img/gallery/oppana.webp" alt="KPSA Kalotsav 2022 first prize poster, Oppana" loading="lazy" /></button><figcaption><span class="medal">First prize</span><strong>Oppana</strong><span>KPSA Kalotsav 2022</span></figcaption></figure>
+          <figure class="poster" data-reveal><button data-full="assets/img/gallery/group-song.webp"><img src="assets/img/gallery/group-song.webp" alt="Ponnani Sub-District Kalolsavam first prize A grade poster, Group Song" loading="lazy" /></button><figcaption><span class="medal">First prize · A grade</span><strong>Group Song (LP)</strong><span>Sub-District Kalolsavam 2022–23</span></figcaption></figure>
+          <figure class="poster" data-reveal><button data-full="assets/img/gallery/patriotic-song.webp"><img src="assets/img/gallery/patriotic-song.webp" alt="KPSA Kalotsav 2022 second prize poster, Patriotic Song" loading="lazy" /></button><figcaption><span class="medal medal--silver">Second prize</span><strong>Patriotic Song</strong><span>KPSA Kalotsav 2022</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="arts-year">
+      <div class="container">
+        <header class="section-head">
+          <div><p class="kicker">The arts year</p><h2 class="section-title" data-split>Fests, magazines <em>and stages</em></h2></div>
+          <div class="section-head__text" data-reveal><p>From the academic calendar. The next one is marked.</p><a class="link-arrow" href="docs/Academic-Calendar-2025-26.pdf" target="_blank" rel="noopener">Download the calendar</a></div>
+        </header>
+        <!-- filled from src/data/events.js (src/ui/media.js): events tagged "arts" -->
+        <ul class="cal__list year-list" data-events-tag="arts" data-reveal></ul>
+      </div>
+    </section>
+
+    <!-- photos from an arts album in the admin panel's Photo gallery (src/cms/album.js); hidden until there is one -->
+    <section class="section section--rule" id="arts-photos" data-album="art, arts, kalo, music, dance, oppana" hidden data-cms>
+      <div class="container">
+        <header class="section-head">
+          <div><p class="kicker">Photos</p><h2 class="section-title">Fresh from <em>the stage</em></h2></div>
+          <p class="section-head__text">The latest arts photos from the school.</p>
+        </header>
+        <div class="grid album-list"></div>
+        <div class="center"><button class="btn btn--outline album-more" type="button" hidden data-cms>More photos</button></div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="explore">
+      <div class="container">
+        <header class="section-head">
+          <div><p class="kicker">Keep exploring</p><h2 class="section-title" data-split>More of <em>life at SEED</em></h2></div>
+        </header>
+        <div class="explore">
+          <a class="explore__item" href="sports.html" data-reveal><img src="assets/img/gallery/yoga-day.webp" alt="" loading="lazy" style="object-position: 60% 50%" /><span><strong>Sports</strong><em>Sports and games, yoga and karate</em></span></a>
+          <a class="explore__item" href="subjects.html" data-reveal><img src="assets/img/gallery/reading-day.webp" alt="" loading="lazy" /><span><strong>Subjects</strong><em>What your child will learn</em></span></a>
+          <a class="explore__item" href="events.html" data-reveal><img src="assets/img/gallery/mont-opening-day-2.webp" alt="" loading="lazy" /><span><strong>Events</strong><em>A year of celebrations</em></span></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+<!-- @include footer.html -->
+  <script type="module" src="/src/page.js"></script>
+</body>
+</html>

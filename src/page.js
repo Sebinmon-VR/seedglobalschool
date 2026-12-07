@@ -8,10 +8,14 @@ import { initForms, initTabs } from './ui/forms.js';
 import { initMedia } from './ui/media.js';
 import { initJourney } from './journey.js';
 import { initCmsSite } from './cms/site.js';
+import { startSiteContent } from './cms/content.js';
+import { initAlbumLinks } from './cms/albumPhotos.js';
 import { initFloatingPhotos } from './ui/floating-photos.js';
 
-/* Inner pages: About, Academics, Admissions, Events, News, Gallery, Contact, Disclosure, articles */
+/* Inner pages: About, Academics, Admissions, Events, News, Gallery, Videos, Contact, Disclosure, articles */
 gsap.registerPlugin(ScrollTrigger, SplitText);
+// words, links and the calendar changed in the admin panel: before anything is animated
+startSiteContent();
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const hasJourney = !!document.querySelector('[data-stage]');
@@ -34,13 +38,14 @@ const scrollToEl = (el) => {
 initChrome({ lenis, reduced });
 const journey = hasJourney ? initJourney({ lenis, reduced, intro: 'fade' }) : null;
 initFloatingPhotos();
-const { openVideo, openFrame, openFile } = initLightbox({ lenis });
+const { openVideo, openFrame, openFile, openPhotos } = initLightbox({ lenis });
 initForms();
 initTabs(reduced);
 initMedia({ reduced, openVideo, scrollToEl });
 
 // content managed in the SEED Web Admin panel (src/cms/)
 initCmsSite();
+initAlbumLinks({ openPhotos }); // "See photos" on the calendar and events: that day's photos as a carousel
 if (document.body.classList.contains('page--news')) {
   import('./cms/news.js').then(({ initNews }) => initNews({ reduced, openFrame, openFile, scrollToEl }));
 }
@@ -48,7 +53,13 @@ if (document.body.classList.contains('page--post')) {
   import('./cms/post.js').then(({ initPost }) => initPost());
 }
 if (document.getElementById('latest-photos')) {
-  import('./cms/gallery.js').then(({ initGallery }) => initGallery({ reduced }));
+  import('./cms/gallery.js').then(({ initGallery }) => initGallery({ reduced, scrollToEl }));
+}
+if (document.getElementById('video-list')) {
+  import('./cms/videos.js').then(({ initVideos }) => initVideos({ reduced, openFrame, openFile }));
+}
+if (document.querySelector('[data-album]')) {
+  import('./cms/album.js').then(({ initAlbums }) => initAlbums({ reduced }));
 }
 
 // same-page anchors scroll smoothly
@@ -68,7 +79,8 @@ document.querySelectorAll('a[href*="#"]').forEach((a) => {
 /* ---------- reveal animations ---------- */
 if (!reduced) {
   document.querySelectorAll('.section [data-split], .page-hero [data-split]').forEach((el) => {
-    SplitText.create(el, {
+    // kept so src/cms/content.js can re-split a heading whose words change
+    el._seedSplit = SplitText.create(el, {
       type: 'words,lines',
       mask: 'lines',
       autoSplit: true,

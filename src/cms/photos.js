@@ -4,38 +4,50 @@ import { pager, appear } from './list.js';
 
 /**
  * Photos from the panel's Photo gallery, with album filters and "More photos".
- * Used on the Gallery page ("Latest photos") and the News page.
- * Resolves to true when there is at least one published photo.
+ * Used on the Gallery page ("Latest photos", also opened from an album card or a
+ * gallery.html?album=… link) and the News page, and for one album (`album`, no
+ * filters) on the Sports and Arts pages.
+ * Resolves to { has: at least one published photo, select(album): show one album }.
  */
-export async function loadPhotoFeed({ list, more, filters, reduced, perPage = 9 }) {
-  let album = '';
+export async function loadPhotoFeed({ list, more, filters, reduced, perPage = 9, album: only = '', start = '' }) {
+  let album = only || start;
   const p = pager({ list, more, reduced, fetchPage: (page) => cms.gallery({ page, limit: perPage, album }), render: photoTile });
-  const [first, albums] = await Promise.all([p.next(), cms.albums().catch(() => ({ items: [] }))]);
-  if (!first?.total) return false;
+  let [first, albums] = await Promise.all([p.next(), filters ? cms.albums().catch(() => ({ items: [] })) : { items: [] }]);
+  if (!first?.total && album && !only) {
+    // an album link that no longer has photos: show all of them instead
+    album = '';
+    p.reset();
+    first = await p.next();
+  }
+  if (!first?.total) return { has: false, select: async () => {} };
+
+  async function select(name) {
+    if (name === album) return;
+    album = name;
+    filters?.querySelectorAll('button').forEach((b) => {
+      b.classList.toggle('is-on', b.dataset.album === album);
+      b.setAttribute('aria-pressed', String(b.dataset.album === album));
+    });
+    p.reset();
+    try {
+      if (await p.next()) appear([...list.children], reduced);
+    } catch (err) {
+      console.info('[SEED] Could not load the album:', err.message);
+    }
+  }
 
   const names = (albums.items || []).map((a) => a.album).filter(Boolean);
   if (filters && names.length > 1) {
     filters.innerHTML = ['', ...names]
-      .map((n) => `<button type="button" data-album="${esc(n)}"${n ? '' : ' class="is-on"'} aria-pressed="${n ? 'false' : 'true'}">${esc(n || 'All')}</button>`)
+      .map((n) => `<button type="button" data-album="${esc(n)}"${n === album ? ' class="is-on"' : ''} aria-pressed="${n === album}">${esc(n || 'All')}</button>`)
       .join('');
     filters.hidden = false;
-    filters.addEventListener('click', async (e) => {
+    filters.addEventListener('click', (e) => {
       const btn = e.target.closest('button[data-album]');
-      if (!btn || btn.dataset.album === album) return;
-      album = btn.dataset.album;
-      filters.querySelectorAll('button').forEach((b) => {
-        b.classList.toggle('is-on', b === btn);
-        b.setAttribute('aria-pressed', String(b === btn));
-      });
-      p.reset();
-      try {
-        if (await p.next()) appear([...list.children], reduced);
-      } catch (err) {
-        console.info('[SEED] Could not load the album:', err.message);
-      }
+      if (btn) select(btn.dataset.album);
     });
   }
-  return true;
+  return { has: true, select };
 }
 
 export function photoTile(g) {

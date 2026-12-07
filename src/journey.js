@@ -2,6 +2,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import { Director } from './three/Director.js';
+import { whenContentReady } from './cms/content.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -40,6 +41,10 @@ export function initJourney({ lenis, reduced, intro = 'fade' }) {
   document.body.appendChild(rail);
   const railFill = rail.querySelector('.rail__fill');
   const railButtons = [...rail.querySelectorAll('[data-goto]')];
+  // chapter names can be renamed in the admin panel
+  window.addEventListener('seed:text', () =>
+    railButtons.forEach((b, i) => (b.querySelector('span').textContent = sections[i].dataset.name || '')),
+  );
 
   function goToStage(index) {
     director.measure();
@@ -115,7 +120,7 @@ export function initJourney({ lenis, reduced, intro = 'fade' }) {
     if (reduced) return;
     sections.forEach((chapter) => {
       chapter.querySelectorAll('[data-split]').forEach((el) => {
-        SplitText.create(el, {
+        el._seedSplit = SplitText.create(el, {
           type: 'words,lines',
           mask: 'lines',
           autoSplit: true,
@@ -173,7 +178,7 @@ export function initJourney({ lenis, reduced, intro = 'fade' }) {
         bar.style.transform = `scaleX(${progress.v / 100})`;
       };
       const fill = gsap.to(progress, { v: 86, duration: reduced ? 0.3 : 1.8, ease: 'power2.out', onUpdate: setP });
-      await Promise.all([createWorld(), document.fonts?.ready ?? Promise.resolve(), new Promise((r) => setTimeout(r, reduced ? 200 : 1500))]);
+      await Promise.all([createWorld(), document.fonts?.ready ?? Promise.resolve(), new Promise((r) => setTimeout(r, reduced ? 200 : 1500)), whenContentReady(2500)]);
       await fill;
       await gsap.to(progress, { v: 100, duration: 0.4, ease: 'power2.inOut', onUpdate: setP });
       const loader = document.getElementById('loader');
@@ -184,7 +189,8 @@ export function initJourney({ lenis, reduced, intro = 'fade' }) {
       document.body.classList.remove('is-loading');
     } else {
       gsap.set(canvas, { autoAlpha: 0 });
-      await createWorld();
+      // the hero stays hidden until the admin panel's words are in (briefly, at most)
+      await Promise.all([createWorld(), whenContentReady(1200)]);
       gsap.to(canvas, { autoAlpha: 1, duration: 1.2, ease: 'power2.out' });
     }
 
