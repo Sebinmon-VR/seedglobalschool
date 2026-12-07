@@ -112,6 +112,30 @@ Object.assign(STAGES, {
     skyTop: '#1b1638', skyBottom: '#5b3a5e', sunColor: '#ffb9a0', hemiSky: '#9f8fd0', hemiGround: '#1d1620',
     sun: 1.3, hemi: 0.7, sunGlow: 0.6, stars: 0.7, fireflies: 0.7, pollen: 0.2, fill: 1.1,
   },
+  // Faculty: the full canopy in warm afternoon light, sheltering everything beneath it
+  facultyHero: {
+    ...DAY, tx: 0, ty: 4.8, tz: 0, dist: 15.5, az: 18, el: 12, shift: 0.24,
+    grow: 1, roots: 1, leaves: 1, bloom: 0.2, fruit: 0.4, age: 1,
+    skyTop: '#bcd8e4', skyBottom: '#f8efdc', sunColor: '#ffe7c2', hemiSky: '#eef6ff', sun: 2.6, pollen: 0.5, wind: 0.7,
+  },
+  // PTA: the tree from low down at golden hour, roots and branches together
+  ptaHero: {
+    ...DAY, tx: 0, ty: 3.6, tz: 0, dist: 16.5, az: -120, el: 5, shift: 0.24,
+    grow: 1, roots: 1, leaves: 1, bloom: 0.5, fruit: 0.6, age: 0.95,
+    skyTop: '#a9c7dd', skyBottom: '#f7e6cc', sunColor: '#ffd9a8', hemiSky: '#fff1df', sun: 2.4, pollen: 0.6, wind: 0.8,
+  },
+  // Facilities: the whole island in clear daylight, room to grow all around
+  facilitiesHero: {
+    ...DAY, tx: 0, ty: 3.4, tz: 0, dist: 19, az: 60, el: 18, shift: 0.24,
+    grow: 1, roots: 1, leaves: 1, bloom: 0, fruit: 0, age: 0.85,
+    skyTop: '#b2d6e8', skyBottom: '#f4f2e6', sunColor: '#fff4d8', hemiSky: '#eaf6ff', sun: 2.8, pollen: 0.7, wind: 1.0,
+  },
+  // Teacher training: a young, growing tree on a fresh morning
+  trainingHero: {
+    ...DAY, tx: 0, ty: 3.2, tz: 0, dist: 13.5, az: -24, el: 8, shift: 0.24,
+    grow: 0.75, roots: 1, leaves: 0.8, bloom: 0, fruit: 0, age: 0.45,
+    skyTop: '#c6e0dc', skyBottom: '#f6f2e4', sunColor: '#fff5dc', hemiSky: '#eef8f4', sun: 2.6, pollen: 0.8, wind: 0.9,
+  },
   // CCA: the tree in blossom on a bright, playful morning, petals and pollen in the air
   ccaHero: {
     ...DAY, tx: 0, ty: 5.0, tz: 0, dist: 14.5, az: 96, el: 11, shift: 0.24,

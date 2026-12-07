@@ -76,20 +76,66 @@ async function initAlbums(albums, { reduced, scrollToEl }) {
     }
   }
 
-  const wanted = new URLSearchParams(location.search).get('album');
+  /* ---------- school years (June–May): one tab per year, newest first ---------- */
+  const yearOf = new Map(albums.map((a) => [a.album, a.academic_year || schoolYear(a.event_date || a.first_at || a.updated_at)]));
+  const years = [...new Set(yearOf.values())].filter(Boolean).sort().reverse();
+  const tabs = document.getElementById('album-years');
+  const setUrl = (params) => {
+    const url = new URL(location.href);
+    for (const [k, v] of Object.entries(params)) v ? url.searchParams.set(k, v) : url.searchParams.delete(k);
+    url.hash = 'albums';
+    history.replaceState(null, '', url);
+  };
+  function showYear(year) {
+    list.querySelectorAll('.album-card').forEach((c) => (c.hidden = !!year && yearOf.get(c.dataset.album) !== year));
+    tabs?.querySelectorAll('button').forEach((b) => {
+      b.classList.toggle('is-on', b.dataset.year === year);
+      b.setAttribute('aria-pressed', String(b.dataset.year === year));
+    });
+    relayout();
+  }
+  if (tabs && years.length > 1) {
+    tabs.innerHTML = [['', 'All years'], ...years.map((y) => [y, y])]
+      .map(([y, label]) => `<button type="button" data-year="${esc(y)}" aria-pressed="false">${esc(label)}</button>`)
+      .join('');
+    tabs.hidden = false;
+    tabs.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-year]');
+      if (!btn) return;
+      const year = btn.dataset.year;
+      showYear(year);
+      const first = albums.find((a) => !year || yearOf.get(a.album) === year);
+      if (first) open(first.album);
+      setUrl({ year, album: first?.album });
+    });
+  }
+
+  const params = new URLSearchParams(location.search);
+  const wanted = params.get('album');
+  const wantedYear = params.get('year')?.replace('-', '–');
+  const startAlbum = albums.find((a) => a.album === wanted) || albums.find((a) => wantedYear && yearOf.get(a.album) === wantedYear) || albums[0];
   section.hidden = false;
-  await open(wanted || albums[0].album);
+  showYear(wanted ? yearOf.get(startAlbum.album) || '' : years.includes(wantedYear) ? wantedYear : '');
+  await open(startAlbum.album);
   appear([...list.children], reduced);
-  if (wanted) requestAnimationFrame(() => scrollToEl(section));
+  if (wanted || wantedYear) requestAnimationFrame(() => scrollToEl(section));
 
   list.addEventListener('click', (e) => {
     const card = e.target.closest('[data-album]');
     if (!card) return;
     open(card.dataset.album);
-    const url = new URL(location.href);
-    url.searchParams.set('album', card.dataset.album);
-    url.hash = 'albums';
-    history.replaceState(null, '', url);
+    setUrl({ album: card.dataset.album });
     scrollToEl(section);
   });
+}
+
+/** The school year (June to May) a date falls in, like "2025–26", in Indian time. */
+export function schoolYear(iso) {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: 'numeric' }).formatToParts(d);
+  const y = Number(parts.find((p) => p.type === 'year')?.value);
+  const m = Number(parts.find((p) => p.type === 'month')?.value);
+  const start = m >= 6 ? y : y - 1;
+  return `${start}–${String(start + 1).slice(2)}`;
 }

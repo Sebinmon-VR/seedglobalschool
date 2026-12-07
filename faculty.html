@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Faculty | SEED Global School</title>
+  <meta name="description" content="Meet the teachers of SEED Global School, section by section, from the Montessori years to Upper Primary, and see our student strength." />
+  <meta name="theme-color" content="#0c2f2a" />
+  <meta property="og:title" content="Faculty | SEED Global School" />
+  <meta property="og:description" content="Meet the teachers of SEED Global School, section by section, from the Montessori years to Upper Primary, and see our student strength." />
+  <meta property="og:image" content="assets/img/team/principal.webp" />
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles/main.css" />
+  <link rel="stylesheet" href="/src/styles/redesign.css" />
+</head>
+<body class="page journey-page page--faculty">
+  <canvas id="webgl" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+<!-- @include header.html -->
+
+  <main id="main">
+    <section class="chapter chapter--hero chapter--page" id="top" data-stage="facultyHero" data-theme="light" data-side="left" data-name="Faculty">
+      <div class="frame">
+        <div class="caption caption--hero">
+          <nav class="crumbs" aria-label="Breadcrumb" data-hero><a href="index.html">Home</a><span>/</span><a href="about.html">About</a><span>/</span><span aria-current="page">Faculty</span></nav>
+          <h1 class="display display--hero display--page" data-hero-title>
+            <span class="line">Teachers</span>
+            <span class="line"><em>who care</em></span>
+          </h1>
+          <p class="lede" data-hero>Qualified, caring and always learning: meet the educators who guide every child at SEED, from the Montessori years to Upper Primary.</p>
+          <div class="actions" data-hero><a class="btn btn--gold" href="#faculty">Meet our teachers</a><a class="btn btn--outline" href="#strength">Student strength</a></div>
+        </div>
+        <p class="scroll-hint" data-hero><span class="scroll-hint__line"></span>Scroll to explore</p>
+      </div>
+    </section>
+    <section class="chapter chapter--last" id="our-faculty" data-stage="leaves" data-theme="light" data-side="right" data-name="Our faculty" data-arrive="0.2" data-leave="1">
+      <div class="frame"><div class="caption">
+        <p class="kicker"><span class="kicker__num">01</span>Our faculty</p>
+        <h2 class="display" data-split>Every child, <em>known by name</em></h2>
+        <p class="lede" data-reveal>Our Principal and Heads of School lead a team of 48 educators, with a counsellor and a special educator, so every child gets the attention they need.</p>
+        <a class="link-arrow" href="#faculty" data-reveal>Meet the teachers</a>
+      </div></div>
+    </section>
+
+    <!-- section by section, from the admin panel's Student strength (src/cms/people.js); hidden until it is filled in -->
+    <section class="section section--dark" id="strength" hidden data-cms>
+      <div class="container">
+        <header class="section-head">
+          <div><p class="kicker">Student strength</p><h2 class="section-title">Our school <em>in numbers</em></h2></div>
+          <p class="section-head__text" id="strength-note">Children and teachers in each section this school year.</p>
+        </header>
+        <dl class="strength" id="strength-list"></dl>
+      </div>
+    </section>
+
+    <!-- teachers from the admin panel's Faculty & PTA, grouped by section (src/cms/people.js) -->
+    <section class="section" id="faculty">
+      <div class="container">
+        <header class="section-head">
+          <div><p class="kicker">Faculty</p><h2 class="section-title" data-split>Section by <em>section</em></h2></div>
+          <div class="filters" id="faculty-groups" role="group" aria-label="Sections" hidden data-cms></div>
+        </header>
+        <div id="faculty-list" aria-live="polite"></div>
+        <!-- shown until the panel lists the faculty -->
+        <div class="faculty-static" id="faculty-static">
+          <ul class="team">
+            <li data-reveal><figure><img src="assets/img/team/principal.webp" alt="J P Karthika, Principal" loading="lazy" /></figure><h4>J P Karthika</h4><p>Principal · M.A., B.Ed., M.Phil.</p></li>
+            <li data-reveal><figure><img src="assets/img/team/staff-1.webp" alt="Saifunnisa P K" loading="lazy" /></figure><h4>Saifunnisa P K</h4><p>Head of School, Middle School</p></li>
+            <li data-reveal><figure><img src="assets/img/team/staff-2.webp" alt="Ramsheena K" loading="lazy" /></figure><h4>Ramsheena K</h4><p>Head of School, Primary</p></li>
+            <li data-reveal><figure><img src="assets/img/team/staff-3.webp" alt="Jishida Khalid" loading="lazy" /></figure><h4>Jishida Khalid</h4><p>Head of School, Pre-Primary</p></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="join">
+      <div class="container split split--narrow">
+        <div><p class="kicker">Join us</p><h2 class="section-title" data-split>Teach <em>at SEED</em></h2></div>
+        <div class="prose">
+          <p data-reveal>We look for talented, qualified teachers who love learning, and we help every one of them keep growing with regular faculty development.</p>
+          <div class="actions" data-reveal><a class="btn btn--gold" href="careers.html">See open positions</a><a class="btn btn--outline" href="teacher-training.html">Teacher training</a></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+<!-- @include footer.html -->
+  <script type="module" src="/src/page.js"></script>
+</body>
+</html>

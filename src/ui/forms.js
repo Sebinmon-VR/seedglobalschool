@@ -8,9 +8,9 @@ const FIELD_MAP = { child: 'student_name', parent: 'parent_name', phone: 'phone'
 const whatsappUrl = (form, d) => {
   const text = [
     `Hello SEED Global School! ${form.dataset.intro || 'I would like to enquire about admission.'}`,
-    `Name: ${d.parent}`,
+    `Name: ${d.parent || d.child}`,
     `Phone: ${d.phone}`,
-    d.child ? `Child: ${d.child}` : null,
+    d.parent && d.child ? `Child: ${d.child}` : null,
     d.program ? `Programme: ${d.program}` : null,
     d.message ? `Message: ${d.message}` : null,
   ].filter(Boolean).join('\n');
@@ -69,7 +69,7 @@ export function initForms() {
           source: form.dataset.source || 'Website',
           website: d.website, // honeypot: real visitors leave it empty
         });
-        say('Thank you! Your enquiry has reached the school office. We’ll call you back soon.');
+        say(form.dataset.thanks || 'Thank you! Your enquiry has reached the school office. We’ll call you back soon.');
         form.reset();
       } catch (err) {
         if (err.status === 422 && err.fields) {

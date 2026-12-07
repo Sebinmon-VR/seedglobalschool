@@ -135,7 +135,8 @@ export function initJourney({ lenis, reduced, intro = 'fade' }) {
       gsap.set(items, { autoAlpha: 0, y: 26 });
       gsap.set(frame, { '--scrim-o': 0 });
       ScrollTrigger.create({
-        trigger: chapter, start: 'top 60%', once: true,
+        // revealed while the chapter is still coming up, so its words are ready as they scroll into view
+        trigger: chapter, start: 'top 85%', once: true,
         onEnter: () => {
           gsap.to(frame, { '--scrim-o': 1, duration: 1.2, ease: 'power2.out' });
           gsap.to(items, { autoAlpha: 1, y: 0, duration: 1.1, ease: 'expo.out', stagger: 0.08, delay: 0.25 });
@@ -151,10 +152,14 @@ export function initJourney({ lenis, reduced, intro = 'fade' }) {
         if (i === sections.length - 1) return;
         if (getComputedStyle(chapter.querySelector('.frame')).position !== 'sticky') return;
         const leave = Number(chapter.dataset.leave ?? 0.68);
+        // Home: the opening words dissolve as soon as the seed starts to grow. Other pages: the
+        // first chapter's words stay until it scrolls away, so there is no stretch without words.
+        const first = i === 0;
+        const opening = first && intro === 'seed';
         const st = {
           trigger: chapter,
-          start: () => (i === 0 ? 'top top' : `top+=${Math.max(0, chapter.offsetHeight - window.innerHeight) * leave} top`),
-          end: () => (i === 0 ? 'bottom 75%' : 'bottom 55%'),
+          start: () => (opening ? 'top top' : first ? 'bottom 75%' : `top+=${Math.max(0, chapter.offsetHeight - window.innerHeight) * leave} top`),
+          end: () => (opening ? 'bottom 75%' : first ? 'bottom 5%' : 'bottom 55%'),
           scrub: true,
           invalidateOnRefresh: true,
         };

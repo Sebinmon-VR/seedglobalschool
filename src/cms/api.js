@@ -71,6 +71,8 @@ export const cms = {
   videos: (params) => request('/videos', { params }),
   sendEnquiry: (data) => request('/enquiries', { method: 'POST', body: data, timeout: 20000 }),
   jobs: () => request('/jobs'),
+  /** Faculty & PTA: { group, prefix } (e.g. prefix 'PTA' for the committee) */
+  people: (params) => request('/people', { params }),
   job: (slug) => request(`/jobs/${encodeURIComponent(slug)}`),
   /** FormData: job_id, name, phone, email, qualification, experience, message, website (honeypot), cv (file) */
   sendApplication: (formData) => request('/applications', { method: 'POST', body: formData, timeout: 90000 }),

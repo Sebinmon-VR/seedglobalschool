@@ -5,7 +5,7 @@ import { annotate } from './tools/site-content.js';
 import { CALENDAR_YEAR, EVENTS, MONTHS, TAGS } from './src/data/events.js';
 
 const root = import.meta.dirname;
-const pages = ['index', 'about', 'academics', 'subjects', 'sports', 'arts', 'admissions', 'events', 'news', 'post', 'gallery', 'videos', 'careers', 'cca', 'contact', 'disclosure'];
+const pages = ['index', 'about', 'academics', 'subjects', 'sports', 'arts', 'admissions', 'events', 'news', 'post', 'gallery', 'videos', 'careers', 'cca', 'faculty', 'pta', 'facilities', 'teacher-training', 'contact', 'disclosure'];
 
 const pageOf = (file) => file.split(/[\\/]/).pop().replace(/\.html$/, '');
 const readPartial = (file) => fs.readFileSync(resolve(root, 'partials', file), 'utf-8');
@@ -41,12 +41,14 @@ function htmlIncludes() {
 const PAGE_NAMES = {
   index: 'Home', about: 'About', academics: 'Academics', subjects: 'Subjects', sports: 'Sports', arts: 'Arts',
   admissions: 'Admissions', events: 'Events', news: 'News',
-  post: 'Articles', gallery: 'Gallery', videos: 'Videos', careers: 'Careers', cca: 'CCA', contact: 'Contact', disclosure: 'Disclosure', header: 'Menu', footer: 'Footer',
+  post: 'Articles', gallery: 'Gallery', videos: 'Videos', careers: 'Careers', cca: 'CCA', faculty: 'Faculty', pta: 'PTA', facilities: 'Facilities', 'teacher-training': 'Teacher training', contact: 'Contact', disclosure: 'Disclosure', header: 'Menu', footer: 'Footer',
 };
 const ENTITIES = { amp: '&', quot: '"', '#39': "'", rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', ndash: '–', mdash: '—', nbsp: ' ' };
 const decode = (s) => s.replace(/&(\w+|#\d+);/g, (m, e) => ENTITIES[e] ?? m);
 const humanize = (key) => key.split('/').pop().replace(/[-_]+/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
 
+/** The admin panel edits page by page: header and footer are on every page ("all"). */
+const pageIdOf = (name) => (name === 'header' || name === 'footer' ? 'all' : name);
 const DOC_LINK = /<a\b[^>]*\bhref="(docs\/([^"]+)\.(?:pdf|jpe?g|png|webp|docx?|xlsx?|pptx?))"[^>]*>([\s\S]*?)<\/a>/gi;
 const textOf = (html) => decode(html.replace(/<svg[\s\S]*?<\/svg>/gi, '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 
@@ -58,20 +60,22 @@ function collectSiteImages() {
     // documents (fee structure, calendar, CBSE certificates…) can be replaced too
     for (const [, src, docName, inner] of html.matchAll(DOC_LINK)) {
       const key = `docs/${docName}`;
-      const entry = found.get(key) || { key, src, label: '', pages: [], kind: 'document' };
+      const entry = found.get(key) || { key, src, label: '', pages: [], page_ids: [], kind: 'document' };
       // name it after its most descriptive link ("Academic calendar 2025–26", not "Download the calendar")
       const label = textOf(inner);
       const rank = (l) => (l ? (/^(download|see|open|view)\b/i.test(l) ? 1 : 2) * 1000 + l.length : 0);
       if (rank(label) > rank(entry.label)) entry.label = label;
       if (!entry.pages.includes(PAGE_NAMES[name])) entry.pages.push(PAGE_NAMES[name]);
+      if (!entry.page_ids.includes(pageIdOf(name))) entry.page_ids.push(pageIdOf(name));
       found.set(key, entry);
     }
     for (const [tag] of html.matchAll(/<[a-z][^>]*>/gi)) {
       const alt = decode(tag.match(/\balt="([^"]*)"/)?.[1] || tag.match(/\bdata-title="([^"]*)"/)?.[1] || '');
       for (const [, src, key] of tag.matchAll(/\b(?:src|data-full|data-img|data-thumb)="(assets\/img\/([^"]+)\.(?:webp|jpe?g|png|gif|avif))"/gi)) {
-        const entry = found.get(key) || { key, src, label: '', pages: [] };
+        const entry = found.get(key) || { key, src, label: '', pages: [], page_ids: [] };
         if (!entry.label && alt) entry.label = alt;
         if (!entry.pages.includes(PAGE_NAMES[name])) entry.pages.push(PAGE_NAMES[name]);
+      if (!entry.page_ids.includes(pageIdOf(name))) entry.page_ids.push(pageIdOf(name));
         found.set(key, entry);
       }
     }
@@ -107,7 +111,7 @@ function siteImagesManifest() {
 const PAGE_LABELS = {
   all: 'Every page: header, menu & footer', index: 'Home', about: 'About', academics: 'Academics', subjects: 'Subjects',
   sports: 'Sports', arts: 'Arts', admissions: 'Admissions', events: 'Events', news: 'News & notices', post: 'News article page',
-  gallery: 'Photo gallery', videos: 'Videos', careers: 'Careers', cca: 'Activities (CCA)', contact: 'Contact', disclosure: 'Public disclosure',
+  gallery: 'Photo gallery', videos: 'Videos', careers: 'Careers', cca: 'Activities (CCA)', faculty: 'Faculty', pta: 'PTA', facilities: 'Facilities', 'teacher-training': 'Teacher training', contact: 'Contact', disclosure: 'Public disclosure',
 };
 
 function collectSiteContent() {

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Facilities | SEED Global School</title>
+  <meta name="description" content="The campus of SEED Global School: science, maths, computer and language labs, a library, 24 classrooms, Montessori classrooms, a garden and a playground." />
+  <meta name="theme-color" content="#0c2f2a" />
+  <meta property="og:title" content="Facilities | SEED Global School" />
+  <meta property="og:description" content="The campus of SEED Global School: science, maths, computer and language labs, a library, 24 classrooms, Montessori classrooms, a garden and a playground." />
+  <meta property="og:image" content="assets/img/facilities/playground.webp" />
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles/main.css" />
+  <link rel="stylesheet" href="/src/styles/redesign.css" />
+</head>
+<body class="page journey-page page--facilities">
+  <canvas id="webgl" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+<!-- @include header.html -->
+
+  <main id="main">
+    <section class="chapter chapter--hero chapter--page" id="top" data-stage="facilitiesHero" data-theme="light" data-side="left" data-name="Facilities">
+      <div class="frame">
+        <div class="caption caption--hero">
+          <nav class="crumbs" aria-label="Breadcrumb" data-hero><a href="index.html">Home</a><span>/</span><a href="academics.html">Academics</a><span>/</span><span aria-current="page">Facilities</span></nav>
+          <h1 class="display display--hero display--page" data-hero-title>
+            <span class="line">Spaces to</span>
+            <span class="line"><em>learn and play</em></span>
+          </h1>
+          <p class="lede" data-hero>A 14,787 m² campus in Maranchery with labs for science, maths, computers and languages, a library, 24 classrooms and room to play.</p>
+          <div class="actions" data-hero><a class="btn btn--gold" href="#facilities">See the facilities</a><a class="btn btn--outline" href="admissions.html#enquire">Book a campus visit</a></div>
+        </div>
+        <p class="scroll-hint" data-hero><span class="scroll-hint__line"></span>Scroll to explore</p>
+      </div>
+    </section>
+    <section class="chapter chapter--last" id="campus" data-stage="canopy" data-theme="dark" data-side="right" data-name="Campus" data-arrive="0.2" data-leave="1">
+      <div class="frame"><div class="caption">
+        <p class="kicker"><span class="kicker__num">01</span>Campus</p>
+        <h2 class="display" data-split>Room <em>to grow</em></h2>
+        <p class="lede" data-reveal>Every space is planned for how children learn: by doing, exploring and working together.</p>
+        <dl class="mini-stats" data-reveal>
+          <div><dt>14,787<small>m²</small></dt><dd>Campus</dd></div>
+          <div><dt>24</dt><dd>Classrooms</dd></div>
+          <div><dt>96<small>m²</small></dt><dd>Science lab</dd></div>
+          <div><dt>97<small>m²</small></dt><dd>Computer lab</dd></div>
+        </dl>
+      </div></div>
+    </section>
+
+    <!-- each photo is its own file (assets/img/facilities/), so it can be replaced in the admin panel's Website images.
+         TODO: real photos of the labs and classrooms; confirm the maths lab details with the school -->
+    <section class="section" id="facilities">
+      <div class="container">
+        <header class="section-head">
+          <div><p class="kicker">Facilities</p><h2 class="section-title" data-split>Labs, library <em>and more</em></h2></div>
+          <p class="section-head__text" data-reveal>From the composite science lab to the children's garden, here is where learning happens at SEED.</p>
+        </header>
+        <div class="facilities">
+          <article class="facility" data-reveal>
+            <figure><img src="assets/img/facilities/science-lab.webp" alt="Composite science lab" loading="lazy" /></figure>
+            <p class="facility__fact">96 m²</p>
+            <h3>Composite science lab</h3>
+            <p>Botany, zoology, physics and chemistry begin as hands-on Montessori work and move into the composite science lab.</p>
+          </article>
+          <article class="facility" data-reveal>
+            <figure><img src="assets/img/facilities/maths-lab.webp" alt="Maths lab" loading="lazy" /></figure>
+            <p class="facility__fact">Hands-on maths</p>
+            <h3>Maths lab</h3>
+            <p>Montessori beads, shapes and measuring tools make numbers something children can hold, from counting to geometry.</p>
+          </article>
+          <article class="facility" data-reveal>
+            <figure><img src="assets/img/facilities/computer-lab.webp" alt="Computer lab" loading="lazy" /></figure>
+            <p class="facility__fact">97 m², internet enabled</p>
+            <h3>Computer lab</h3>
+            <p>Children learn to use computers safely and well, and show their work at the Digital Fest each February.</p>
+          </article>
+          <article class="facility" data-reveal>
+            <figure><img src="assets/img/facilities/language-lab.webp" alt="Language labs" loading="lazy" /></figure>
+            <p class="facility__fact">Four languages</p>
+            <h3>Language labs</h3>
+            <p>Listening, speaking and reading practice in the four languages our children learn.</p>
+          </article>
+          <article class="facility" data-reveal>
+            <figure><img src="assets/img/facilities/library.webp" alt="Library" loading="lazy" /></figure>
+            <p class="facility__fact">Dedicated librarian</p>
+            <h3>Library</h3>
+            <p>A library with its own librarian, and days set aside for reading and mother-tongue writing.</p>
+          </article>
+          <article class="facility" data-reveal>
+            <figure><img src="assets/img/facilities/classrooms.webp" alt="Classrooms" loading="lazy" /></figure>
+            <p class="facility__fact">24 classrooms, 48 m² each</p>
+            <h3>Classrooms</h3>
+            <p>Bright, spacious classrooms with room for group work, projects and children’s displays.</p>
+          </article>
+          <article class="facility" data-reveal>
+            <figure><img src="assets/img/facilities/montessori.webp" alt="Montessori classrooms" loading="lazy" /></figure>
+            <p class="facility__fact">Pre-Primary and Primary</p>
+            <h3>Montessori classrooms</h3>
+            <p>Prepared environments full of Montessori materials, where our youngest learn at their own pace.</p>
+          </article>
+          <article class="facility" data-reveal>
+            <figure><img src="assets/img/facilities/garden.webp" alt="The children’s garden" loading="lazy" /></figure>
+            <p class="facility__fact">Kids’ Gregarious Green</p>
+            <h3>The children’s garden</h3>
+            <p>Where World Environment Day saplings take root and science lessons move outdoors.</p>
+          </article>
+          <article class="facility" data-reveal>
+            <figure><img src="assets/img/facilities/playground.webp" alt="Playground and field" loading="lazy" /></figure>
+            <p class="facility__fact">14,787 m² campus</p>
+            <h3>Playground and field</h3>
+            <p>Open space for games, yoga, sports practice and the Annual Sports Meet.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--dark" id="wellbeing">
+      <div class="container split split--narrow">
+        <div><p class="kicker">Wellbeing</p><h2 class="section-title" data-split>Support for <em>every child</em></h2></div>
+        <div class="prose">
+          <p data-reveal>A counsellor and a special educator work alongside our teachers, so every child is supported to learn and to feel safe at school.</p>
+          <p data-reveal>Our fire safety, building safety, health and sanitation and water test certificates are published with our CBSE disclosure.</p>
+          <a class="link-arrow link-arrow--light" href="disclosure.html" data-reveal>Mandatory public disclosure</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="visit">
+      <div class="container split split--narrow">
+        <div><p class="kicker">Visit</p><h2 class="section-title" data-split>See it <em>for yourself</em></h2></div>
+        <div class="prose">
+          <p data-reveal>The best way to know SEED is to walk around it. Book a campus visit and meet our teachers.</p>
+          <div class="actions" data-reveal><a class="btn btn--gold" href="admissions.html#enquire">Book a campus visit</a><a class="btn btn--outline" href="contact.html">Find us</a></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+<!-- @include footer.html -->
+  <script type="module" src="/src/page.js"></script>
+</body>
+</html>

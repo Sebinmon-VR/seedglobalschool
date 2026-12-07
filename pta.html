@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>PTA | SEED Global School</title>
+  <meta name="description" content="The Parent Teacher Association of SEED Global School: parents and teachers working together for every child. Committee, meetings and notices." />
+  <meta name="theme-color" content="#0c2f2a" />
+  <meta property="og:title" content="PTA | SEED Global School" />
+  <meta property="og:description" content="The Parent Teacher Association of SEED Global School: parents and teachers working together for every child. Committee, meetings and notices." />
+  <meta property="og:image" content="assets/img/gallery/parent-orientation-1.webp" />
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles/main.css" />
+  <link rel="stylesheet" href="/src/styles/redesign.css" />
+</head>
+<body class="page journey-page page--pta">
+  <canvas id="webgl" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+<!-- @include header.html -->
+
+  <main id="main">
+    <section class="chapter chapter--hero chapter--page" id="top" data-stage="ptaHero" data-theme="light" data-side="left" data-name="PTA">
+      <div class="frame">
+        <div class="caption caption--hero">
+          <nav class="crumbs" aria-label="Breadcrumb" data-hero><a href="index.html">Home</a><span>/</span><a href="about.html">About</a><span>/</span><span aria-current="page">PTA</span></nav>
+          <h1 class="display display--hero display--page" data-hero-title>
+            <span class="line">Parents as</span>
+            <span class="line"><em>partners</em></span>
+          </h1>
+          <p class="lede" data-hero>The Parent Teacher Association brings families and teachers together, because children grow best when home and school work as one.</p>
+          <div class="actions" data-hero><a class="btn btn--gold" href="#committee">The committee</a><a class="btn btn--outline" href="#meetings">Meetings</a></div>
+        </div>
+        <p class="scroll-hint" data-hero><span class="scroll-hint__line"></span>Scroll to explore</p>
+      </div>
+    </section>
+    <section class="chapter chapter--last" id="together" data-stage="roots" data-theme="dark" data-side="right" data-name="Together" data-arrive="0.2" data-leave="1">
+      <div class="frame"><div class="caption">
+        <p class="kicker"><span class="kicker__num">01</span>Parent Teacher Association</p>
+        <h2 class="display" data-split>Home and school, <em>hand in hand</em></h2>
+        <p class="lede" data-reveal>Regular orientation sessions, programmes for students, teachers and parents, and frequent parent–teacher communication keep every family close to their child's learning.</p>
+        <ol class="mini-values" data-reveal>
+          <li><span>01</span>Parent–teacher meetings</li><li><span>02</span>Orientation for parents</li><li><span>03</span>Celebrations together</li><li><span>04</span>A voice for every family</li>
+        </ol>
+      </div></div>
+    </section>
+
+    <section class="section" id="about-pta">
+      <div class="container">
+        <header class="section-head">
+          <div><p class="kicker">What the PTA does</p><h2 class="section-title" data-split>Working together <em>for every child</em></h2></div>
+          <p class="section-head__text" data-reveal>Every parent of a SEED student is part of the PTA, and an elected executive committee works with the school through the year.</p>
+        </header>
+        <ol class="values-grid">
+          <li data-reveal><span>01</span><h3>Stay connected</h3><p>Parent–teacher meetings and open house days to talk about each child's progress, and orientation sessions at the start of the year.</p></li>
+          <li data-reveal><span>02</span><h3>Share ideas</h3><p>The committee brings parents' suggestions to the school and helps plan for the year ahead.</p></li>
+          <li data-reveal><span>03</span><h3>Celebrate together</h3><p>Parents join celebrations, fests and days like Grandparents' Day and Coffee with SEED.</p></li>
+          <li data-reveal><span>04</span><h3>Support learning</h3><p>Awareness programmes and talks for parents on health, wellbeing and learning at home.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- the PTA executive committee from the admin panel's Faculty & PTA (groups whose name starts with "PTA"); hidden until there is one -->
+    <section class="section section--tint" id="committee" hidden data-cms>
+      <div class="container">
+        <header class="section-head">
+          <div><p class="kicker">The committee</p><h2 class="section-title">PTA executive <em>committee</em></h2></div>
+          <p class="section-head__text">The parents and teachers elected to lead the PTA this year.</p>
+        </header>
+        <div id="committee-list"></div>
+      </div>
+    </section>
+
+    <section class="section" id="meetings">
+      <div class="container">
+        <header class="section-head">
+          <div><p class="kicker">Meetings</p><h2 class="section-title" data-split>When we <em>meet</em></h2></div>
+          <div class="section-head__text" data-reveal><p>Parent meetings and family days from the academic calendar. The next one is marked.</p><a class="link-arrow" href="events.html">The full calendar</a></div>
+        </header>
+        <!-- filled from the academic calendar (src/ui/media.js): events whose title matches data-events-match -->
+        <ul class="cal__list year-list" data-events-match="PTA|Parent|Open House|Coffee with SEED|Grandparent" data-reveal></ul>
+      </div>
+    </section>
+
+    <!-- notices with the category "PTA" in the admin panel (src/cms/people.js); hidden until there is one -->
+    <section class="section section--tint" id="pta-notices" hidden data-cms>
+      <div class="container">
+        <header class="section-head">
+          <div><p class="kicker">Notices</p><h2 class="section-title">From the <em>PTA</em></h2></div>
+          <a class="link-arrow section-head__text" href="news.html#notices">All notices</a>
+        </header>
+        <ul class="pta-notices" id="pta-notice-list"></ul>
+      </div>
+    </section>
+
+    <section class="section section--dark" id="contact-pta">
+      <div class="container split split--narrow">
+        <div><p class="kicker">Get in touch</p><h2 class="section-title" data-split>Talk to <em>the PTA</em></h2></div>
+        <div class="prose">
+          <p data-reveal>Have a suggestion or want to help? Speak to your child's class teacher, or contact the school office and we'll put you in touch with the committee.</p>
+          <div class="actions" data-reveal><a class="btn btn--gold" href="contact.html#enquire">Contact the school</a><a class="btn btn--line" href="tel:+918593990033">Call +91 85939 90033</a></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+<!-- @include footer.html -->
+  <script type="module" src="/src/page.js"></script>
+</body>
+</html>
