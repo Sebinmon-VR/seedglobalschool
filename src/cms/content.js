@@ -6,7 +6,8 @@ import { setCalendar } from './calendar.js';
  * calendar. Every editable element carries data-t="<key>" (added at build time by
  * tools/site-content.js, which also explains which part of an element is "the words").
  * The panel sends { key: value }; keys ending in @href, @content, @data-name, @data-title,
- * @data-video or @data-id change that attribute instead of the words.
+ * @data-video or @data-id change that attribute instead of the words. @data-align and
+ * @data-more are a text's options: its alignment, and "Read more" (src/ui/readmore.js).
  *
  * The last copy is kept in localStorage, so returning visitors see the edited words at
  * once; first-time visitors see them as soon as the panel answers. Animated headings
@@ -16,7 +17,9 @@ const CACHE_KEY = 'seed:content';
 const INLINE = new Set(['em', 'i', 'strong', 'b', 'small', 'br', 'sup', 'sub', 'u', 'mark', 'abbr', 'time', 'a', 'q', 's', 'wbr', 'cite', 'code']);
 const ALLOWED = new Set(['EM', 'I', 'STRONG', 'B', 'U', 'S', 'SMALL', 'SUP', 'SUB', 'MARK', 'BR', 'A']);
 const DROP = new Set(['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'TEMPLATE', 'SVG', 'MATH', 'NOSCRIPT', 'TEXTAREA', 'SELECT']);
-const ATTRS = new Set(['href', 'content', 'data-name', 'data-title', 'data-video', 'data-id']);
+const ATTRS = new Set(['href', 'content', 'data-name', 'data-title', 'data-video', 'data-id', 'data-align', 'data-more']);
+/** Options of a text, set in the on-page editor: how it is aligned, and whether it starts short with "Read more". */
+const OPTIONS = { 'data-align': ['left', 'center', 'right', 'justify', 'auto'], 'data-more': ['on', 'off'] };
 
 const applied = new Map(); // key → value on the page now
 const originals = new WeakMap(); // element → Map(key → original value)
@@ -108,6 +111,7 @@ function setAttr(el, name, value, key, trusted) {
   if (!trusted) {
     if (name === 'href') v = cleanHref(v);
     else if (name === 'data-video' || name === 'data-id') v = youtubeId(v);
+    else if (OPTIONS[name]) v = OPTIONS[name].includes(v) ? v : '';
     else v = plain(v);
     if (!v && name !== 'content' && name !== 'data-title' && name !== 'data-name') return;
   }

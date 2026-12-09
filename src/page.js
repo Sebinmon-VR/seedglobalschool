@@ -12,6 +12,7 @@ import { startSiteContent } from './cms/content.js';
 import { editMode } from './cms/api.js';
 import { initAlbumLinks } from './cms/albumPhotos.js';
 import { initFloatingPhotos } from './ui/floating-photos.js';
+import { initReadMore } from './ui/readmore.js';
 
 /* Inner pages: About, Academics, Admissions, Events, News, Gallery, Videos, Careers, Contact, Disclosure, articles */
 gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -45,6 +46,7 @@ const { openVideo, openFrame, openFile, openPhotos } = initLightbox({ lenis });
 initForms();
 initTabs(reduced);
 initMedia({ reduced, openVideo, scrollToEl });
+initReadMore(); // long texts that start short, with "Read more"
 
 // content managed in the SEED Web Admin panel (src/cms/)
 initCmsSite();

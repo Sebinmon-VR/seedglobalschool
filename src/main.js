@@ -9,6 +9,7 @@ import { initCmsSite } from './cms/site.js';
 import { startSiteContent } from './cms/content.js';
 import { editMode } from './cms/api.js';
 import { initFloatingPhotos } from './ui/floating-photos.js';
+import { initReadMore } from './ui/readmore.js';
 
 /* Home: the seed-to-tree journey (loader → seed drop → growth on scroll) */
 gsap.registerPlugin(ScrollTrigger);
@@ -27,6 +28,7 @@ gsap.ticker.add((t) => lenis?.raf(t * 1000));
 initChrome({ lenis, reduced });
 initJourney({ lenis, reduced, intro: 'seed' });
 initFloatingPhotos();
+initReadMore(); // long texts that start short, with "Read more"
 initCmsSite(); // replaced pictures, notice ticker and "Live now" badge from the admin panel
 window.addEventListener('load', () => ScrollTrigger.refresh());
 window.addEventListener('seed:layout', () => ScrollTrigger.refresh());

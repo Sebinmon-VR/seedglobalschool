@@ -12,6 +12,9 @@ import { renderSections } from './sections.js';
  * stores the changes through its own signed-in API. Opened anywhere else, edit mode does
  * nothing, and messages are only exchanged with the panel's own address.
  *
+ * A paragraph also has options in the bar: its alignment and "Read more" (a long text that
+ * starts short). They are saved like a link, under "<key>@data-align" and "<key>@data-more".
+ *
  * Page → panel:  ready · loaded · change {key, value|null} · ask {what, key, current} ·
  *                image {key} · navigate {href} · save ·
  *                section-add {after, order} · section-move {id, after, order} ·
@@ -188,6 +191,67 @@ const exec = (cmd, arg) => {
   if (current) changed(current);
 };
 
+/* Options of a paragraph: alignment and "Read more". `off` is the value that means "as the website has it". */
+const OPTION_OFF = { 'data-align': 'auto', 'data-more': 'off' };
+const BLOCKS = /^(P|BLOCKQUOTE|LI|DD|FIGCAPTION)$/;
+const optionBase = new Map(); // "<key>@<option>" → what was saved when it was first touched
+/** The website element a span's words belong to, when it is a paragraph of the website's own. */
+function hostOf(span) {
+  const key = span.getAttribute('data-seed-words');
+  const host = span.parentElement?.closest('[data-t]');
+  return host && host.getAttribute('data-t') === key && BLOCKS.test(host.tagName) ? host : null;
+}
+function setOption(span, name, value) {
+  const host = hostOf(span);
+  if (!host) return;
+  const key = `${span.getAttribute('data-seed-words')}@${name}`;
+  if (!optionBase.has(key)) optionBase.set(key, host.getAttribute(name) || '');
+  const base = optionBase.get(key);
+  if (value === OPTION_OFF[name] && !base) {
+    document.querySelectorAll(`[data-t="${host.getAttribute('data-t')}"]`).forEach((el) => el.removeAttribute(name));
+    send({ type: 'change', key, value: null });
+  } else {
+    putText(key, value);
+    send({ type: 'change', key, value: value === base ? null : value });
+  }
+  window.dispatchEvent(new Event('seed:text')); // "Read more" is drawn again
+  showBar(span);
+}
+/** Four lines, as the alignment buttons of any editor show them. */
+function alignIcon(kind) {
+  const widths = { left: [14, 9, 14, 7], center: [14, 8, 14, 6], right: [14, 9, 14, 7], justify: [14, 14, 14, 14] }[kind];
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 16 16');
+  svg.setAttribute('width', '16');
+  svg.setAttribute('height', '16');
+  widths.forEach((w, i) => {
+    const line = document.createElementNS(ns, 'rect');
+    const x = kind === 'left' || kind === 'justify' ? 1 : kind === 'right' ? 15 - w : (16 - w) / 2;
+    for (const [k, v] of Object.entries({ x, y: 2 + i * 3.5, width: w, height: 1.6, rx: 0.8, fill: 'currentColor' })) line.setAttribute(k, v);
+    svg.append(line);
+  });
+  return svg;
+}
+function optionButtons(span) {
+  const host = hostOf(span);
+  if (!host) return [];
+  const out = [Object.assign(document.createElement('i'), { className: 'seed-tools__sep' })];
+  const align = host.getAttribute('data-align') || '';
+  for (const [kind, title] of [['left', 'Align left'], ['center', 'Centre'], ['right', 'Align right'], ['justify', 'Justify: straight edges on both sides']]) {
+    const b = button(alignIcon(kind), title, () => setOption(span, 'data-align', align === kind ? 'auto' : kind));
+    b.setAttribute('aria-pressed', String(align === kind));
+    out.push(b);
+  }
+  const more = host.getAttribute('data-more') === 'on';
+  if (more || host.textContent.trim().length > 280) {
+    const b = button('Read more', more ? 'Show the whole text again' : 'Show only the first lines, with a "Read more" button to open the rest', () => setOption(span, 'data-more', more ? 'off' : 'on'));
+    b.setAttribute('aria-pressed', String(more));
+    out.push(b);
+  }
+  return out;
+}
+
 /** The links and videos that can be changed at this spot: [{ key, label, value }] */
 function attrsAt(node) {
   const out = [];
@@ -235,6 +299,7 @@ function showBar(node, point) {
         }),
       );
     }
+    parts.push(...optionButtons(span));
     const key = span.getAttribute('data-seed-words');
     if (items.get(key)?.changed) parts.push(button('↺ Original', 'Go back to the website’s own words', () => send({ type: 'ask', what: 'reset', key })));
   }
@@ -406,6 +471,7 @@ const handlers = {
       spans.forEach((s) => s.classList.remove('is-dirty', 'has-error'));
     }
     for (const c of list || []) if (items.has(c.key)) items.get(c.key).changed = c.changed;
+    optionBase.clear();
   },
   errors({ keys }) {
     for (const key of Object.keys(keys || {})) (wraps.get(key) || []).forEach((s) => s.classList.add('has-error'));
@@ -432,6 +498,8 @@ function injectStyle() {
   .seed-tools[hidden], .seed-imgbtn[hidden] { display: none; }
   .seed-tools button { all: unset; box-sizing: border-box; display: inline-grid; place-items: center; min-width: 32px; height: 32px; padding: 0 9px; border-radius: 8px; color: #fff; font: inherit; white-space: nowrap; cursor: pointer; }
   .seed-tools button:hover { background: rgba(255, 255, 255, .14); }
+  .seed-tools button[aria-pressed="true"] { background: #f0b429; color: #2b1d00; }
+  .seed-tools__sep { align-self: center; width: 1px; height: 18px; margin: 0 4px; background: rgba(255, 255, 255, .25); }
   .seed-imgbtn { all: unset; position: fixed; z-index: 2147482000; box-sizing: border-box; padding: 9px 14px; border-radius: 999px; background: #f0b429; color: #2b1d00; font: 700 13px/1 system-ui, -apple-system, 'Segoe UI', sans-serif; box-shadow: 0 6px 18px rgba(0, 0, 0, .35); cursor: pointer; }
   .seed-imgbtn:hover { background: #f6c654; }
   .seed-add { position: relative; z-index: 5; display: grid; place-items: center; height: 0; }
