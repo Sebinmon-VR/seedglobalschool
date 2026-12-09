@@ -841,3 +841,47 @@ a.table__row:hover strong { font-style: italic; color: var(--gold-ink); }
 
 /* gallery page: "Latest photos" from the panel, above the built-in photos */
 .latest-photos { margin-bottom: clamp(64px, 7vw, 110px); padding-bottom: clamp(56px, 6vw, 96px); border-bottom: 1px solid var(--line-c); }
+
+/* ---------- pages and forms made in the admin panel (page.html, src/cms/custompage.js, src/cms/form.js) ---------- */
+.cpage__layout { display: grid; gap: clamp(40px, 5vw, 64px); }
+.cpage__layout > * { max-width: 820px; }
+.cpage__layout > [hidden] { display: none; }
+.cpage .post__title { max-width: 24ch; }
+.cms-form-card { margin-top: 0; }
+.article .cms-form-card { margin-top: 2em; font-size: 17px; line-height: 1.5; }
+.cms-form__title { font-family: var(--serif); font-weight: 500; font-size: clamp(26px, 2.4vw, 34px); line-height: 1.2; color: var(--green-900); }
+.cms-form__intro { margin-top: 10px; font-size: 17px; line-height: 1.6; color: var(--ink-2); }
+.cms-form__title + .cms-form, .cms-form__intro + .cms-form { margin-top: 30px; }
+.cms-form__group { display: grid; gap: 12px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.cms-form__group legend { padding: 0; margin-bottom: 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-ink); }
+.cms-form__group legend em { font-style: normal; letter-spacing: 0; text-transform: none; color: var(--ink-2); }
+.cms-form__choices { display: flex; flex-wrap: wrap; gap: 10px 26px; }
+.enquiry label.cms-form__choice { display: inline-flex; align-items: center; gap: 10px; font: 400 17px/1.4 var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink); cursor: pointer; }
+.enquiry .cms-form__choice input { flex: none; width: 19px; height: 19px; margin: 0; padding: 0; border: 0; accent-color: var(--green-800); cursor: pointer; }
+.cms-form__help { display: block; font-size: 14px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--ink-2); }
+.cms-form__group.is-invalid legend, .cms-form__group.is-invalid .cms-form__choice { color: #a4392e; }
+
+/* ---------------------------------------------------------------- sections added from the admin panel (src/cms/sections.js) */
+.csec .container > * + * { margin-top: 26px; }
+.csec__narrow { max-width: 860px; }
+.csec__title { max-width: 22ch; }
+.csec__body { font-size: 17.5px; line-height: 1.75; color: var(--fg-2, var(--ink-2)); }
+.csec__body > * + * { margin-top: 1em; }
+.csec__words > * + * { margin-top: 24px; }
+.csec__img, .csec__wide { margin: 0; }
+.csec__img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; }
+.csec__wide img { width: 100%; max-height: 640px; object-fit: cover; border-radius: 18px; }
+.csec__caption { margin-top: 14px; font-size: 15px; color: var(--fg-2, var(--ink-2)); text-align: center; }
+.csec__center { text-align: center; }
+.csec__center > * { margin-left: auto; margin-right: auto; }
+.csec__center .csec__body { max-width: 60ch; }
+.csec__cards { margin-top: 44px !important; gap: 28px; }
+.csec-card { padding: 30px 28px; border: 1px solid var(--line, rgba(15, 42, 34, 0.12)); border-radius: 18px; background: rgba(255, 255, 255, 0.5); }
+.section--dark .csec-card { background: rgba(255, 255, 255, 0.05); }
+.csec-card__title { font-family: var(--serif); font-weight: 500; font-size: 24px; line-height: 1.2; color: var(--head, var(--green-900)); }
+.csec-card__text { margin-top: 12px; font-size: 16px; line-height: 1.65; color: var(--fg-2, var(--ink-2)); }
+@media (max-width: 900px) {
+  .csec__cards { grid-template-columns: 1fr; }
+  .csec__split { grid-template-columns: 1fr; }
+  .csec__split.split--rev > :first-child { order: 0; }
+}

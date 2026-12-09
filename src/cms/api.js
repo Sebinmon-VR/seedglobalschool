@@ -14,6 +14,11 @@ const DEFAULT_URL = 'https://seedwebadmin.azurewebsites.net';
 
 export const CMS_URL = String(import.meta.env.VITE_CMS_URL ?? DEFAULT_URL).trim().replace(/\/+$/, '');
 export const cmsEnabled = /^https?:\/\/[^/]/.test(CMS_URL);
+/**
+ * True while the page is open inside the admin panel's on-page editor (Pages → a page): the
+ * panel loads it in a frame with ?seed-edit. See src/cms/editmode.js.
+ */
+export const editMode = cmsEnabled && window.parent !== window && new URLSearchParams(location.search).has('seed-edit');
 const API = `${CMS_URL}/api/public`;
 
 export class CmsError extends Error {
@@ -61,7 +66,8 @@ let homeRequest = null;
 
 export const cms = {
   /** Everything a page header needs: ticker notices, live events, settings (shared by all callers). */
-  home: () => (homeRequest ??= request('/home')),
+  // the on-page editor always asks for a fresh copy, so a change just saved shows straight away
+  home: () => (homeRequest ??= request('/home', editMode ? { params: { fresh: Date.now() } } : undefined)),
   notices: (params) => request('/notices', { params }),
   posts: (params) => request('/posts', { params }),
   post: (slug) => request(`/posts/${encodeURIComponent(slug)}`),
@@ -74,6 +80,13 @@ export const cms = {
   /** Faculty & PTA: { group, prefix } (e.g. prefix 'PTA' for the committee) */
   people: (params) => request('/people', { params }),
   job: (slug) => request(`/jobs/${encodeURIComponent(slug)}`),
+  /** A page made under Pages in the panel, with its content and form */
+  page: (slug) => request(`/pages/${encodeURIComponent(slug)}`),
+  /** A form made under Forms in the panel */
+  form: (slug) => request(`/forms/${encodeURIComponent(slug)}`),
+  /** { <question id>: answer, page, website (honeypot) } */
+  sections: (page) => request(`/sections/${encodeURIComponent(page)}`),
+  submitForm: (slug, data) => request(`/forms/${encodeURIComponent(slug)}/submissions`, { method: 'POST', body: data, timeout: 20000 }),
   /** FormData: job_id, name, phone, email, qualification, experience, message, website (honeypot), cv (file) */
   sendApplication: (formData) => request('/applications', { method: 'POST', body: formData, timeout: 90000 }),
 };

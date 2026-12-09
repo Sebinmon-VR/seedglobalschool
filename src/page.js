@@ -9,6 +9,7 @@ import { initMedia } from './ui/media.js';
 import { initJourney } from './journey.js';
 import { initCmsSite } from './cms/site.js';
 import { startSiteContent } from './cms/content.js';
+import { editMode } from './cms/api.js';
 import { initAlbumLinks } from './cms/albumPhotos.js';
 import { initFloatingPhotos } from './ui/floating-photos.js';
 
@@ -16,7 +17,9 @@ import { initFloatingPhotos } from './ui/floating-photos.js';
 gsap.registerPlugin(ScrollTrigger, SplitText);
 // words, links and the calendar changed in the admin panel: before anything is animated
 startSiteContent();
-const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+// inside the panel's on-page editor the page stays still: no split headings, no smooth scroll
+const reduced = editMode || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (editMode) import('./cms/editmode.js').then((m) => m.startEditMode());
 
 const hasJourney = !!document.querySelector('[data-stage]');
 if (hasJourney && !location.hash) {
@@ -51,6 +54,9 @@ if (document.body.classList.contains('page--news')) {
 }
 if (document.body.classList.contains('page--post')) {
   import('./cms/post.js').then(({ initPost }) => initPost());
+}
+if (document.body.classList.contains('page--custom')) {
+  import('./cms/custompage.js').then(({ initCustomPage }) => initCustomPage());
 }
 if (document.getElementById('latest-photos')) {
   import('./cms/gallery.js').then(({ initGallery }) => initGallery({ reduced, scrollToEl }));

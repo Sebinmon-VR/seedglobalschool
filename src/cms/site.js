@@ -1,4 +1,5 @@
-import { cms, cmsEnabled } from './api.js';
+import { loadSections } from './sections.js';
+import { cms, cmsEnabled, editMode } from './api.js';
 import { esc, safeUrl } from './format.js';
 
 /**
@@ -9,12 +10,18 @@ import { esc, safeUrl } from './format.js';
  *  - the scrolling notice ticker in the top bar (notices marked "Show in ticker")
  *  - a "Live now" badge while an event is live (Go live button, or between its start and end)
  *  - a "Hiring" tag on the Careers links while the panel has open positions
+ *  - links to the pages made under "Pages" (in the menus and footer), and the built-in pages
+ *    hidden there (their links are removed; opening one leads to the home page)
  */
 export function initCmsSite() {
   if (!cmsEnabled) return;
   cms
     .home()
     .then((home) => {
+      // (in the panel's on-page editor a hidden page stays open, so it can still be edited)
+      if (!editMode && hidePages(home.hidden_pages || [])) return; // this page is hidden: on the way to the home page
+      addPageLinks(home.pages || []);
+      if (!editMode) loadSections(home); // in the panel's editor they come from the panel, drafts included
       swapSiteImages(home.site_images || {});
       renderTicker(home.ticker || []);
       renderLiveBadge(home.live_events || []);
@@ -52,6 +59,7 @@ function swapSiteImages(replacements) {
   document.querySelectorAll('img[src*="assets/img/"]').forEach((img) => {
     const url = lookup(img.getAttribute('src'));
     if (!url) return;
+    img.dataset.seedImg = img.getAttribute('src').match(IMG_PATH)[1]; // which built-in picture this is (for the on-page editor)
     img.removeAttribute('srcset');
     if (img.loading === 'lazy' && !img.complete) {
       img.src = url;
@@ -108,4 +116,89 @@ function markHiring(count) {
     a.classList.add('is-hiring');
     a.setAttribute('aria-label', `Careers: ${count} open position${count === 1 ? '' : 's'}`);
   });
+}
+
+/* ---------------------------------------------------------------- pages from the panel */
+
+const pad2 = (n) => String(n).padStart(2, '0');
+const renumberMenu = () => document.querySelectorAll('.menu__list a > span:first-child').forEach((s, i) => (s.textContent = pad2(i + 1)));
+
+/**
+ * Built-in pages hidden under "Pages" in the panel: every link to them goes (menus, footer,
+ * buttons; a link inside a sentence keeps its words), and a visitor who opens one is sent to
+ * the home page. Returns true when this very page is hidden.
+ */
+function hidePages(hidden) {
+  if (!hidden.length) return false;
+  const here = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '') || 'index';
+  if (hidden.includes(here)) {
+    location.replace('index.html');
+    return true;
+  }
+  document.querySelectorAll('a[href]').forEach((a) => {
+    const m = a.getAttribute('href').match(/^([a-z0-9-]+)\.html(?:[#?].*)?$/i);
+    if (!m || !hidden.includes(m[1])) return;
+    if (a.classList.contains('nav__trigger')) {
+      a.removeAttribute('href'); // the opener of a dropdown: the list under it stays
+      a.setAttribute('role', 'button');
+      a.tabIndex = 0;
+    } else if (a.closest('.site-header, .menu, .footer') || a.matches('.btn, .link-arrow')) {
+      a.remove();
+    } else {
+      const span = document.createElement('span');
+      span.append(...a.childNodes);
+      a.replaceWith(span);
+    }
+  });
+  document.querySelectorAll('.nav__item').forEach((item) => {
+    if (!item.querySelector('.nav__menu a')) item.remove();
+  });
+  renumberMenu();
+  return false;
+}
+
+/**
+ * Pages made under "Pages" in the panel get their links: in the full menu and the footer, and
+ * in one of the top bar's lists when the panel says so (menu_group: about | academics |
+ * student-life | gallery). menu_group "none" gets no link at all.
+ */
+function addPageLinks(pages) {
+  const list = document.querySelector('.menu__list');
+  const footer = document.querySelector('.footer__col[aria-label="Explore"]');
+  const menuImg = document.getElementById('menu-img');
+  const current = document.body.classList.contains('page--custom') ? new URLSearchParams(location.search).get('slug') : null;
+  const make = (tag, text) => Object.assign(document.createElement(tag), { textContent: text || '' });
+  const short = (s) => (s && s.length > 52 ? `${s.slice(0, 50).trimEnd()}…` : s || '');
+
+  for (const p of pages) {
+    if (!p.slug || p.menu_group === 'none') continue;
+    const link = () => {
+      const a = document.createElement('a');
+      a.href = `page.html?slug=${encodeURIComponent(p.slug)}`;
+      a.setAttribute('data-cms', '');
+      if (current === p.slug) a.classList.add('is-active');
+      return a;
+    };
+    const label = p.menu_label || p.title;
+
+    const dropdown = document.querySelector(`.nav__item[data-menu-group="${p.menu_group}"] .nav__menu`);
+    if (dropdown) {
+      const a = link();
+      a.append(make('strong', label), make('span', short(p.summary)));
+      dropdown.append(a);
+    }
+    if (list) {
+      const a = link();
+      a.append(make('span', ''), make('strong', label), make('em', short(p.summary)));
+      const img = safeUrl(p.cover_image_url);
+      if (img && menuImg) a.addEventListener('pointerenter', () => menuImg.setAttribute('src', img));
+      list.append(a);
+    }
+    if (footer) {
+      const a = link();
+      a.textContent = label;
+      footer.append(a);
+    }
+  }
+  renumberMenu();
 }

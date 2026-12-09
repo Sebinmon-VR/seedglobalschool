@@ -23,8 +23,9 @@ const whatsappUrl = (form, d) => {
  * If the panel can't be reached, the visitor is offered the same WhatsApp message.
  */
 export function initForms() {
-  // job applications (careers.html) have their own handler: src/cms/careers.js
-  document.querySelectorAll('form.enquiry:not([data-application])').forEach((form) => {
+  // job applications (careers.html) have their own handler: src/cms/careers.js;
+  // forms built in the admin panel have theirs: src/cms/form.js
+  document.querySelectorAll('form.enquiry:not([data-application]):not([data-cms-form])').forEach((form) => {
     const status = form.querySelector('.enquiry__status');
     const button = form.querySelector('[type="submit"]');
     const say = (text, error = false) => {

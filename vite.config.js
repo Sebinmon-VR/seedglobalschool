@@ -5,7 +5,9 @@ import { annotate } from './tools/site-content.js';
 import { CALENDAR_YEAR, EVENTS, MONTHS, TAGS } from './src/data/events.js';
 
 const root = import.meta.dirname;
-const pages = ['index', 'about', 'academics', 'subjects', 'sports', 'arts', 'admissions', 'events', 'news', 'post', 'gallery', 'videos', 'careers', 'cca', 'faculty', 'pta', 'facilities', 'teacher-training', 'contact', 'disclosure'];
+const pages = ['index', 'about', 'academics', 'subjects', 'sports', 'arts', 'admissions', 'events', 'news', 'post', 'gallery', 'videos', 'careers', 'cca', 'faculty', 'pta', 'facilities', 'teacher-training', 'contact', 'disclosure', 'page'];
+// page.html shows the pages made in the admin panel; it has no words or pictures of its own to edit
+const editablePages = pages.filter((p) => p !== 'page');
 
 const pageOf = (file) => file.split(/[\\/]/).pop().replace(/\.html$/, '');
 const readPartial = (file) => fs.readFileSync(resolve(root, 'partials', file), 'utf-8');
@@ -53,7 +55,7 @@ const DOC_LINK = /<a\b[^>]*\bhref="(docs\/([^"]+)\.(?:pdf|jpe?g|png|webp|docx?|x
 const textOf = (html) => decode(html.replace(/<svg[\s\S]*?<\/svg>/gi, '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 
 function collectSiteImages() {
-  const sources = [...pages.map((p) => [p, `${p}.html`]), ['header', 'partials/header.html'], ['footer', 'partials/footer.html']];
+  const sources = [...editablePages.map((p) => [p, `${p}.html`]), ['header', 'partials/header.html'], ['footer', 'partials/footer.html']];
   const found = new Map();
   for (const [name, file] of sources) {
     const html = fs.readFileSync(resolve(root, file), 'utf-8');
@@ -117,7 +119,7 @@ const PAGE_LABELS = {
 function collectSiteContent() {
   const items = [];
   for (const file of ['header.html', 'footer.html']) items.push(...annotate(readPartial(file), { source: 'all', fragment: true }).items);
-  for (const p of pages) items.push(...annotate(fs.readFileSync(resolve(root, `${p}.html`), 'utf-8'), { source: p }).items);
+  for (const p of editablePages) items.push(...annotate(fs.readFileSync(resolve(root, `${p}.html`), 'utf-8'), { source: p }).items);
   const calendar = {
     year: CALENDAR_YEAR,
     tags: Object.entries(TAGS).map(([value, label]) => ({ value, label })),
@@ -126,7 +128,7 @@ function collectSiteContent() {
   return {
     version: 1,
     generated: new Date().toISOString(),
-    pages: [{ id: 'all', label: PAGE_LABELS.all, url: 'index.html' }, ...pages.map((p) => ({ id: p, label: PAGE_LABELS[p] || p, url: `${p}.html` }))],
+    pages: [{ id: 'all', label: PAGE_LABELS.all, url: 'index.html' }, ...editablePages.map((p) => ({ id: p, label: PAGE_LABELS[p] || p, url: `${p}.html` }))],
     items,
     calendar,
   };

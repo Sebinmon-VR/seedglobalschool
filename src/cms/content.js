@@ -235,6 +235,18 @@ function plain(value) {
   return t.content.textContent.replace(/\s+/g, ' ').trim();
 }
 
+/* ---------------------------------------------------------------- for the on-page editor (editmode.js) */
+
+export { isContent };
+/** Put one changed text or link on the page, cleaned the same way as the panel's own. */
+export const putText = (key, value) => put(key, value, false);
+/** Typed or pasted words → the simple formatting a text may hold (bold, accent, links, line breaks). */
+export function cleanWords(html) {
+  const box = document.createElement('div');
+  box.append(fragment(html, false));
+  return box.innerHTML;
+}
+
 /* ---------------------------------------------------------------- cache */
 
 function readCache() {
