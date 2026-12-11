@@ -872,6 +872,8 @@ a.table__row:hover strong { font-style: italic; color: var(--gold-ink); }
 .csec__img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; }
 .csec__wide img { width: 100%; max-height: 640px; object-fit: cover; border-radius: 18px; }
 .csec__caption { margin-top: 14px; font-size: 15px; color: var(--fg-2, var(--ink-2)); text-align: center; }
+/* a section of the page hidden in the panel's on-page editor (src/cms/layout.js); the editor itself still shows it, dimmed */
+html:not(.seed-editing) main > [data-off] { display: none !important; }
 /* picture sizes: the website's own pictures made smaller in the panel's on-page editor (src/cms/picsize.js) */
 img[data-size='small'] { --pic: 0.5; }
 img[data-size='medium'] { --pic: 0.7; }

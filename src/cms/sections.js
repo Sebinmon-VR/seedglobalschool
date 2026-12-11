@@ -61,6 +61,8 @@ function spots() {
 
 let drawn = [];
 let editor = null;
+// the page's own sections were moved (layout.js): the added ones go back after their own section
+window.addEventListener('seed:sections', () => (drawn.length || editor) && renderSections(drawn));
 
 /** Draw the sections (again). `edit` is given by the on-page editor only. */
 export function renderSections(list, edit = editor) {

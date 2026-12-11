@@ -2,6 +2,7 @@ import { CMS_URL } from './api.js';
 import { whenContentReady, isContent, putText, cleanWords } from './content.js';
 import { renderSections } from './sections.js';
 import { PIC_SIZES, picSizeKey, picSizeOf, sizePictures } from './picsize.js';
+import { layoutEditor } from './layout.js';
 
 /**
  * On-page editing for the SEED Web Admin panel ("Pages" → a page).
@@ -12,6 +13,9 @@ import { PIC_SIZES, picSizeKey, picSizeOf, sizePictures } from './picsize.js';
  * from here: every change is sent to the panel (postMessage), which shows Save / Discard and
  * stores the changes through its own signed-in API. Opened anywhere else, edit mode does
  * nothing, and messages are only exchanged with the panel's own address.
+ *
+ * Each of the page's own sections has Hide / Show again and move up / down (src/cms/layout.js),
+ * saved under "sec/<page>/<section>@data-hidden" and "sec/<page>@data-order".
  *
  * A picture of the website's own also has "− Size" and "+ Size" (src/cms/picsize.js), saved under
  * "img/<picture>@data-size".
@@ -456,6 +460,7 @@ function hidePicButton() {
 
 /* ---------------------------------------------------------------- messages from the panel */
 
+let layout = null; // the tools on the page's own sections (layout.js)
 const handlers = {
   async init(msg) {
     items = new Map((msg.items || []).map((i) => [i.key, i]));
@@ -463,6 +468,7 @@ const handlers = {
     await whenContentReady(8000); // the words saved in the panel are on the page
     wrapAll();
     if (Array.isArray(msg.sections)) renderSections(msg.sections, sectionEditor);
+    layout = layoutEditor({ send }); // Hide, Show again and move on the page's own sections
     send({ type: 'loaded', texts: wraps.size });
   },
   /** Put a value on the page (a link changed in the panel, or words put back to the original). */
@@ -505,6 +511,7 @@ const handlers = {
     for (const c of list || []) if (items.has(c.key)) items.get(c.key).changed = c.changed;
     optionBase.clear();
     picBase.clear();
+    layout?.saved();
   },
   errors({ keys }) {
     for (const key of Object.keys(keys || {})) (wraps.get(key) || []).forEach((s) => s.classList.add('has-error'));
@@ -549,7 +556,13 @@ function injectStyle() {
   html.seed-editing [data-csec] { position: relative; outline: 2px dashed rgba(34, 160, 107, 0); outline-offset: -6px; transition: outline-color .15s; }
   html.seed-editing [data-csec]:hover { outline-color: rgba(34, 160, 107, .5); }
   .seed-sectools { position: absolute; top: 14px; right: 14px; z-index: 6; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 11px; background: #0f2a22; box-shadow: 0 10px 30px rgba(0, 0, 0, .3); font: 600 13px/1 system-ui, -apple-system, 'Segoe UI', sans-serif; opacity: .35; transition: opacity .15s; }
-  [data-csec]:hover > .seed-sectools, .seed-sectools:focus-within { opacity: 1; }
+  [data-csec]:hover > .seed-sectools, [data-sec-key]:hover > .seed-sectools, .seed-sectools:focus-within { opacity: 1; }
+  html.seed-editing main > [data-sec-key] { position: relative; outline: 2px dashed rgba(34, 160, 107, 0); outline-offset: -6px; transition: outline-color .15s; }
+  html.seed-editing main > [data-sec-key]:hover { outline-color: rgba(34, 160, 107, .35); }
+  html.seed-editing main > [data-off] { outline-color: rgba(214, 69, 69, .55); }
+  html.seed-editing main > [data-off] > :not(.seed-sectools) { opacity: .28; filter: grayscale(1); pointer-events: none; }
+  html.seed-editing main > [data-off] > .seed-sectools { opacity: 1; background: #7a1f1f; }
+  html.seed-editing main > [data-off] > .seed-sectools .seed-sectools__name { color: #ffd9d9; }
   .seed-sectools__name { padding: 0 10px 0 8px; color: #9fd8bf; letter-spacing: 0; text-transform: none; }
   .seed-sectools button { all: unset; box-sizing: border-box; display: inline-grid; place-items: center; min-width: 30px; height: 30px; padding: 0 9px; border-radius: 8px; color: #fff; font: inherit; cursor: pointer; }
   .seed-sectools button:hover { background: rgba(255, 255, 255, .14); }

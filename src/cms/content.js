@@ -1,6 +1,7 @@
 import { cms, cmsEnabled } from './api.js';
 import { setCalendar } from './calendar.js';
 import { pictureOfKey, sizePictures } from './picsize.js';
+import { layoutKey, applyLayout, restoreLayout } from './layout.js';
 
 /**
  * Words, links and videos changed in the admin panel ("Website text"), and its academic
@@ -10,6 +11,8 @@ import { pictureOfKey, sizePictures } from './picsize.js';
  * @data-video or @data-id change that attribute instead of the words. @data-align and
  * @data-more are a text's options: its alignment, and "Read more" (src/ui/readmore.js).
  * "img/<picture>@data-size" is the size of one of the website's pictures (src/cms/picsize.js).
+ * "sec/<page>/<section>@data-hidden" and "sec/<page>@data-order" hide and reorder a page's own
+ * sections (src/cms/layout.js).
  *
  * The last copy is kept in localStorage, so returning visitors see the edited words at
  * once; first-time visitors see them as soon as the panel answers. Animated headings
@@ -82,6 +85,7 @@ const elementsFor = (id) => (/^[\w/.@-]+$/.test(id) ? [...document.querySelector
 function put(key, value, trusted) {
   const picture = pictureOfKey(key); // "img/<picture>@data-size": the size of one of the website's pictures
   if (picture) return sizePictures(picture, String(value).trim()) > 0;
+  if (layoutKey(key)) return applyLayout(key, value); // a section of the page hidden or moved (layout.js)
   const { id, attr } = parseKey(key);
   const els = elementsFor(id);
   for (const el of els) attr ? setAttr(el, attr, value, key, trusted) : setWords(el, value, key, trusted);
@@ -91,6 +95,7 @@ function put(key, value, trusted) {
 function restore(key) {
   const picture = pictureOfKey(key);
   if (picture) return void sizePictures(picture, 'full');
+  if (layoutKey(key)) return void restoreLayout(key);
   const { id } = parseKey(key);
   for (const el of elementsFor(id)) {
     const orig = originals.get(el)?.get(key);
