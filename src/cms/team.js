@@ -35,12 +35,14 @@ const photoOf = (p) => {
 };
 const roleLine = (p) => [p.role, p.subject && p.subject !== p.role ? p.subject : null].filter(Boolean).map(esc).join(' · ');
 
+/** The Principal: their About text from the panel is shown as the quote beside the portrait. */
 const leadPerson = (p) => `<article class="lead-person">
     <figure>${photoOf(p)}</figure>
     <div class="lead-person__text">
       <h4>${esc(p.name)}</h4>
       <p class="lead-person__role">${[p.role || 'Principal', p.qualification].filter(Boolean).map(esc).join(' · ')}</p>
-      ${p.bio ? `<p class="lead-person__bio">${esc(p.bio)}</p>` : ''}
+      ${p.bio ? `<blockquote>${esc(p.bio)}</blockquote>` : ''}
+      <a class="link-arrow" href="about.html#leadership">Read the Principal's message</a>
     </div>
   </article>`;
 

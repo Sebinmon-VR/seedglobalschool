@@ -31,8 +31,7 @@
 .lead-person .person__initials { font-size: 84px; }
 .lead-person h4 { font-family: var(--serif); font-size: clamp(34px, 3.6vw, 54px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.02; color: var(--green-900); }
 .lead-person__role { margin-top: 10px; font-size: 16px; font-weight: 600; color: var(--leaf); }
-.lead-person blockquote { margin: 26px 0 0; padding-left: 22px; border-left: 3px solid var(--sun); font-family: var(--serif); font-size: clamp(19px, 1.55vw, 23px); font-weight: 500; line-height: 1.5; letter-spacing: -0.01em; color: var(--green-900); }
-.lead-person__bio { margin-top: 22px; color: var(--ink-2); }
+.lead-person blockquote { margin: 26px 0 0; padding-left: 22px; border-left: 3px solid var(--sun); font-family: var(--serif); font-size: clamp(19px, 1.55vw, 23px); font-weight: 500; line-height: 1.5; letter-spacing: -0.01em; color: var(--green-900); white-space: pre-line; }
 .lead-person .link-arrow { margin-top: 26px; }
 
 /* 2. Heads of School and 3. Faculty */
