@@ -1,6 +1,7 @@
 import { CMS_URL } from './api.js';
 import { whenContentReady, isContent, putText, cleanWords } from './content.js';
 import { renderSections } from './sections.js';
+import { PIC_SIZES, picSizeKey, picSizeOf, sizePictures } from './picsize.js';
 
 /**
  * On-page editing for the SEED Web Admin panel ("Pages" → a page).
@@ -11,6 +12,9 @@ import { renderSections } from './sections.js';
  * from here: every change is sent to the panel (postMessage), which shows Save / Discard and
  * stores the changes through its own signed-in API. Opened anywhere else, edit mode does
  * nothing, and messages are only exchanged with the panel's own address.
+ *
+ * A picture of the website's own also has "− Size" and "+ Size" (src/cms/picsize.js), saved under
+ * "img/<picture>@data-size".
  *
  * A paragraph also has options in the bar: its alignment and "Read more" (a long text that
  * starts short). They are saved like a link, under "<key>@data-align" and "<key>@data-more".
@@ -404,20 +408,47 @@ function guardClicks() {
 }
 
 const imgKey = (img) => img.dataset.seedImg || (img.getAttribute('src') || '').match(IMG_PATH)?.[1] || null;
-let picBtn;
+let picBtn; // the bar on the picture under the pointer: Replace picture · − Size · + Size
+const picBase = new Map(); // picture → its size when it was first touched (what is saved)
+/** One step along Small · Medium · Large · Full for a picture of the website's own. */
+function resizePicture(dir) {
+  const key = picBtn._key;
+  const img = picBtn._img;
+  if (!key || !img?.isConnected) return;
+  const now = picSizeOf(img);
+  const to = PIC_SIZES[PIC_SIZES.indexOf(now) + dir];
+  if (!to) return;
+  if (!picBase.has(key)) picBase.set(key, now);
+  sizePictures(key, to);
+  send({ type: 'change', key: picSizeKey(key), value: to === picBase.get(key) ? null : to });
+  requestAnimationFrame(() => showPicButton(img));
+}
 function showPicButton(img) {
   if (!picBtn) {
-    picBtn = button('Replace picture', 'Put another picture here', () => send({ type: 'image', key: picBtn._key }));
-    picBtn.className = 'seed-imgbtn';
+    picBtn = Object.assign(document.createElement('div'), { className: 'seed-imgbar' });
     picBtn.setAttribute('data-seed-ui', '');
+    picBtn._replace = button('Replace picture', 'Put another picture here', () => send({ type: 'image', key: picBtn._key }));
+    picBtn._smaller = button('− Size', 'Make this picture smaller', () => resizePicture(-1));
+    picBtn._bigger = button('+ Size', 'Make this picture bigger', () => resizePicture(1));
+    picBtn._label = Object.assign(document.createElement('span'), { className: 'seed-imgbar__size' });
+    picBtn.append(picBtn._replace, picBtn._smaller, picBtn._label, picBtn._bigger);
     document.body.append(picBtn);
   }
   const r = img.getBoundingClientRect();
   if (r.width < 60 || r.height < 40) return hidePicButton();
-  picBtn._key = imgKey(img);
+  const key = imgKey(img);
+  picBtn._key = key;
+  picBtn._img = img;
+  // the website's own pictures can be resized; a section's picture has its size on the section
+  const sizable = /^[a-z0-9][a-z0-9_-]*(\/[a-z0-9][a-z0-9_.-]*){0,2}$/.test(key);
+  const at = PIC_SIZES.indexOf(picSizeOf(img));
+  for (const part of [picBtn._smaller, picBtn._bigger, picBtn._label]) part.hidden = !sizable;
+  picBtn._smaller.disabled = at <= 0;
+  picBtn._bigger.disabled = at >= PIC_SIZES.length - 1;
+  picBtn._label.textContent = { small: 'Small', medium: 'Medium', large: 'Large', full: 'Full size' }[PIC_SIZES[at]];
   picBtn.hidden = false;
   picBtn.style.top = `${Math.max(8, Math.min(r.top + 10, window.innerHeight - 46))}px`;
-  picBtn.style.left = `${Math.max(8, Math.min(r.left + 10, window.innerWidth - 160))}px`;
+  picBtn.style.left = `${Math.max(8, Math.min(r.left + 10, window.innerWidth - 330))}px`;
 }
 function hidePicButton() {
   if (picBtn) picBtn.hidden = true;
@@ -473,6 +504,7 @@ const handlers = {
     }
     for (const c of list || []) if (items.has(c.key)) items.get(c.key).changed = c.changed;
     optionBase.clear();
+    picBase.clear();
   },
   errors({ keys }) {
     for (const key of Object.keys(keys || {})) (wraps.get(key) || []).forEach((s) => s.classList.add('has-error'));
@@ -494,15 +526,18 @@ function injectStyle() {
   html.seed-editing [data-seed-rich="block"] { display: block !important; min-height: 6em; cursor: text; }
   html.seed-editing [data-seed-rich="block"]:empty { display: block; }
   html.seed-editing .loader, html.seed-editing .live-pill { display: none !important; }
-  .seed-tools, .seed-imgbtn { position: fixed; z-index: 2147483000; font: 600 13px/1 system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: 0; text-transform: none; }
+  .seed-tools { position: fixed; z-index: 2147483000; font: 600 13px/1 system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: 0; text-transform: none; }
   .seed-tools { display: flex; flex-wrap: wrap; gap: 2px; max-width: min(96vw, 640px); padding: 4px; border-radius: 11px; background: #0f2a22; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
-  .seed-tools[hidden], .seed-imgbtn[hidden] { display: none; }
+  .seed-tools[hidden], .seed-imgbar[hidden], .seed-imgbar [hidden] { display: none; }
   .seed-tools button { all: unset; box-sizing: border-box; display: inline-grid; place-items: center; min-width: 32px; height: 32px; padding: 0 9px; border-radius: 8px; color: #fff; font: inherit; white-space: nowrap; cursor: pointer; }
   .seed-tools button:hover { background: rgba(255, 255, 255, .14); }
   .seed-tools button[aria-pressed="true"] { background: #f0b429; color: #2b1d00; }
   .seed-tools__sep { align-self: center; width: 1px; height: 18px; margin: 0 4px; background: rgba(255, 255, 255, .25); }
-  .seed-imgbtn { all: unset; position: fixed; z-index: 2147482000; box-sizing: border-box; padding: 9px 14px; border-radius: 999px; background: #f0b429; color: #2b1d00; font: 700 13px/1 system-ui, -apple-system, 'Segoe UI', sans-serif; box-shadow: 0 6px 18px rgba(0, 0, 0, .35); cursor: pointer; }
-  .seed-imgbtn:hover { background: #f6c654; }
+  .seed-imgbar { position: fixed; z-index: 2147482000; display: flex; align-items: center; gap: 2px; padding: 3px; border-radius: 999px; background: #f0b429; color: #2b1d00; font: 700 13px/1 system-ui, -apple-system, 'Segoe UI', sans-serif; letter-spacing: 0; text-transform: none; box-shadow: 0 6px 18px rgba(0, 0, 0, .35); }
+  .seed-imgbar button { all: unset; box-sizing: border-box; padding: 7px 12px; border-radius: 999px; font: inherit; white-space: nowrap; cursor: pointer; }
+  .seed-imgbar button:hover { background: rgba(255, 255, 255, .45); }
+  .seed-imgbar button:disabled { opacity: .35; cursor: default; background: none; }
+  .seed-imgbar__size { padding: 0 2px; font-weight: 600; white-space: nowrap; }
   .seed-add { position: relative; z-index: 5; display: grid; place-items: center; height: 0; }
   .seed-add::before { content: ''; position: absolute; left: 4%; right: 4%; top: 0; border-top: 2px dashed rgba(34, 160, 107, .45); opacity: 0; transition: opacity .15s; }
   .seed-add button { all: unset; box-sizing: border-box; position: relative; transform: translateY(-50%); padding: 9px 18px; border-radius: 999px; background: #22a06b; color: #fff; font: 700 13px/1 system-ui, -apple-system, 'Segoe UI', sans-serif; box-shadow: 0 6px 18px rgba(0, 0, 0, .25); cursor: pointer; opacity: .55; transition: opacity .15s, background .15s; }

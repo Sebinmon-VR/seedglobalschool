@@ -872,6 +872,12 @@ a.table__row:hover strong { font-style: italic; color: var(--gold-ink); }
 .csec__img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; }
 .csec__wide img { width: 100%; max-height: 640px; object-fit: cover; border-radius: 18px; }
 .csec__caption { margin-top: 14px; font-size: 15px; color: var(--fg-2, var(--ink-2)); text-align: center; }
+/* picture sizes: the website's own pictures made smaller in the panel's on-page editor (src/cms/picsize.js) */
+img[data-size='small'] { --pic: 0.5; }
+img[data-size='medium'] { --pic: 0.7; }
+img[data-size='large'] { --pic: 0.85; }
+img[data-size][data-size-mode='flow'] { display: block; width: calc(var(--pic) * 100%) !important; margin-left: auto !important; margin-right: auto !important; }
+img[data-size][data-size-mode='fit'] { scale: var(--pic); }
 /* picture sizes chosen in the panel: small · medium · large · full */
 .csec__wide--small { max-width: 40%; }
 .csec__wide--medium { max-width: 60%; }

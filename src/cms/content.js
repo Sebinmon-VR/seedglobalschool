@@ -1,5 +1,6 @@
 import { cms, cmsEnabled } from './api.js';
 import { setCalendar } from './calendar.js';
+import { pictureOfKey, sizePictures } from './picsize.js';
 
 /**
  * Words, links and videos changed in the admin panel ("Website text"), and its academic
@@ -8,6 +9,7 @@ import { setCalendar } from './calendar.js';
  * The panel sends { key: value }; keys ending in @href, @content, @data-name, @data-title,
  * @data-video or @data-id change that attribute instead of the words. @data-align and
  * @data-more are a text's options: its alignment, and "Read more" (src/ui/readmore.js).
+ * "img/<picture>@data-size" is the size of one of the website's pictures (src/cms/picsize.js).
  *
  * The last copy is kept in localStorage, so returning visitors see the edited words at
  * once; first-time visitors see them as soon as the panel answers. Animated headings
@@ -78,6 +80,8 @@ function parseKey(key) {
 const elementsFor = (id) => (/^[\w/.@-]+$/.test(id) ? [...document.querySelectorAll(`[data-t="${id}"]`)] : []);
 
 function put(key, value, trusted) {
+  const picture = pictureOfKey(key); // "img/<picture>@data-size": the size of one of the website's pictures
+  if (picture) return sizePictures(picture, String(value).trim()) > 0;
   const { id, attr } = parseKey(key);
   const els = elementsFor(id);
   for (const el of els) attr ? setAttr(el, attr, value, key, trusted) : setWords(el, value, key, trusted);
@@ -85,6 +89,8 @@ function put(key, value, trusted) {
 }
 
 function restore(key) {
+  const picture = pictureOfKey(key);
+  if (picture) return void sizePictures(picture, 'full');
   const { id } = parseKey(key);
   for (const el of elementsFor(id)) {
     const orig = originals.get(el)?.get(key);
