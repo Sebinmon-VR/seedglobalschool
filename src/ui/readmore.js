@@ -9,6 +9,7 @@ const texts = new Set();
 export function initReadMore() {
   refresh();
   window.addEventListener('seed:text', refresh); // words or options changed in the panel
+  window.addEventListener('seed:more', refresh); // new long texts: people from the panel, words just typed in the editor
   let timer;
   window.addEventListener('resize', () => {
     clearTimeout(timer);
@@ -25,7 +26,7 @@ function refresh() {
 function measure(el) {
   const cs = getComputedStyle(el);
   const line = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.5;
-  const limit = Math.round(line * LINES);
+  const limit = Math.round(line * (Number(el.dataset.moreLines) || LINES));
   el.style.setProperty('--more-h', `${limit}px`);
   texts.add(el);
   const long = el.scrollHeight > limit + line * 1.5; // a line or two more is not worth a button

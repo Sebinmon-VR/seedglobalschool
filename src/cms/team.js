@@ -53,7 +53,7 @@ const person = (p, { message = false } = {}) => `<li class="person">
       <h4>${esc(p.name)}</h4>
       ${roleLine(p) ? `<p>${roleLine(p)}</p>` : ''}
       ${p.qualification ? `<p class="person__qual">${esc(p.qualification)}</p>` : ''}
-      ${message && p.bio ? `<p class="person__msg">${esc(p.bio)}</p>` : ''}
+      ${message && p.bio ? `<p class="person__msg" data-more="on" data-more-lines="5">${esc(p.bio)}</p>` : ''}
     </div>
   </li>`;
 
@@ -108,4 +108,5 @@ export function renderTeam(people, { reduced, scrollToEl } = {}) {
     document.querySelectorAll('[data-team-teachers]').forEach((el) => (el.hidden = false));
   }
   appear(fresh, reduced);
+  window.dispatchEvent(new Event('seed:more')); // long messages get their "Read more" (src/ui/readmore.js)
 }

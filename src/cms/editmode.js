@@ -112,10 +112,16 @@ function wrap(el, key, rich) {
   const target = el.children.length === 1 && el.firstElementChild.classList.contains('line__inner') ? el.firstElementChild : el;
   const nodes = [...target.childNodes];
   const at = nodes.map((n, i) => (isContent(n) ? i : -1)).filter((i) => i >= 0);
-  if (!at.length) return null;
+  const slot = el.hasAttribute('data-slot'); // a place for words that may still be empty
+  if (!at.length && !slot) return null;
   const span = document.createElement('span');
-  target.insertBefore(span, nodes[at[0]]);
-  nodes.slice(at[0], at[at.length - 1] + 1).forEach((n) => span.append(n));
+  if (slot) span.dataset.seedPlaceholder = el.getAttribute('data-hint') || 'Add text here';
+  if (at.length) {
+    target.insertBefore(span, nodes[at[0]]);
+    nodes.slice(at[0], at[at.length - 1] + 1).forEach((n) => span.append(n));
+  } else {
+    target.replaceChildren(span);
+  }
   return makeEditable(span, key, rich ? '1' : '0');
 }
 
@@ -253,7 +259,7 @@ function optionButtons(span) {
     out.push(b);
   }
   const more = host.getAttribute('data-more') === 'on';
-  if (more || host.textContent.trim().length > 280) {
+  if (host.hasAttribute('data-more') || host.textContent.trim().length > 140) {
     const b = button('Read more', more ? 'Show the whole text again' : 'Show only the first lines, with a "Read more" button to open the rest', () => setOption(span, 'data-more', more ? 'off' : 'on'));
     b.setAttribute('aria-pressed', String(more));
     out.push(b);
@@ -364,6 +370,7 @@ function guardClicks() {
   document.addEventListener('focusout', (e) => {
     const span = e.target.closest?.('[data-seed-words]');
     if (span) setTimeout(() => document.activeElement !== span && current === span && ((current = null), hideBar()), 200);
+    if (span?.parentElement?.closest('[data-more]')) window.dispatchEvent(new Event('seed:more')); // a text that starts short is measured again
   });
   document.addEventListener('input', (e) => {
     const span = e.target.closest?.('[data-seed-words]');
@@ -530,6 +537,7 @@ function injectStyle() {
   html.seed-editing [data-seed-words].has-error { outline: 2px solid #d64545; }
   html.seed-editing [data-seed-words]:empty::before { content: attr(data-seed-placeholder); opacity: .45; }
   html.seed-editing [data-seed-words]:empty { display: inline-block; min-width: 4em; min-height: 1em; }
+  html.seed-editing [data-slot] > [data-seed-words]:empty { display: block; padding: 10px 12px; outline-color: rgba(34, 160, 107, .55); }
   html.seed-editing [data-seed-rich="block"] { display: block !important; min-height: 6em; cursor: text; }
   html.seed-editing [data-seed-rich="block"]:empty { display: block; }
   html.seed-editing .loader, html.seed-editing .live-pill { display: none !important; }

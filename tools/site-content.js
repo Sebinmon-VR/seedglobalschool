@@ -22,6 +22,8 @@
  *  - an element holding only separate pieces (e.g. <a><strong>Title</strong><em>Note</em></a>)
  *    is split into one item per piece
  *  - add data-no-edit to anything that scripts fill in or that must not be edited
+ *  - an empty element with data-slot="name" is a place for words to be added in the panel
+ *    (data-label names it in the panel, data-hint is what the on-page editor shows in it)
  */
 import crypto from 'node:crypto';
 import { parse, parseFragment, serialize } from 'parse5';
@@ -155,6 +157,15 @@ export function annotate(html, { source, fragment = false }) {
     if (SKIP.has(el.tagName) || hasAttr(el, 'data-no-edit') || hasAttr(el, 'data-t')) return;
     if (el.tagName === 'span' && NUMBERING.test(words(el)) && !(el.childNodes || []).some(isEl)) return; // "01", "/"
     group = groupOf(el, group);
+    // an empty place for words the school may add later (a message under a name…): its key
+    // comes from its name, as there are no words yet to make one from
+    const slot = attr(el, 'data-slot');
+    if (slot && !hasWords(el)) {
+      const key = `${source}/${group.id}/${el.tagName}-${slug(slot)}`;
+      add({ key, type: 'text', label: attr(el, 'data-label') || 'Text (empty until you add it)', default: '' }, group);
+      tag(el, key);
+      return;
+    }
     const plan = wordsOf(el);
     const direct = (el.childNodes || []).some((n) => isText(n) && /\S/.test(n.value));
 
