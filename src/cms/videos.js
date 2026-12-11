@@ -3,19 +3,21 @@ import { esc, safeUrl } from './format.js';
 import { pager, appear } from './list.js';
 import { videoTile, bindVideoTiles, platformOf } from './video.js';
 import { youtubeId } from './content.js';
+import { buildRow } from '../ui/video-row.js';
 
 /**
  * Videos page, from the admin panel's Videos:
  *  - videos marked "Feature" (with a thumbnail, not Instagram) lead the big player's list,
  *    followed by the site's own YouTube episodes
- *  - "All videos": every video, filtered by category, Instagram reels and posts included
+ *  - Instagram reels and posts: a row of their own, each showing as Instagram shows it
+ *  - "All videos": every other video, filtered by category
  * Without the panel the page keeps its built-in YouTube episodes.
  */
 const PER_PAGE = 9;
 
 export async function initVideos({ reduced, openFrame, openFile }) {
   if (!cmsEnabled) return;
-  await Promise.all([featured().catch(() => {}), all({ reduced, openFrame, openFile }).catch((err) => console.info('[SEED] Could not load videos from the control panel:', err.message))]);
+  await Promise.all([featured().catch(() => {}), instagram().catch(() => {}), all({ reduced, openFrame, openFile }).catch((err) => console.info('[SEED] Could not load videos from the control panel:', err.message))]);
 }
 
 /** The panel's featured videos at the top of the player's episode list. */
@@ -41,6 +43,37 @@ async function featured() {
   window.dispatchEvent(new Event('seed:episodes'));
 }
 
+/** Instagram reels and posts side by side; Instagram draws each one (picture, play button, caption). */
+async function instagram() {
+  const row = document.getElementById('insta-row');
+  if (!row) return;
+  const { items } = await cms.videos({ limit: 50 });
+  const reels = items.filter((v) => platformOf(v) === 'instagram' && /^https:\/\/www\.instagram\.com\/(p|reel|tv)\/[\w-]+\/embed$/.test(v.embed_url || '')).slice(0, 24);
+  if (!reels.length) return;
+  buildRow(
+    row,
+    reels.map((v) => `<li><div class="icard"><iframe src="${esc(v.embed_url)}" title="${esc(v.title)}" loading="lazy" scrolling="no" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></li>`).join(''),
+    'Instagram reels',
+  );
+  // Instagram tells the page how tall each one is
+  window.addEventListener('message', (e) => {
+    if (e.origin !== 'https://www.instagram.com') return;
+    let msg = e.data;
+    try {
+      if (typeof msg === 'string') msg = JSON.parse(msg);
+    } catch {
+      return;
+    }
+    const h = Number(msg?.details?.height);
+    if (msg?.type !== 'MEASURE' || !(h > 200 && h < 1600)) return;
+    const frame = [...row.querySelectorAll('iframe')].find((f) => f.contentWindow === e.source);
+    if (frame) frame.style.height = `${Math.round(h)}px`;
+  });
+  row.hidden = false;
+  document.getElementById('insta-hint')?.remove();
+  window.dispatchEvent(new Event('seed:layout'));
+}
+
 /** Every video, with category filters and "More videos". */
 async function all({ reduced, openFrame, openFile }) {
   const section = document.getElementById('all-videos');
@@ -49,16 +82,16 @@ async function all({ reduced, openFrame, openFile }) {
   const filters = document.getElementById('video-filters');
   if (!section || !list) return;
   let category = '';
-  const p = pager({ list, more, reduced, fetchPage: (page) => cms.videos({ page, limit: PER_PAGE, category }), render: videoTile });
+  const p = pager({ list, more, reduced, fetchPage: (page) => cms.videos({ page, limit: PER_PAGE, category }), render: (v) => (platformOf(v) === 'instagram' ? '' : videoTile(v)) });
   const first = await p.next();
-  if (!first?.total) return;
+  if (!first?.total || !list.children.length) return; // nothing, or only Instagram (shown in its own row)
   bindVideoTiles(list, { openFrame, openFile });
   section.hidden = false;
   appear([...list.children], reduced);
 
   // categories from the panel (only worth filtering when there are a few)
   const { items } = await cms.videos({ limit: 50 }).catch(() => ({ items: [] }));
-  const names = [...new Set(items.map((v) => v.category).filter(Boolean))];
+  const names = [...new Set(items.filter((v) => platformOf(v) !== 'instagram').map((v) => v.category).filter(Boolean))];
   if (!filters || names.length < 2) return;
   filters.innerHTML = ['', ...names]
     .map((n) => `<button type="button" data-category="${esc(n)}"${n ? '' : ' class="is-on"'} aria-pressed="${!n}">${esc(n || 'All')}</button>`)

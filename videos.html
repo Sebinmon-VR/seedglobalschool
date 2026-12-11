@@ -78,6 +78,29 @@
       </div>
     </section>
 
+    <!-- every video of the school's YouTube channel (src/ui/video-row.js, site-youtube.json) -->
+    <section class="section" id="youtube" hidden data-video-section>
+      <div class="container">
+        <header class="section-head">
+          <div><p class="kicker">YouTube</p><h2 class="section-title">Every video from <em>our channel</em></h2></div>
+          <div class="section-head__text"><p>Slide through them and press one to watch it here. New videos appear by themselves, within a day of going up on YouTube.</p><a class="link-arrow" href="https://www.youtube.com/channel/UCR3sSXCFX-BKe8i7DF6kHug" target="_blank" rel="noopener">Open our YouTube channel</a></div>
+        </header>
+        <div class="vrow" data-youtube-row></div>
+      </div>
+    </section>
+
+    <!-- Instagram reels and posts added in the admin panel's Videos (src/cms/videos.js) -->
+    <section class="section section--tint" id="instagram">
+      <div class="container">
+        <header class="section-head">
+          <div><p class="kicker">Instagram</p><h2 class="section-title">Reels and <em>everyday moments</em></h2></div>
+          <div class="section-head__text"><p>Short clips from the classrooms, the stage and the playground.</p><a class="link-arrow" href="https://www.instagram.com/seedglobalschool/" target="_blank" rel="noopener">Follow us on Instagram</a></div>
+        </header>
+        <div class="vrow vrow--insta" id="insta-row" hidden data-cms></div>
+        <p class="vrow-hint" id="insta-hint" data-no-edit>Instagram reels show here. In the control panel, open Media, then Videos, add a video and paste the link of the reel.</p>
+      </div>
+    </section>
+
     <!-- every video from the admin panel's Videos (src/cms/videos.js); hidden until there is one -->
     <section class="section" id="all-videos" hidden data-cms>
       <div class="container">

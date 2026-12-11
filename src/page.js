@@ -13,6 +13,7 @@ import { editMode } from './cms/api.js';
 import { initAlbumLinks } from './cms/albumPhotos.js';
 import { initFloatingPhotos } from './ui/floating-photos.js';
 import { initReadMore } from './ui/readmore.js';
+import { initVideoRows } from './ui/video-row.js';
 
 /* Inner pages: About, Academics, Admissions, Events, News, Gallery, Videos, Careers, Contact, Disclosure, articles */
 gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -47,6 +48,7 @@ initForms();
 initTabs(reduced);
 initMedia({ reduced, openVideo, scrollToEl });
 initReadMore(); // long texts that start short, with "Read more"
+initVideoRows({ openVideo }); // the YouTube channel's videos as a row to slide through
 
 // content managed in the SEED Web Admin panel (src/cms/)
 initCmsSite();

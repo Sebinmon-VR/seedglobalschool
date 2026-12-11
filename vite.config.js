@@ -151,9 +151,52 @@ function jsonFile(fileName, make) {
   };
 }
 
+/**
+ * site-youtube.json: the videos of the school's YouTube channel, newest first, for the video
+ * rows on the Videos and Gallery pages (src/ui/video-row.js). YouTube's public feed gives the
+ * 15 newest; src/data/youtube.json holds the list as it was last saved, so older videos stay.
+ * The site is rebuilt every day (.github/workflows/deploy.yml), which is how a new video
+ * appears by itself. If YouTube does not answer, the saved list is used as it is.
+ */
+const YT_SAVED = resolve(root, 'src/data/youtube.json');
+const unxml = (s) => s.replace(/&(amp|lt|gt|quot|apos|#39);/g, (_, e) => ({ amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", '#39': "'" })[e]);
+async function collectYoutube() {
+  const saved = JSON.parse(fs.readFileSync(YT_SAVED, 'utf-8'));
+  let fresh = [];
+  try {
+    const res = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${saved.channel}`, { signal: AbortSignal.timeout(8000) });
+    if (res.ok) {
+      const xml = await res.text();
+      fresh = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)]
+        .map(([, e]) => ({ id: e.match(/<yt:videoId>([\w-]{11})<\/yt:videoId>/)?.[1], title: unxml(e.match(/<title>([^<]*)<\/title>/)?.[1] || '').replace(/\s+/g, ' ').trim(), published: e.match(/<published>(\d{4}-\d\d-\d\d)/)?.[1] }))
+        .filter((v) => v.id && v.title);
+    }
+  } catch {
+    /* no connection while building: the saved list is shown */
+  }
+  const ids = new Set(fresh.map((v) => v.id));
+  return { channel: saved.channel, generated: new Date().toISOString(), fresh: fresh.length, videos: [...fresh, ...saved.videos.filter((v) => !ids.has(v.id))] };
+}
+function youtubeList() {
+  let list;
+  const json = async () => JSON.stringify(await (list ||= collectYoutube()));
+  return {
+    name: 'seed-site-youtube.json',
+    configureServer(server) {
+      server.middlewares.use('/site-youtube.json', async (_req, res) => {
+        res.setHeader('Content-Type', 'application/json');
+        res.end(await json());
+      });
+    },
+    async generateBundle() {
+      this.emitFile({ type: 'asset', fileName: 'site-youtube.json', source: await json() });
+    },
+  };
+}
+
 export default defineConfig({
   base: './',
-  plugins: [htmlIncludes(), siteImagesManifest(), jsonFile('site-content.json', collectSiteContent)],
+  plugins: [htmlIncludes(), siteImagesManifest(), jsonFile('site-content.json', collectSiteContent), youtubeList()],
   build: {
     target: 'es2020',
     chunkSizeWarningLimit: 900,
