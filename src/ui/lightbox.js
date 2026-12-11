@@ -1,7 +1,7 @@
 import gsap from 'gsap';
 
 /** Full-screen viewer for gallery photos, prize posters, photo carousels and videos. */
-const PHOTO_BUTTONS = '.tile button[data-full], .poster button[data-full], .carousel__slide button[data-full]';
+const PHOTO_BUTTONS = '.tile button[data-full], .poster button[data-full], .carousel__slide button[data-full], .csec-photo button[data-full]';
 
 export function initLightbox({ lenis }) {
   const box = document.getElementById('lightbox');
@@ -16,10 +16,10 @@ export function initLightbox({ lenis }) {
     alt: btn.querySelector('img')?.alt || '',
     caption: (btn.closest('figure, .carousel__slide')?.querySelector('figcaption, .carousel__caption')?.innerText || '').replace(/\s+/g, ' ').trim(),
   });
-  // photos to page through: the photos of the same carousel, or the visible gallery tiles and posters
+  // photos to page through: the photos of the same carousel or photo section, or the visible gallery tiles and posters
   const groupOf = (btn) => {
-    const own = btn.closest('.carousel');
-    return [...(own ? own.querySelectorAll('.carousel__slide button[data-full]') : document.querySelectorAll('.tile:not(.is-hidden) button[data-full], .poster button[data-full]'))];
+    const own = btn.closest('.carousel, .csec-photos');
+    return [...(own ? own.querySelectorAll('.carousel__slide button[data-full], .csec-photo button[data-full]') : document.querySelectorAll('.tile:not(.is-hidden) button[data-full], .poster button[data-full]'))];
   };
 
   const showImage = (i) => {

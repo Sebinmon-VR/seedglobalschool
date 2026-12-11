@@ -2,6 +2,7 @@ import { cms } from './api.js';
 import { safeUrl } from './format.js';
 import { cleanHref } from './content.js';
 import { renderForm } from './form.js';
+import { carousel } from '../ui/carousel.js';
 
 /**
  * Sections added to a page from the admin panel (Pages → a page → "Add a section here").
@@ -12,8 +13,10 @@ import { renderForm } from './form.js';
  * New sections never go between the chapters of a page's opening journey: the first free spot
  * is right after it.
  *
- * Kinds: text · text-image · banner · cards · image · form. They are drawn with the website's
- * own styles, so they look like the rest of the page.
+ * Kinds: text · text-image · banner · cards · image · photos · form. They are drawn with the
+ * website's own styles, so they look like the rest of the page. "photos" holds several pictures
+ * ({ id, url, caption }), shown as a grid or as a carousel (`layout`). `size` (small · medium ·
+ * large · full) sets how large the pictures of an image, text-image or photos section are.
  *
  * In the panel's on-page editor (editmode.js passes `edit`), every spot shows "Add a section
  * here", and each added section can be typed in, moved, changed and deleted.
@@ -93,11 +96,18 @@ export function renderSections(list, edit = editor) {
 function isEmpty(s) {
   if (s.type === 'form') return !s.form;
   if (s.type === 'image') return !s.image_url;
+  if (s.type === 'photos') return !photosOf(s).length;
   const cards = s.type === 'cards' && (s.items || []).some((c) => c.title || c.text);
   return !s.title && !s.body && !s.image_url && !cards;
 }
 
 /* ---------------------------------------------------------------- one section */
+
+/** Picture sizes, and the size each kind has until one is chosen in the panel. */
+const SIZES = ['small', 'medium', 'large', 'full'];
+const USUAL_SIZE = { image: 'full', 'text-image': 'large', photos: 'medium' };
+const sizeOf = (s) => (SIZES.includes(s.size) ? s.size : USUAL_SIZE[s.type] || 'large');
+const photosOf = (s) => (Array.isArray(s.photos) ? s.photos : []).filter((p) => safeUrl(p?.url));
 
 function build(s, spotId, group, index) {
   const sec = el('section', `section csec csec--${s.type}${s.style === 'tint' ? ' section--tint' : s.style === 'dark' ? ' section--dark' : ''}`);
@@ -150,7 +160,7 @@ function build(s, spotId, group, index) {
   const add = (parent, ...nodes) => parent.append(...nodes.filter(Boolean));
 
   if (s.type === 'text-image') {
-    const grid = el('div', `split csec__split${s.image_side === 'left' ? ' split--rev' : ''}`);
+    const grid = el('div', `split csec__split csec__split--${sizeOf(s)}${s.image_side === 'left' ? ' split--rev' : ''}`);
     const words = el('div', 'csec__words');
     add(words, heading(), text(), button());
     add(grid, words, picture('csec__img'));
@@ -173,13 +183,44 @@ function build(s, spotId, group, index) {
     });
     box.append(grid);
   } else if (s.type === 'image') {
-    const fig = picture('csec__wide');
+    const fig = picture(`csec__wide csec__wide--${sizeOf(s)}`);
     if (fig && (s.title || editor)) {
       const cap = el('figcaption', 'csec__caption', s.title);
       editor?.field(cap, key('title'), { placeholder: 'A line under the picture (optional)' });
       fig.append(cap);
     }
     add(box, fig);
+  } else if (s.type === 'photos') {
+    add(box, heading(), text('A short introduction (optional)'));
+    const photos = photosOf(s);
+    if (!photos.length) {
+      // only in the editor: visitors never get an empty section
+      const b = el('button', 'csec__nopic', 'Add photos');
+      b.type = 'button';
+      b.setAttribute('data-seed-ui', '');
+      b.addEventListener('click', () => editor.send({ type: 'section-photos', id: s.id }));
+      box.append(b);
+    } else if (s.layout === 'carousel') {
+      const wrap = el('div', `csec-carousel csec-carousel--${sizeOf(s)}`);
+      wrap.append(carousel(photos.map((p) => ({ src: safeUrl(p.url), alt: p.caption || s.title || '', caption: p.caption || '' }))));
+      box.append(wrap);
+    } else {
+      const grid = el('div', `csec-photos csec-photos--${sizeOf(s)}`);
+      for (const p of photos) {
+        const fig = el('figure', 'csec-photo');
+        const b = el('button');
+        b.type = 'button';
+        b.dataset.full = safeUrl(p.url);
+        b.setAttribute('aria-label', p.caption ? `Open the photo: ${p.caption}` : 'Open the photo full screen');
+        const img = el('img');
+        Object.assign(img, { src: safeUrl(p.url), alt: p.caption || s.title || '', loading: 'lazy', decoding: 'async' });
+        b.append(img);
+        fig.append(b);
+        if (p.caption) fig.append(el('figcaption', '', p.caption));
+        grid.append(fig);
+      }
+      box.append(grid);
+    }
   } else if (s.type === 'form') {
     box.classList.add('csec__narrow');
     add(box, heading(), text('A short introduction (optional)'));
@@ -246,13 +287,19 @@ function tools(s, spotId, group, index) {
   if (index > 0 || at > 0) btn('↑', 'Move up', () => move(-1));
   if (index < group.length - 1 || at < where.length - 1) btn('↓', 'Move down', () => move(1));
   if (s.type === 'text-image' || s.type === 'image') btn('Picture', 'Choose or change the picture', () => editor.send({ type: 'image', key: `sec:${s.id}` }));
+  if (s.type === 'photos') btn('Photos', 'Add, remove and reorder the photos', () => editor.send({ type: 'section-photos', id: s.id }));
+  if (s.type in USUAL_SIZE) {
+    const at = SIZES.indexOf(sizeOf(s));
+    if (at > 0) btn('− Size', 'Make the pictures smaller', () => editor.send({ type: 'section-size', id: s.id, change: -1 }));
+    if (at < SIZES.length - 1) btn('+ Size', 'Make the pictures bigger', () => editor.send({ type: 'section-size', id: s.id, change: 1 }));
+  }
   if (s.type === 'cards') {
     if ((s.items || []).length < 6) btn('+ Card', 'Add a card', () => editor.send({ type: 'section-cards', id: s.id, change: 1 }));
     if ((s.items || []).length > 1) btn('− Card', 'Remove the last card', () => editor.send({ type: 'section-cards', id: s.id, change: -1 }));
   }
-  btn('Settings', 'Background, button link, form…', () => editor.send({ type: 'section-settings', id: s.id }));
+  btn('Settings', 'Background, picture size, grid or carousel, button link, form…', () => editor.send({ type: 'section-settings', id: s.id }));
   btn('Delete', 'Remove this section', () => editor.send({ type: 'section-delete', id: s.id }));
   return bar;
 }
 
-const NAMES = { text: 'Text', 'text-image': 'Text and picture', banner: 'Banner', cards: 'Cards', image: 'Picture', form: 'Form' };
+const NAMES = { text: 'Text', 'text-image': 'Text and picture', banner: 'Banner', cards: 'Cards', image: 'Picture', photos: 'Photos', form: 'Form' };

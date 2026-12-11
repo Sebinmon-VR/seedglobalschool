@@ -18,7 +18,8 @@ import { renderSections } from './sections.js';
  * Page → panel:  ready · loaded · change {key, value|null} · ask {what, key, current} ·
  *                image {key} · navigate {href} · save ·
  *                section-add {after, order} · section-move {id, after, order} ·
- *                section-settings {id} · section-delete {id}      (see sections.js)
+ *                section-settings {id} · section-delete {id} · section-photos {id} ·
+ *                section-size {id, change}                        (see sections.js)
  * Panel → page:  init {items:[{key,type}], record?, sections?} · set {key, value} · link {url} ·
  *                image-set {key, url} · saved · errors {keys} · sections {list}
  *
