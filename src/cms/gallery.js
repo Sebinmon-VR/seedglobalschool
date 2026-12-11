@@ -11,7 +11,8 @@ import { carousel } from '../ui/carousel.js';
  *    calendar land in an album named after it). The chosen album plays as a carousel
  *    above the album cards: the newest one, or the one in gallery.html?album=<name>
  *    (links from the calendar and events).
- *  - "Latest photos" with album filters, above the site's built-in photos.
+ *  - "Latest photos" with album filters. The panel starts with the site's own ten photos
+ *    (to change, add to or remove), so the built-in ones show only while the panel has none.
  * Both stay hidden until the panel has photos.
  */
 export async function initGallery({ reduced, scrollToEl }) {
@@ -28,6 +29,8 @@ export async function initGallery({ reduced, scrollToEl }) {
       cms.albums().catch(() => ({ items: [] })),
     ]);
     block.hidden = !feed.has;
+    // the panel's Photo gallery starts with the site's own photos, so they are not shown twice
+    for (const id of ['own-photos-head', 'photo-grid']) document.getElementById(id)?.toggleAttribute('hidden', feed.has);
     if (feed.has) await initAlbums((albums.items || []).filter((a) => a.album && a.count), { reduced, scrollToEl });
     relayout();
   } catch (err) {

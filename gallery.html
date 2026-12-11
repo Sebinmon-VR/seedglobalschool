@@ -78,7 +78,8 @@
           <div class="grid" id="photo-list"></div>
           <div class="center"><button class="btn btn--outline" type="button" id="photo-more" hidden data-cms>More photos</button></div>
         </div>
-        <header class="section-head">
+        <!-- the site's own photos: shown only while the panel's Photo gallery has none (it starts with these) -->
+        <header class="section-head" id="own-photos-head">
           <div><p class="kicker">Photo gallery</p><h2 class="section-title" data-split>Life at <em>SEED</em></h2></div>
           <div class="filters" role="group" aria-label="Filter photos" data-reveal>
             <button class="is-on" data-filter="all">All</button>
