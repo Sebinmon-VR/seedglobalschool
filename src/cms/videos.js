@@ -7,40 +7,45 @@ import { buildRow } from '../ui/video-row.js';
 
 /**
  * Videos page, from the admin panel's Videos:
- *  - videos marked "Feature" (with a thumbnail, not Instagram) lead the big player's list,
- *    followed by the site's own YouTube episodes
+ *  - videos marked "Feature" (with a thumbnail, not Instagram) are the big player's list: the
+ *    panel starts with the site's own five favourites, to change, add to or remove. The page's
+ *    built-in list shows only while the panel has no featured video
  *  - Instagram reels and posts: a row of their own, each showing as Instagram shows it
- *  - "All videos": every other video, filtered by category
+ *  - "All videos": every other video (not in the player's list), filtered by category
  * Without the panel the page keeps its built-in YouTube episodes.
  */
 const PER_PAGE = 9;
 
 export async function initVideos({ reduced, openFrame, openFile }) {
   if (!cmsEnabled) return;
-  await Promise.all([featured().catch(() => {}), instagram().catch(() => {}), all({ reduced, openFrame, openFile }).catch((err) => console.info('[SEED] Could not load videos from the control panel:', err.message))]);
+  const inPlayer = featured().catch(() => new Set()); // the videos of the big player's list
+  await Promise.all([inPlayer, instagram().catch(() => {}), all({ inPlayer, reduced, openFrame, openFile }).catch((err) => console.info('[SEED] Could not load videos from the control panel:', err.message))]);
 }
 
-/** The panel's featured videos at the top of the player's episode list. */
+/** The panel's featured videos are the player's episode list. Returns the ids of those shown. */
 async function featured() {
+  const shown = new Set();
   const list = document.getElementById('episodes');
-  if (!list) return;
-  const { items } = await cms.videos({ featured: 1, limit: 8 });
-  const own = new Set([...list.querySelectorAll('button[data-id]')].map((b) => b.dataset.id));
-  const picked = items.filter((v) => platformOf(v) !== 'instagram' && safeUrl(v.thumbnail_url) && !own.has(youtubeId(v.video_url || '')));
-  if (!picked.length) return;
-  const html = picked
+  if (!list) return shown;
+  const { items } = await cms.videos({ featured: 1, limit: 12 });
+  const html = items
+    .filter((v) => platformOf(v) !== 'instagram' && safeUrl(v.thumbnail_url))
     .map((v) => {
       const file = v.source === 'upload' ? safeUrl(v.video_url) : null;
-      const embed = !file && safeUrl(v.embed_url);
-      if (!file && !embed) return '';
-      const src = file ? `data-file="${esc(file)}"` : `data-embed="${esc(embed)}"`;
-      return `<li><button ${src} data-thumb="${esc(safeUrl(v.thumbnail_url))}"><span></span><strong>${esc(v.title)}</strong><em>${esc(v.category || 'New')}</em></button></li>`;
+      const yt = !file && platformOf(v) === 'youtube' && youtubeId(v.video_url || '');
+      const embed = !file && !yt && safeUrl(v.embed_url);
+      if (!file && !yt && !embed) return '';
+      shown.add(v.id);
+      const src = file ? `data-file="${esc(file)}"` : yt ? `data-id="${esc(yt)}"` : `data-embed="${esc(embed)}"`;
+      return `<li><button ${src} data-thumb="${esc(safeUrl(v.thumbnail_url))}"><span></span><strong>${esc(v.title)}</strong>${v.category ? `<em>${esc(v.category)}</em>` : ''}</button></li>`;
     })
     .join('');
-  list.insertAdjacentHTML('afterbegin', html);
-  // number them again: 01, 02…
+  if (!shown.size) return shown; // none in the panel: the page keeps its own list
+  list.innerHTML = html;
   list.querySelectorAll('button > span:first-child').forEach((s, i) => (s.textContent = String(i + 1).padStart(2, '0')));
+  list.querySelector('button')?.classList.add('is-on');
   window.dispatchEvent(new Event('seed:episodes'));
+  return shown;
 }
 
 /** Instagram reels and posts side by side; Instagram draws each one (picture, play button, caption). */
@@ -75,23 +80,25 @@ async function instagram() {
 }
 
 /** Every video, with category filters and "More videos". */
-async function all({ reduced, openFrame, openFile }) {
+async function all({ inPlayer, reduced, openFrame, openFile }) {
   const section = document.getElementById('all-videos');
   const list = document.getElementById('video-list');
   const more = document.getElementById('video-more');
   const filters = document.getElementById('video-filters');
   if (!section || !list) return;
   let category = '';
-  const p = pager({ list, more, reduced, fetchPage: (page) => cms.videos({ page, limit: PER_PAGE, category }), render: (v) => (platformOf(v) === 'instagram' ? '' : videoTile(v)) });
+  const featuredIds = await inPlayer;
+  const elsewhere = (v) => platformOf(v) === 'instagram' || featuredIds.has(v.id); // shown in its own row, or in the player
+  const p = pager({ list, more, reduced, fetchPage: (page) => cms.videos({ page, limit: PER_PAGE, category }), render: (v) => (elsewhere(v) ? '' : videoTile(v)) });
   const first = await p.next();
-  if (!first?.total || !list.children.length) return; // nothing, or only Instagram (shown in its own row)
+  if (!first?.total || !list.children.length) return; // nothing, or only videos shown elsewhere on the page
   bindVideoTiles(list, { openFrame, openFile });
   section.hidden = false;
   appear([...list.children], reduced);
 
   // categories from the panel (only worth filtering when there are a few)
   const { items } = await cms.videos({ limit: 50 }).catch(() => ({ items: [] }));
-  const names = [...new Set(items.filter((v) => platformOf(v) !== 'instagram').map((v) => v.category).filter(Boolean))];
+  const names = [...new Set(items.filter((v) => !elsewhere(v)).map((v) => v.category).filter(Boolean))];
   if (!filters || names.length < 2) return;
   filters.innerHTML = ['', ...names]
     .map((n) => `<button type="button" data-category="${esc(n)}"${n ? '' : ' class="is-on"'} aria-pressed="${!n}">${esc(n || 'All')}</button>`)
