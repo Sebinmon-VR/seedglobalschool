@@ -66,7 +66,7 @@ if (document.getElementById('latest-photos')) {
 if (document.getElementById('job-list') || document.getElementById('apply-form')) {
   import('./cms/careers.js').then(({ initCareers }) => initCareers({ reduced, scrollToEl }));
 }
-if (document.getElementById('faculty-list') || document.getElementById('committee-list') || document.getElementById('pta-notice-list')) {
+if (document.getElementById('team-faculty') || document.getElementById('committee-list') || document.getElementById('pta-notice-list')) {
   import('./cms/people.js').then(({ initPeople }) => initPeople({ reduced, scrollToEl }));
 }
 if (document.getElementById('video-list')) {

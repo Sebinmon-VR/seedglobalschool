@@ -1,11 +1,12 @@
 import { cms, cmsEnabled } from './api.js';
 import { esc, fmtDate, paragraphs, safeUrl } from './format.js';
 import { appear, relayout } from './list.js';
+import { renderTeam } from './team.js';
 
 /**
  * Faculty and PTA pages, from the admin panel:
- *  - Faculty & PTA: teachers grouped by section (Faculty page); the groups whose name
- *    starts with "PTA" are the PTA committee (PTA page)
+ *  - Faculty & PTA: the Principal, Heads of School and teachers (Faculty page, laid out by
+ *    team.js); the groups whose name starts with "PTA" are the PTA committee (PTA page)
  *  - Student strength: children and teachers in each section (Faculty page)
  *  - Notices with the category "PTA" (PTA page)
  * Everything stays hidden (or shows the built-in content) until the panel has it.
@@ -22,7 +23,7 @@ const $ = (id) => document.getElementById(id);
 export async function initPeople({ reduced, scrollToEl }) {
   if (!cmsEnabled) return;
   const tasks = [];
-  if ($('faculty-list')) tasks.push(faculty({ reduced, scrollToEl }), strength({ reduced }));
+  if ($('team-faculty')) tasks.push(faculty({ reduced, scrollToEl }), strength({ reduced }));
   if ($('committee-list')) tasks.push(committee({ reduced }));
   if ($('pta-notice-list')) tasks.push(ptaNotices({ reduced }));
   await Promise.all(tasks.map((t) => t.catch((err) => console.info('[SEED] Could not load from the control panel:', err.message))));
@@ -34,21 +35,7 @@ export async function initPeople({ reduced, scrollToEl }) {
 async function faculty({ reduced, scrollToEl }) {
   const { items } = await cms.people();
   const people = items.filter((p) => !isPta(p.group || ''));
-  if (!people.length) return;
-  const groups = groupBy(people);
-  $('faculty-list').innerHTML = groups.map(([name, list]) => groupBlock(name, list)).join('');
-  $('faculty-static').hidden = true;
-  appear([...$('faculty-list').querySelectorAll('.person')], reduced);
-
-  const nav = $('faculty-groups');
-  if (nav && groups.length > 1) {
-    nav.innerHTML = groups.map(([name]) => `<button type="button" data-group="${esc(slug(name))}">${esc(name)}</button>`).join('');
-    nav.hidden = false;
-    nav.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-group]');
-      if (btn) scrollToEl($(`group-${btn.dataset.group}`));
-    });
-  }
+  if (people.length) renderTeam(people, { reduced, scrollToEl });
 }
 
 function groupBy(people) {

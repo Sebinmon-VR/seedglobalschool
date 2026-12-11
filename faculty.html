@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Faculty | SEED Global School</title>
-  <meta name="description" content="Meet the teachers of SEED Global School, section by section, from the Montessori years to Upper Primary, and see our student strength." />
+  <meta name="description" content="Meet the Principal, the Heads of School and the teachers of SEED Global School, from the Montessori years to Upper Primary." />
   <meta name="theme-color" content="#0c2f2a" />
   <meta property="og:title" content="Faculty | SEED Global School" />
-  <meta property="og:description" content="Meet the teachers of SEED Global School, section by section, from the Montessori years to Upper Primary, and see our student strength." />
+  <meta property="og:description" content="Meet the Principal, the Heads of School and the teachers of SEED Global School, from the Montessori years to Upper Primary." />
   <meta property="og:image" content="assets/img/team/principal.webp" />
   <link rel="icon" type="image/png" href="assets/img/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -16,6 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/src/styles/main.css" />
   <link rel="stylesheet" href="/src/styles/redesign.css" />
+  <link rel="stylesheet" href="/src/styles/faculty.css" />
 </head>
 <body class="page journey-page page--faculty">
   <canvas id="webgl" aria-hidden="true"></canvas>
@@ -32,7 +33,7 @@
             <span class="line"><em>who care</em></span>
           </h1>
           <p class="lede" data-hero>Qualified, caring and always learning: meet the educators who guide every child at SEED, from the Montessori years to Upper Primary.</p>
-          <div class="actions" data-hero><a class="btn btn--gold" href="#faculty">Meet our teachers</a><a class="btn btn--outline" href="#strength">Student strength</a></div>
+          <div class="actions" data-hero><a class="btn btn--gold" href="#faculty">Meet our team</a><a class="btn btn--outline" href="#join">Teach at SEED</a></div>
         </div>
         <p class="scroll-hint" data-hero><span class="scroll-hint__line"></span>Scroll to explore</p>
       </div>
@@ -46,7 +47,55 @@
       </div></div>
     </section>
 
-    <!-- section by section, from the admin panel's Student strength (src/cms/people.js); hidden until it is filled in -->
+    <!-- the team in three tiers, each opened by a dividing line (src/cms/team.js, src/styles/faculty.css).
+         The Principal and Heads of School below stay until the admin panel's Faculty & PTA lists its own;
+         a head's About text from the panel shows beside them as a message. -->
+    <section class="section" id="faculty">
+      <div class="container">
+        <header class="section-head">
+          <div><p class="kicker">Our team</p><h2 class="section-title" data-split>The people <em>behind SEED</em></h2></div>
+          <div class="section-head__text">
+            <p data-reveal>Our Principal leads three Heads of School and a team of 48 educators.</p>
+            <nav class="jump" aria-label="Jump to" data-reveal><a href="#principal">Principal</a><a href="#heads">Heads of School</a><a href="#teachers" data-team-teachers hidden>Faculty</a></nav>
+          </div>
+        </header>
+
+        <section class="tier" id="principal">
+          <header class="tier__head"><span class="tier__num">01</span><h3>Principal</h3><p>Leads the school and its teachers.</p></header>
+          <div id="team-principal">
+            <article class="lead-person">
+              <figure data-reveal><img src="assets/img/team/principal.webp" alt="J P Karthika, Principal" loading="lazy" /></figure>
+              <div class="lead-person__text">
+                <h4 data-reveal>J P Karthika</h4>
+                <p class="lead-person__role" data-reveal>Principal · M.A., B.Ed., M.Phil.</p>
+                <blockquote data-reveal>&ldquo;We believe every challenge is an opportunity for growth, and we invite every parent to be our partner in that journey.&rdquo;</blockquote>
+                <a class="link-arrow" href="about.html#leadership" data-reveal>Read the Principal's message</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="tier" id="heads">
+          <header class="tier__head"><span class="tier__num">02</span><h3>Heads of School</h3><p>One for each stage, from Pre-Primary to Middle School.</p></header>
+          <ul class="people people--heads" id="team-heads">
+            <li data-reveal><figure><img src="assets/img/team/staff-3.webp" alt="Jishida Khalid" loading="lazy" /></figure><div class="person__text"><h4>Jishida Khalid</h4><p>Head of School, Pre-Primary</p></div></li>
+            <li data-reveal><figure><img src="assets/img/team/staff-2.webp" alt="Ramsheena K" loading="lazy" /></figure><div class="person__text"><h4>Ramsheena K</h4><p>Head of School, Primary</p></div></li>
+            <li data-reveal><figure><img src="assets/img/team/staff-1.webp" alt="Saifunnisa P K" loading="lazy" /></figure><div class="person__text"><h4>Saifunnisa P K</h4><p>Head of School, Middle School</p></div></li>
+          </ul>
+        </section>
+
+        <!-- teachers from the admin panel's Faculty & PTA, by section; hidden until the panel lists them -->
+        <section class="tier" id="teachers" data-team-teachers hidden data-cms>
+          <header class="tier__head"><span class="tier__num">03</span><h3>Faculty</h3><p>Our teachers, grouped by stage.</p><span class="tier__count" id="team-count" data-no-edit></span></header>
+          <div>
+            <div class="filters tier__groups" id="team-groups" role="group" aria-label="Sections" hidden></div>
+            <div id="team-faculty" aria-live="polite"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- from the admin panel's Student strength (src/cms/people.js); hidden until it is filled in -->
     <section class="section section--dark" id="strength" hidden data-cms>
       <div class="container">
         <header class="section-head">
@@ -54,26 +103,6 @@
           <p class="section-head__text" id="strength-note">Children and teachers in each section this school year.</p>
         </header>
         <dl class="strength" id="strength-list"></dl>
-      </div>
-    </section>
-
-    <!-- teachers from the admin panel's Faculty & PTA, grouped by section (src/cms/people.js) -->
-    <section class="section" id="faculty">
-      <div class="container">
-        <header class="section-head">
-          <div><p class="kicker">Faculty</p><h2 class="section-title" data-split>Section by <em>section</em></h2></div>
-          <div class="filters" id="faculty-groups" role="group" aria-label="Sections" hidden data-cms></div>
-        </header>
-        <div id="faculty-list" aria-live="polite"></div>
-        <!-- shown until the panel lists the faculty -->
-        <div class="faculty-static" id="faculty-static">
-          <ul class="team">
-            <li data-reveal><figure><img src="assets/img/team/principal.webp" alt="J P Karthika, Principal" loading="lazy" /></figure><h4>J P Karthika</h4><p>Principal · M.A., B.Ed., M.Phil.</p></li>
-            <li data-reveal><figure><img src="assets/img/team/staff-1.webp" alt="Saifunnisa P K" loading="lazy" /></figure><h4>Saifunnisa P K</h4><p>Head of School, Middle School</p></li>
-            <li data-reveal><figure><img src="assets/img/team/staff-2.webp" alt="Ramsheena K" loading="lazy" /></figure><h4>Ramsheena K</h4><p>Head of School, Primary</p></li>
-            <li data-reveal><figure><img src="assets/img/team/staff-3.webp" alt="Jishida Khalid" loading="lazy" /></figure><h4>Jishida Khalid</h4><p>Head of School, Pre-Primary</p></li>
-          </ul>
-        </div>
       </div>
     </section>
 

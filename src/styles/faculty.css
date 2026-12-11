@@ -1,0 +1,98 @@
+/* ==========================================================================
+   Faculty page: the team in three tiers (Principal, Heads of School, Faculty),
+   each opened by a dividing line. Filled by src/cms/team.js.
+   ========================================================================== */
+
+/* jump links under the section heading */
+.jump { display: flex; flex-wrap: wrap; gap: 8px; }
+.jump a { padding: 9px 18px; border: 1px solid var(--line-c); border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--ink-2); text-decoration: none; white-space: nowrap; transition: color 0.3s, background 0.3s, border-color 0.3s; }
+.jump a:hover { background: var(--green-900); border-color: var(--green-900); color: var(--ivory); }
+
+/* a tier: the dividing line, a label on the left, the people on the right */
+.tier { position: relative; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 28px clamp(36px, 5vw, 84px); padding: clamp(44px, 5vw, 72px) 0; border-top: 1px solid color-mix(in srgb, var(--green-900) 24%, transparent); }
+.tier::before { content: ''; position: absolute; top: -2px; left: 0; width: 72px; height: 3px; border-radius: 3px; background: var(--sun); }
+.tier:last-child, .tier:has(+ .tier[hidden]) { padding-bottom: 0; }
+.tier[hidden] { display: none; }
+.tier__head { position: sticky; top: 150px; align-self: start; display: grid; gap: 10px; justify-items: start; }
+.tier__num { display: inline-grid; place-items: center; min-width: 34px; height: 28px; padding: 0 9px; border-radius: 999px; background: var(--leaf); color: #fff; font-size: 12.5px; font-weight: 700; }
+.tier__head h3 { font-family: var(--serif); font-size: clamp(26px, 2.4vw, 34px); font-weight: 650; letter-spacing: -0.02em; line-height: 1.1; color: var(--green-900); }
+.tier__head p { font-size: 15px; line-height: 1.55; color: var(--ink-2); }
+.tier__count { font-size: 14.5px; font-weight: 600; color: var(--leaf); }
+
+/* photos: a rounded portrait, or the person's initials until a photo is added */
+.lead-person figure, .people figure { overflow: hidden; display: grid; place-items: center; border-radius: var(--r-lg); background: var(--ivory-2); }
+.lead-person img, .people img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; transition: transform 1.2s var(--ease); }
+.lead-person:hover img, .people li:hover img { transform: scale(1.04); }
+
+/* 1. Principal: one large portrait with the words beside it */
+.lead-person { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: clamp(28px, 4vw, 60px); align-items: center; }
+.lead-person + .lead-person { margin-top: 48px; }
+.lead-person figure { aspect-ratio: 4 / 5; box-shadow: var(--shadow-photo); }
+.lead-person .person__initials { font-size: 84px; }
+.lead-person h4 { font-family: var(--serif); font-size: clamp(34px, 3.6vw, 54px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.02; color: var(--green-900); }
+.lead-person__role { margin-top: 10px; font-size: 16px; font-weight: 600; color: var(--leaf); }
+.lead-person blockquote { margin: 26px 0 0; padding-left: 22px; border-left: 3px solid var(--sun); font-family: var(--serif); font-size: clamp(19px, 1.55vw, 23px); font-weight: 500; line-height: 1.5; letter-spacing: -0.01em; color: var(--green-900); }
+.lead-person__bio { margin-top: 22px; color: var(--ink-2); }
+.lead-person .link-arrow { margin-top: 26px; }
+
+/* 2. Heads of School and 3. Faculty */
+.people { display: grid; }
+.people h4 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.01em; line-height: 1.2; color: var(--green-900); }
+.people p { margin-top: 4px; font-size: 14.5px; font-weight: 600; line-height: 1.45; color: var(--leaf); }
+.people .person__qual { font-weight: 500; color: var(--ink-2); }
+.people--heads { grid-template-columns: repeat(3, 1fr); gap: 32px 26px; }
+.people--heads figure { aspect-ratio: 4 / 5; margin-bottom: 18px; }
+.people--heads h4 { font-size: 23px; }
+.people--heads .person__initials { font-size: 54px; }
+/* with a message from each head: one head per row, photo on the left, words on the right */
+.people .person__msg { margin-top: 16px; font-size: 16.5px; font-weight: 400; line-height: 1.7; color: var(--ink-2); white-space: pre-line; }
+.people--heads:has(.person__msg) { grid-template-columns: 1fr; gap: 0; }
+.people--heads:has(.person__msg) li { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: clamp(24px, 3.2vw, 48px); align-items: center; padding: 34px 0; border-top: 1px solid var(--line-c); }
+.people--heads:has(.person__msg) li:first-child { padding-top: 0; border-top: 0; }
+.people--heads:has(.person__msg) li:last-child { padding-bottom: 0; }
+.people--heads:has(.person__msg) figure { margin-bottom: 0; }
+.people--heads:has(.person__msg) h4 { font-size: clamp(24px, 2.1vw, 30px); }
+.people--faculty { grid-template-columns: repeat(4, 1fr); gap: 30px 20px; }
+.people--faculty figure { aspect-ratio: 1; margin-bottom: 14px; border-radius: 18px; }
+.people--faculty h4 { font-size: 17.5px; }
+.people--faculty p { font-size: 14px; font-weight: 500; color: var(--ink-2); }
+.people--faculty .person__initials { font-size: 34px; }
+.people--faculty li:nth-child(3n + 1) figure { background: color-mix(in srgb, var(--leaf) 13%, var(--ivory)); }
+.people--faculty li:nth-child(3n + 2) figure { background: color-mix(in srgb, var(--sun) 24%, var(--ivory)); }
+
+/* the sections inside Faculty: a name, a thin line, how many teachers */
+.tier__groups { justify-content: flex-start; margin-bottom: 34px; }
+.faculty-sub + .faculty-sub { margin-top: clamp(40px, 4.5vw, 60px); }
+.faculty-sub__head { display: flex; align-items: center; gap: 18px; margin-bottom: 24px; }
+.faculty-sub__head h4 { font-family: var(--serif); font-size: 22px; font-weight: 650; letter-spacing: -0.015em; color: var(--green-900); }
+.faculty-sub__head::after { content: ''; order: 1; flex: 1; height: 1px; background: var(--line-c); }
+.faculty-sub__head span { order: 2; font-size: 14px; font-weight: 600; color: var(--leaf); }
+
+@media (max-width: 1100px) {
+  .tier { grid-template-columns: 200px minmax(0, 1fr); }
+  .people--faculty { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 1000px) {
+  .tier { grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 40px 0; }
+  .tier__head { position: static; grid-template-columns: auto 1fr; align-items: center; column-gap: 12px; row-gap: 6px; }
+  .tier__head p, .tier__count { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .lead-person { grid-template-columns: 1fr; }
+  .lead-person figure { max-width: 340px; }
+  /* Heads of School: a small photo with the name beside it */
+  .people--heads { grid-template-columns: 1fr; gap: 18px; }
+  .people--heads li { display: grid; grid-template-columns: 104px 1fr; gap: 18px; align-items: center; }
+  .people--heads figure { margin-bottom: 0; border-radius: 16px; }
+  .people--heads h4 { font-size: 20px; }
+  .people--heads .person__initials { font-size: 34px; }
+  /* with a message: the photo and name on one line, the message underneath at full width */
+  .people--heads:has(.person__msg) li { grid-template-columns: 96px minmax(0, 1fr); column-gap: 16px; row-gap: 0; padding: 26px 0; }
+  .people--heads:has(.person__msg) figure { grid-row: 1 / span 2; }
+  .people--heads:has(.person__msg) .person__text { display: contents; }
+  .people--heads:has(.person__msg) h4 { align-self: end; font-size: 20px; }
+  .people--heads:has(.person__msg) .person__text > p:not(.person__msg) { align-self: start; }
+  .people--heads:has(.person__msg) .person__msg { grid-column: 1 / -1; margin-top: 16px; }
+  .people--faculty { grid-template-columns: repeat(2, 1fr); gap: 24px 14px; }
+  .people--faculty h4 { font-size: 16px; }
+}
