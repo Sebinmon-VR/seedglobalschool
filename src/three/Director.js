@@ -130,12 +130,6 @@ Object.assign(STAGES, {
     grow: 1, roots: 1, leaves: 1, bloom: 0, fruit: 0, age: 0.85,
     skyTop: '#b2d6e8', skyBottom: '#f4f2e6', sunColor: '#fff4d8', hemiSky: '#eaf6ff', sun: 2.8, pollen: 0.7, wind: 1.0,
   },
-  // Teacher training: a young, growing tree on a fresh morning
-  trainingHero: {
-    ...DAY, tx: 0, ty: 3.2, tz: 0, dist: 13.5, az: -24, el: 8, shift: 0.24,
-    grow: 0.75, roots: 1, leaves: 0.8, bloom: 0, fruit: 0, age: 0.45,
-    skyTop: '#c6e0dc', skyBottom: '#f6f2e4', sunColor: '#fff5dc', hemiSky: '#eef8f4', sun: 2.6, pollen: 0.8, wind: 0.9,
-  },
   // CCA: the tree in blossom on a bright, playful morning, petals and pollen in the air
   ccaHero: {
     ...DAY, tx: 0, ty: 5.0, tz: 0, dist: 14.5, az: 96, el: 11, shift: 0.24,

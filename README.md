@@ -37,9 +37,8 @@ To deploy, upload the contents of `dist/` to any static host.
 | About | `about.html` | Story, vision and mission, values, Principal's message, Heads of School, the Trust |
 | Faculty | `faculty.html` | Student strength by section and teachers grouped by section (Leadership, Montessori, Pre-Primary, Primary, Upper Primary…), both from the admin panel; until the panel lists the faculty, the Principal and Heads of School are shown |
 | PTA | `pta.html` | What the Parent Teacher Association does, the PTA executive committee (panel groups whose name starts with *PTA*), meetings from the academic calendar, and notices with the category *PTA* |
-| Academics | `academics.html` | Pre-Primary, Primary and Upper Primary, curriculum, SEED Smile, SEED Aspire, MTTC, campus |
+| Academics | `academics.html` | Pre-Primary, Primary and Upper Primary, curriculum, SEED Smile, SEED Aspire, campus |
 | Facilities | `facilities.html` | Science, maths, computer and language labs, library, classrooms, Montessori classrooms, garden and playground. Each photo is its own file in `public/assets/img/facilities/` (the labs and classrooms have placeholders until real photos are added in **Website images**) |
-| Teacher training | `teacher-training.html` | The Montessori Teachers Training Course (MTTC, under KELTRON), faculty development, and an enquiry form (Enquiries, source "Website · Teacher training", course "MTTC Teacher Training") |
 | Subjects | `subjects.html` | Subjects at each stage (tabs), six subject areas, labs and library, learning days from the calendar, the Maths Exhibition video |
 | Sports | `sports.html` | Sports and games, yoga, karate and the Sports Meet, the sports dates from the calendar, sports photos from the admin panel |
 | Arts | `arts.html` | Six art forms, the prize posters, the arts dates from the calendar, arts photos from the admin panel |
@@ -54,7 +53,7 @@ To deploy, upload the contents of `dist/` to any static host.
 | Contact | `contact.html` | Address, phones and email, map, message form, careers |
 | Disclosure | `disclosure.html` | CBSE Mandatory Public Disclosure |
 
-In the header bar, **About** opens About SEED, Faculty and PTA, **Academics** opens Programmes, Subjects, Facilities and Teacher training, **Student life** opens Sports, Arts, Activities (CCA) and Events, and **Gallery** opens Photos and Videos (on hover, keyboard focus or tap). Below 1280px wide the bar shows only the Menu button. The header, full-screen menu and footer are shared. They live in `partials/header.html` and `partials/footer.html` and are pulled into every page at build time with `<!-- @include header.html -->`.
+In the header bar, **About** opens About SEED, Faculty and PTA, **Academics** opens Programmes, Subjects and Facilities, **Student life** opens Sports, Arts, Activities (CCA) and Events, and **Gallery** opens Photos and Videos (on hover, keyboard focus or tap). Below 1280px wide the bar shows only the Menu button. The header, full-screen menu and footer are shared. They live in `partials/header.html` and `partials/footer.html` and are pulled into every page at build time with `<!-- @include header.html -->`.
 
 ## Updating content
 

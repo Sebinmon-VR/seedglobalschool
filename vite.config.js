@@ -5,7 +5,7 @@ import { annotate } from './tools/site-content.js';
 import { CALENDAR_YEAR, EVENTS, MONTHS, TAGS } from './src/data/events.js';
 
 const root = import.meta.dirname;
-const pages = ['index', 'about', 'academics', 'subjects', 'sports', 'arts', 'admissions', 'events', 'news', 'post', 'gallery', 'videos', 'careers', 'cca', 'faculty', 'pta', 'facilities', 'teacher-training', 'contact', 'disclosure', 'page'];
+const pages = ['index', 'about', 'academics', 'subjects', 'sports', 'arts', 'admissions', 'events', 'news', 'post', 'gallery', 'videos', 'careers', 'cca', 'faculty', 'pta', 'facilities', 'contact', 'disclosure', 'page'];
 // page.html shows the pages made in the admin panel; it has no words or pictures of its own to edit
 const editablePages = pages.filter((p) => p !== 'page');
 
@@ -43,7 +43,7 @@ function htmlIncludes() {
 const PAGE_NAMES = {
   index: 'Home', about: 'About', academics: 'Academics', subjects: 'Subjects', sports: 'Sports', arts: 'Arts',
   admissions: 'Admissions', events: 'Events', news: 'News',
-  post: 'Articles', gallery: 'Gallery', videos: 'Videos', careers: 'Careers', cca: 'CCA', faculty: 'Faculty', pta: 'PTA', facilities: 'Facilities', 'teacher-training': 'Teacher training', contact: 'Contact', disclosure: 'Disclosure', header: 'Menu', footer: 'Footer',
+  post: 'Articles', gallery: 'Gallery', videos: 'Videos', careers: 'Careers', cca: 'CCA', faculty: 'Faculty', pta: 'PTA', facilities: 'Facilities', contact: 'Contact', disclosure: 'Disclosure', header: 'Menu', footer: 'Footer',
 };
 const ENTITIES = { amp: '&', quot: '"', '#39': "'", rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', ndash: '–', mdash: '—', nbsp: ' ' };
 const decode = (s) => s.replace(/&(\w+|#\d+);/g, (m, e) => ENTITIES[e] ?? m);
@@ -113,7 +113,7 @@ function siteImagesManifest() {
 const PAGE_LABELS = {
   all: 'Every page: header, menu & footer', index: 'Home', about: 'About', academics: 'Academics', subjects: 'Subjects',
   sports: 'Sports', arts: 'Arts', admissions: 'Admissions', events: 'Events', news: 'News & notices', post: 'News article page',
-  gallery: 'Photo gallery', videos: 'Videos', careers: 'Careers', cca: 'Activities (CCA)', faculty: 'Faculty', pta: 'PTA', facilities: 'Facilities', 'teacher-training': 'Teacher training', contact: 'Contact', disclosure: 'Public disclosure',
+  gallery: 'Photo gallery', videos: 'Videos', careers: 'Careers', cca: 'Activities (CCA)', faculty: 'Faculty', pta: 'PTA', facilities: 'Facilities', contact: 'Contact', disclosure: 'Public disclosure',
 };
 
 function collectSiteContent() {

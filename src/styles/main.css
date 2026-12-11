@@ -334,6 +334,7 @@ main { position: relative; z-index: 2; }
 
 /* programme cards (photo + text, no boxes) */
 .cards3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.cards3--two { grid-template-columns: repeat(2, 1fr); }
 .prog { display: block; text-decoration: none; }
 .prog figure { overflow: hidden; margin-bottom: 22px; }
 .prog img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform 1.2s var(--ease); }
@@ -343,7 +344,6 @@ main { position: relative; z-index: 2; }
 .prog:hover h3 { color: var(--gold-ink); font-style: italic; }
 .prog p { color: var(--ink-2); }
 .feature img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 24px; }
-.feature__mono { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; margin-bottom: 24px; border: 1px solid var(--gold); background: var(--ivory); font-family: var(--serif); font-size: clamp(40px, 4vw, 60px); color: var(--gold-ink); }
 .feature h3 { font-family: var(--serif); font-weight: 500; font-size: 28px; color: var(--green-900); margin-bottom: 12px; }
 .feature p { color: var(--ink-2); }
 .ticks { display: grid; margin: 10px 0 24px; border-top: 1px solid var(--line-c); }
