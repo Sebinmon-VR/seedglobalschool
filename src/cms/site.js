@@ -15,6 +15,7 @@ import { esc, safeUrl } from './format.js';
  */
 export function initCmsSite() {
   if (!cmsEnabled) return;
+  renderTicker(readTicker()); // the notices of the last visit, until the panel answers
   cms
     .home()
     .then((home) => {
@@ -24,6 +25,7 @@ export function initCmsSite() {
       if (!editMode) loadSections(home); // in the panel's editor they come from the panel, drafts included
       swapSiteImages(home.site_images || {});
       renderTicker(home.ticker || []);
+      writeTicker(home.ticker || []);
       renderLiveBadge(home.live_events || []);
       markHiring(Number(home.open_jobs) || 0);
     })
@@ -74,9 +76,42 @@ function swapSiteImages(replacements) {
   });
 }
 
-function renderTicker(items) {
+/**
+ * The last ticker notices are kept in the browser and shown at once on the next visit: on
+ * phones the ticker is a strip of its own above the logo bar, and the page would otherwise
+ * jump down when the notices arrive.
+ */
+const TICKER_KEY = 'seed-ticker';
+function readTicker() {
+  try {
+    const items = JSON.parse(localStorage.getItem(TICKER_KEY) || '[]');
+    return Array.isArray(items) ? items.filter((n) => n && n.title) : [];
+  } catch {
+    return [];
+  }
+}
+function writeTicker(items) {
+  try {
+    localStorage.setItem(TICKER_KEY, JSON.stringify(items.map(({ id, title, priority }) => ({ id, title, priority }))));
+  } catch {
+    /* private mode or storage full: the ticker simply arrives with the panel's answer */
+  }
+}
+
+let tickerShown = '';
+function renderTicker(list) {
   const el = document.getElementById('cms-ticker');
-  if (!el || !items.length) return;
+  if (!el) return;
+  const items = list.map((n) => ({ id: Number(n.id) || 0, title: String(n.title || ''), priority: n.priority })).filter((n) => n.title);
+  const shown = JSON.stringify(items);
+  if (shown === tickerShown) return; // the same notices as before: the scrolling is not restarted
+  tickerShown = shown;
+  document.documentElement.classList.toggle('has-ticker', items.length > 0); // styles: main.css, "notice ticker"
+  if (!items.length) {
+    el.hidden = true;
+    el.innerHTML = '';
+    return;
+  }
   const links = (hidden) =>
     items
       .map(

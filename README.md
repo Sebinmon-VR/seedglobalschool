@@ -78,7 +78,7 @@ Day-to-day content is managed in the SEED Web Admin control panel ([github.com/S
 | In the panel | On the website |
 |---|---|
 | **Posts** | News page cards, and `post.html?slug=…` for each article |
-| **Notices** | News page notice board (pinned and urgent first, attachments). Notices marked *Show in ticker* scroll in the top bar on every page (wide screens) |
+| **Notices** | News page notice board (pinned and urgent first, attachments). Notices marked *Show in ticker* scroll in the top bar on every page (on phones: a slim strip above the logo bar, which slides away on scrolling down) |
 | **Events & live** | News page "Coming up" chapter and events list. While an event is live (**Go live**, or between its start and end), a *Live now* badge shows near the top of every page and the stream plays on the News page |
 | **Photo gallery** | Photos page: an album card for each album, the chosen album as a carousel, and "Latest photos" (above the built-in photos); also the News page. An album whose name starts with *Sport* shows on the Sports page, and one starting with *Art*, *Kalo*, *Music*, *Dance* or *Oppana* on the Arts page |
 | **Photos for a day or event** | Upload many photos at once from **Events & live** (Photos) or the **Academic calendar** (Add photos): they go into an album named after the event or day. On the site, "See N photos" on that event or calendar day opens them as a full-screen carousel, and the album appears on the Photos page |
